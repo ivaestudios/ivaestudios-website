@@ -68,13 +68,17 @@ export function pdfDesdeJpegs(paginas, opts) {
     const imgNum = 5 + i * 3;
     const sx = PW / p.w;
     const sy = PH / p.h;
-    const annots = (p.links || []).map((L) => {
+    // Un link lleva `url` (sale a la web/WhatsApp) o `pagina` (0-based: salta
+    // a otra hoja del MISMO PDF, p.ej. el índice del PDF de contenido).
+    const annots = (p.links || []).filter((L) => L.url || (Number.isInteger(L.pagina) && L.pagina >= 0 && L.pagina < n)).map((L) => {
       const x0 = (L.x * sx).toFixed(2);
       const y1 = (PH - L.y * sy).toFixed(2);
       const x1 = ((L.x + L.w) * sx).toFixed(2);
       const y0 = (PH - (L.y + L.h) * sy).toFixed(2);
-      return `<< /Type /Annot /Subtype /Link /Rect [${x0} ${y0} ${x1} ${y1}] /Border [0 0 0] ` +
-        `/A << /S /URI /URI (${uriPdf(L.url)}) >> >>`;
+      const accion = L.url
+        ? `/A << /S /URI /URI (${uriPdf(L.url)}) >>`
+        : `/A << /S /GoTo /D [${3 + L.pagina * 3} 0 R /Fit] >>`;
+      return `<< /Type /Annot /Subtype /Link /Rect [${x0} ${y0} ${x1} ${y1}] /Border [0 0 0] ${accion} >>`;
     }).join(' ');
     obj(pageNum,
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] ` +

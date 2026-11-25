@@ -272,7 +272,8 @@ export function paginaCierreAprobado({ marca, handle, mesLabel, lineas, folio, t
   texto(cx, 'Los dos botones abren nuestro WhatsApp con el mensaje ya escrito.', { ...NOTA, x: W / 2, y: BLOQUE_Y + 160 + 132 + 54 });
   texto(cx, '+52 990 204 6514', { x: W / 2, y: BLOQUE_Y + 160 + 132 + 168, size: 40, peso: 300, esp: 0.16, alinear: 'center' });
   regla(cx, W / 2, 180, BLOQUE_Y + 160 + 132 + 226);
-  texto(cx, `${marca} · ${handle}`, { x: W / 2, y: BLOQUE_Y + 160 + 132 + 296, size: 21, peso: 500, esp: 0.3, mayus: true, color: HUMO, alinear: 'center' });
+  // Sin @ de Instagram no queda "MELISA ·" con el punto colgando (25-nov-2026).
+  texto(cx, [marca, handle].filter(Boolean).join(' · '), { x: W / 2, y: BLOQUE_Y + 160 + 132 + 296, size: 21, peso: 500, esp: 0.3, mayus: true, color: HUMO, alinear: 'center' });
   texto(cx, 'IVAE Estudios', { x: MX, y: PIE_TOP + 24, size: 19, peso: 500, esp: 0.26, mayus: true, color: HUMO });
   texto(cx, `${folio} / ${total}`, { x: W - MX, y: PIE_TOP + 24, size: 19, peso: 500, esp: 0.26, color: HUMO, alinear: 'right' });
   return {
@@ -297,7 +298,7 @@ export function armarYDescargar(paginas, nombre) {
   const blob = pdfDesdeJpegs(
     paginas.map((p) => ({
       dataUrl: p.dataUrl, w: Math.round(W * S), h: Math.round(H * S),
-      links: (p.links || []).map((L) => ({ x: L.x * S, y: L.y * S, w: L.w * S, h: L.h * S, url: L.url })),
+      links: (p.links || []).map((L) => ({ x: L.x * S, y: L.y * S, w: L.w * S, h: L.h * S, url: L.url, pagina: L.pagina })),
     })),
     { pageW: PT_W, pageH: PT_H },
   );
