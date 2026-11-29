@@ -1,134 +1,143 @@
 {
  "ok": true,
  "dias": 14,
- "desde": "2026-11-14",
+ "desde": "2026-11-15",
  "registro_desde": "2026-11-12",
  "porRobot": [
   {
    "robot": "Meta-WebIndexer",
    "sitio": "ivaestudios.com",
-   "visitas": 13944,
-   "genuinas": 13891,
-   "paginas": 490,
-   "ultima": "2026-11-28T18:43:32.819Z",
+   "visitas": 15735,
+   "genuinas": 15682,
+   "paginas": 642,
+   "ultima": "2026-11-29T19:09:25.795Z",
    "redes": "Meta Platforms Ireland Limited,Google LLC"
   },
   {
    "robot": "Meta-ExternalAgent",
    "sitio": "ivaestudios.com",
-   "visitas": 13234,
-   "genuinas": 13172,
-   "paginas": 1589,
-   "ultima": "2026-11-28T18:42:18.724Z",
+   "visitas": 13266,
+   "genuinas": 13204,
+   "paginas": 1588,
+   "ultima": "2026-11-29T19:08:28.760Z",
    "redes": "Meta Platforms Ireland Limited,Google LLC"
   },
   {
    "robot": "FacebookExternalHit",
    "sitio": "ivaestudios.com",
-   "visitas": 12758,
-   "genuinas": 12683,
-   "paginas": 117,
-   "ultima": "2026-11-28T18:42:17.620Z",
-   "redes": "Meta Platforms Ireland Limited,Verizon Business,Cloudflare London, LLC,Comcast Cable Communications, LLC,Starlink Satellite Systems Mexico S. de,ABIX TELECOMUNICACIONES S.A. DE C.V.,AT&T Enterprises, LLC,Charter Communications Inc,Shaw Communications,TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.,Linq App Inc.,The Toledo Hospital,Marquette University,Akamai International B.V.,UNINET,FASTLY,TELUS-FIBRE-SRRYBC03,Fastly, Inc.,GigNet, S.A. de C.V.,Inversiones Zahena S. A.,TELEM GROUP"
+   "visitas": 12938,
+   "genuinas": 12863,
+   "paginas": 124,
+   "ultima": "2026-11-29T19:08:43.704Z",
+   "redes": "Meta Platforms Ireland Limited,ABIX TELECOMUNICACIONES S.A. DE C.V.,Cloudflare London, LLC,AT&T Enterprises, LLC,Charter Communications Inc,Shaw Communications,TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.,Linq App Inc.,The Toledo Hospital,Marquette University,Akamai International B.V.,UNINET,Verizon Business,FASTLY,Comcast Cable Communications, LLC,TELUS-FIBRE-SRRYBC03,Fastly, Inc.,GigNet, S.A. de C.V.,Inversiones Zahena S. A.,TELEM GROUP"
   },
   {
    "robot": "OAI-SearchBot",
    "sitio": "bodasmx.com.mx",
-   "visitas": 6799,
-   "genuinas": 6759,
-   "paginas": 294,
-   "ultima": "2026-11-28T18:38:17.220Z",
-   "redes": "Microsoft Limited,Microsoft Corporation,Microsoft Deutschland MCIO GmbH,Google LLC"
+   "visitas": 6755,
+   "genuinas": 6715,
+   "paginas": 292,
+   "ultima": "2026-11-29T19:10:40.701Z",
+   "redes": "Microsoft Deutschland MCIO GmbH,Microsoft Limited,Microsoft Corporation,Google LLC"
   },
   {
    "robot": "Meta-WebIndexer",
    "sitio": "bodasmx.com.mx",
-   "visitas": 4056,
-   "genuinas": 4026,
-   "paginas": 147,
-   "ultima": "2026-11-28T18:37:26.361Z",
+   "visitas": 4467,
+   "genuinas": 4437,
+   "paginas": 153,
+   "ultima": "2026-11-29T19:08:50.939Z",
    "redes": "Meta Platforms Ireland Limited,Google LLC"
   },
   {
    "robot": "PerplexityBot",
    "sitio": "ivaestudios.com",
-   "visitas": 4002,
+   "visitas": 4044,
    "genuinas": 0,
-   "paginas": 1337,
-   "ultima": "2026-11-28T18:18:43.938Z",
+   "paginas": 1338,
+   "ultima": "2026-11-29T19:06:28.262Z",
    "redes": "Amazon Technologies Inc.,Google LLC,Infraly, LLC"
   },
   {
    "robot": "Bytespider",
    "sitio": "ivaestudios.com",
-   "visitas": 2956,
-   "genuinas": 38,
-   "paginas": 1343,
-   "ultima": "2026-11-28T18:38:45.653Z",
+   "visitas": 2945,
+   "genuinas": 39,
+   "paginas": 1345,
+   "ultima": "2026-11-29T19:03:59.591Z",
    "redes": "Amazon Data Services Singapore,ZEN-HK,M247 Europe SRL,Beijing Zhonglianlixin Technology Co., Ltd.,Zenlayer Inc,CHINANET hebei province network,China Unicom Hebei province network,Google LLC,Beijing Sinnet Technology Co., Ltd.,Beijing Guanghuan Xinwang Digital Technology co.Ltd"
   },
   {
    "robot": "Amazonbot",
    "sitio": "ivaestudios.com",
-   "visitas": 2385,
-   "genuinas": 2316,
+   "visitas": 2335,
+   "genuinas": 2266,
    "paginas": 1207,
-   "ultima": "2026-11-28T18:42:05.535Z",
-   "redes": "Amazon Data Services Northern Virginia,Amazon Technologies Inc.,Amazon.com, Inc.,Google LLC"
+   "ultima": "2026-11-29T18:41:25.570Z",
+   "redes": "Amazon Technologies Inc.,Amazon Data Services Northern Virginia,Amazon.com, Inc.,Google LLC"
   },
   {
    "robot": "OAI-SearchBot",
    "sitio": "ivaestudios.com",
-   "visitas": 2133,
-   "genuinas": 2059,
-   "paginas": 1070,
-   "ultima": "2026-11-28T18:16:39.982Z",
-   "redes": "Microsoft Limited,Google LLC,UNINET,Microsoft Deutschland MCIO GmbH,Infraly, LLC"
+   "visitas": 2197,
+   "genuinas": 2123,
+   "paginas": 1065,
+   "ultima": "2026-11-29T19:09:03.471Z",
+   "redes": "Microsoft Limited,Google LLC,UNINET,Microsoft Deutschland MCIO GmbH,Infraly, LLC,Microsoft Corporation"
   },
   {
    "robot": "Bingbot",
    "sitio": "ivaestudios.com",
-   "visitas": 2056,
-   "genuinas": 1977,
-   "paginas": 1044,
-   "ultima": "2026-11-28T18:43:22.805Z",
+   "visitas": 1976,
+   "genuinas": 1897,
+   "paginas": 1016,
+   "ultima": "2026-11-29T18:57:42.929Z",
    "redes": "Microsoft Corporation,UNINET,Google LLC,Infraly, LLC"
-  },
-  {
-   "robot": "YandexBot",
-   "sitio": "ivaestudios.com",
-   "visitas": 1721,
-   "genuinas": 1713,
-   "paginas": 1067,
-   "ultima": "2026-11-27T19:01:05.972Z",
-   "redes": "Yandex enterprise network,Infraly, LLC"
   },
   {
    "robot": "Googlebot",
    "sitio": "ivaestudios.com",
-   "visitas": 1665,
-   "genuinas": 1498,
-   "paginas": 852,
-   "ultima": "2026-11-28T18:31:16.897Z",
-   "redes": "Google LLC,1337 Services GmbH,ALEXHOST S.R.L.,T-Mobile USA, Inc.,Cloudflare, Inc.,RCN,Verizon Business,YouTube, LLC,Infraly, LLC"
+   "visitas": 1678,
+   "genuinas": 1512,
+   "paginas": 848,
+   "ultima": "2026-11-29T18:42:41.190Z",
+   "redes": "Google LLC,ALEXHOST S.R.L.,T-Mobile USA, Inc.,Cloudflare, Inc.,RCN,Verizon Business,YouTube, LLC,Infraly, LLC"
+  },
+  {
+   "robot": "YandexBot",
+   "sitio": "ivaestudios.com",
+   "visitas": 1604,
+   "genuinas": 1596,
+   "paginas": 992,
+   "ultima": "2026-11-27T19:01:05.972Z",
+   "redes": "Yandex enterprise network,Infraly, LLC"
   },
   {
    "robot": "YandexBot",
    "sitio": "bodasmx.com.mx",
-   "visitas": 1551,
-   "genuinas": 1549,
+   "visitas": 1561,
+   "genuinas": 1560,
    "paginas": 725,
-   "ultima": "2026-11-28T18:10:37.551Z",
+   "ultima": "2026-11-29T17:59:05.131Z",
    "redes": "Yandex enterprise network"
   },
   {
    "robot": "Amazonbot",
    "sitio": "bodasmx.com.mx",
-   "visitas": 1426,
-   "genuinas": 1371,
+   "visitas": 1434,
+   "genuinas": 1379,
    "paginas": 695,
-   "ultima": "2026-11-28T18:31:50.465Z",
-   "redes": "Amazon Technologies Inc.,Amazon Data Services Northern Virginia,Amazon.com, Inc.,Google LLC"
+   "ultima": "2026-11-29T18:41:10.717Z",
+   "redes": "Amazon Data Services Northern Virginia,Amazon Technologies Inc.,Amazon.com, Inc.,Google LLC"
+  },
+  {
+   "robot": "Applebot",
+   "sitio": "ivaestudios.com",
+   "visitas": 1181,
+   "genuinas": 1116,
+   "paginas": 546,
+   "ultima": "2026-11-29T19:08:45.922Z",
+   "redes": "Apple Inc.,Google LLC"
   },
   {
    "robot": "ClaudeBot",
@@ -142,92 +151,74 @@
   {
    "robot": "Bingbot",
    "sitio": "bodasmx.com.mx",
-   "visitas": 879,
-   "genuinas": 829,
-   "paginas": 422,
-   "ultima": "2026-11-28T18:12:00.930Z",
+   "visitas": 898,
+   "genuinas": 848,
+   "paginas": 425,
+   "ultima": "2026-11-29T19:02:44.077Z",
    "redes": "Microsoft Corporation,Google LLC,Microsoft Corp"
-  },
-  {
-   "robot": "Applebot",
-   "sitio": "ivaestudios.com",
-   "visitas": 873,
-   "genuinas": 808,
-   "paginas": 342,
-   "ultima": "2026-11-28T18:27:06.720Z",
-   "redes": "Apple Inc.,Google LLC"
   },
   {
    "robot": "ChatGPT-User",
    "sitio": "ivaestudios.com",
-   "visitas": 793,
-   "genuinas": 690,
-   "paginas": 305,
-   "ultima": "2026-11-28T18:33:23.343Z",
-   "redes": "Microsoft Limited,Microsoft Corporation,Google LLC,Microsoft Deutschland MCIO GmbH,Cloudflare, Inc.,Microsoft do Brasil Imp. e Com. Software e Video G,New York,Microsoft Singapore Pte. Ltd.,SIA Singularity Telecom,Infraly, LLC"
+   "visitas": 820,
+   "genuinas": 717,
+   "paginas": 312,
+   "ultima": "2026-11-29T18:43:01.885Z",
+   "redes": "Microsoft Limited,Google LLC,Microsoft Corporation,Microsoft Deutschland MCIO GmbH,Cloudflare, Inc.,Microsoft do Brasil Imp. e Com. Software e Video G,New York,Microsoft Singapore Pte. Ltd.,SIA Singularity Telecom,Infraly, LLC"
   },
   {
    "robot": "Meta-ExternalAds",
    "sitio": "ivaestudios.com",
-   "visitas": 765,
-   "genuinas": 765,
+   "visitas": 744,
+   "genuinas": 744,
    "paginas": 23,
-   "ultima": "2026-11-28T13:15:05.384Z",
+   "ultima": "2026-11-29T16:51:41.310Z",
    "redes": "Meta Platforms Ireland Limited"
-  },
-  {
-   "robot": "Googlebot",
-   "sitio": "bodasmx.com.mx",
-   "visitas": 701,
-   "genuinas": 609,
-   "paginas": 248,
-   "ultima": "2026-11-28T18:20:46.518Z",
-   "redes": "Google LLC,Cloudflare, Inc."
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
-   "visitas": 699,
-   "genuinas": 566,
-   "paginas": 128,
-   "ultima": "2026-11-28T17:16:03.121Z",
-   "redes": "Anthropic, PBC,UNINET,Mega Cable, S.A. de C.V.,Private Customer,TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.,Gestión de direccionamiento UniNet,ABIX TELECOMUNICACIONES S.A. DE C.V.,Compañía Dominicana de Teléfonos S. A.,Google LLC,Hetzner Online GmbH,Etihad Etisalat,GLOBAL MOBILE OPERATOR,Optimum,Telefonica de Espana SAU Red de servicios IP Spain,Starlink Chile SpA,Ote SA (Hellenic Telecommunications Organisation),Nisatel Operator Publik i Telekomunikacioneve,Palo Alto Networks, Inc,RCN,ETB - Colombia,Cablemas Telecomunicaciones SA de CV,Chunghwa Telecom Data Communication Business Group,Comcast Cable Communications, LLC,VUELATECHNOLOGY S.A.S.,WI-NET Telecom SAC,Hostinger Operations UAB"
-  },
-  {
-   "robot": "ChatGPT-User",
-   "sitio": "bodasmx.com.mx",
-   "visitas": 690,
-   "genuinas": 635,
-   "paginas": 159,
-   "ultima": "2026-11-28T18:10:05.823Z",
-   "redes": "Microsoft Limited,Cloudflare, Inc.,Google LLC,Microsoft Corporation,Microsoft Deutschland MCIO GmbH"
   },
   {
    "robot": "GoogleOther",
    "sitio": "ivaestudios.com",
-   "visitas": 563,
-   "genuinas": 521,
-   "paginas": 435,
-   "ultima": "2026-11-28T17:56:52.129Z",
-   "redes": "Google LLC,Yadkin Valley Telephone,Summit Broadband,YouTube, LLC,Comcast Cable Communications, LLC,T-Mobile USA, Inc.,Midcontinent Communications,Clarity Telecom LLC,Cablevision Infrastructure,MINERVA ENGINEERING,PenTeleData House Account,CTS Telecom, Inc,RCN,FyberCom, LLC"
+   "visitas": 723,
+   "genuinas": 677,
+   "paginas": 521,
+   "ultima": "2026-11-29T19:04:55.145Z",
+   "redes": "Google LLC,YouTube, LLC,Comcast Cable Communications, LLC,T-Mobile USA, Inc.,Midcontinent Communications,Clarity Telecom LLC,Cablevision Infrastructure,MINERVA ENGINEERING,PenTeleData House Account,CTS Telecom, Inc,RCN,FyberCom, LLC,Unite Private Networks,Verizon Business"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "visitas": 711,
+   "genuinas": 577,
+   "paginas": 124,
+   "ultima": "2026-11-29T19:02:26.607Z",
+   "redes": "Anthropic, PBC,Private Customer,TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.,Gestión de direccionamiento UniNet,ABIX TELECOMUNICACIONES S.A. DE C.V.,Compañía Dominicana de Teléfonos S. A.,Google LLC,Hetzner Online GmbH,UNINET,Etihad Etisalat,GLOBAL MOBILE OPERATOR,Optimum,Telefonica de Espana SAU Red de servicios IP Spain,Starlink Chile SpA,Ote SA (Hellenic Telecommunications Organisation),Nisatel Operator Publik i Telekomunikacioneve,Palo Alto Networks, Inc,RCN,ETB - Colombia,Cablemas Telecomunicaciones SA de CV,Chunghwa Telecom Data Communication Business Group,Comcast Cable Communications, LLC,VUELATECHNOLOGY S.A.S.,WI-NET Telecom SAC,Hostinger Operations UAB,Cellcom Fixed Line Communication L.P,FIRE DOG SSC, LLC"
+  },
+  {
+   "robot": "Googlebot",
+   "sitio": "bodasmx.com.mx",
+   "visitas": 706,
+   "genuinas": 614,
+   "paginas": 244,
+   "ultima": "2026-11-29T15:47:33.550Z",
+   "redes": "Google LLC,Cloudflare, Inc."
+  },
+  {
+   "robot": "ChatGPT-User",
+   "sitio": "bodasmx.com.mx",
+   "visitas": 697,
+   "genuinas": 644,
+   "paginas": 159,
+   "ultima": "2026-11-29T18:48:05.071Z",
+   "redes": "Microsoft Limited,Google LLC,Microsoft Corporation,Microsoft Deutschland MCIO GmbH,Cloudflare, Inc."
   },
   {
    "robot": "ClaudeBot",
    "sitio": "ivaestudios.com",
-   "visitas": 455,
-   "genuinas": 377,
-   "paginas": 314,
-   "ultima": "2026-11-28T18:41:59.852Z",
+   "visitas": 445,
+   "genuinas": 367,
+   "paginas": 298,
+   "ultima": "2026-11-29T01:37:02.500Z",
    "redes": "Anthropic, PBC,Google LLC,Infraly, LLC"
-  },
-  {
-   "robot": "GPTBot",
-   "sitio": "ivaestudios.com",
-   "visitas": 438,
-   "genuinas": 372,
-   "paginas": 387,
-   "ultima": "2026-11-28T03:51:49.198Z",
-   "redes": "Microsoft Limited,Google LLC,Infraly, LLC"
   },
   {
    "robot": "GPTBot",
@@ -235,23 +226,32 @@
    "visitas": 368,
    "genuinas": 307,
    "paginas": 329,
-   "ultima": "2026-11-28T15:05:32.664Z",
-   "redes": "Microsoft Limited,Google LLC"
+   "ultima": "2026-11-29T15:09:52.605Z",
+   "redes": "Google LLC,Microsoft Limited"
+  },
+  {
+   "robot": "GPTBot",
+   "sitio": "ivaestudios.com",
+   "visitas": 331,
+   "genuinas": 265,
+   "paginas": 280,
+   "ultima": "2026-11-29T03:54:35.214Z",
+   "redes": "Microsoft Limited,Google LLC,Infraly, LLC"
   },
   {
    "robot": "PerplexityBot",
    "sitio": "bodasmx.com.mx",
-   "visitas": 258,
+   "visitas": 285,
    "genuinas": 0,
-   "paginas": 132,
-   "ultima": "2026-11-28T18:18:41.923Z",
+   "paginas": 144,
+   "ultima": "2026-11-29T18:26:57.723Z",
    "redes": "Amazon Technologies Inc.,Google LLC"
   },
   {
    "robot": "Meta-WebIndexer (en vivo)",
    "sitio": "ivaestudios.com",
-   "visitas": 192,
-   "genuinas": 192,
+   "visitas": 186,
+   "genuinas": 186,
    "paginas": 52,
    "ultima": "2026-11-20T17:56:28.250Z",
    "redes": "Cloudflare, Inc."
@@ -268,38 +268,29 @@
   {
    "robot": "Applebot",
    "sitio": "bodasmx.com.mx",
-   "visitas": 171,
-   "genuinas": 134,
-   "paginas": 64,
+   "visitas": 165,
+   "genuinas": 128,
+   "paginas": 63,
    "ultima": "2026-11-26T11:20:58.172Z",
-   "redes": "Apple Inc.,Google LLC"
+   "redes": "Google LLC,Apple Inc."
   },
   {
    "robot": "FacebookExternalHit",
    "sitio": "bodasmx.com.mx",
-   "visitas": 129,
-   "genuinas": 125,
+   "visitas": 141,
+   "genuinas": 137,
    "paginas": 9,
-   "ultima": "2026-11-28T11:00:26.184Z",
+   "ultima": "2026-11-29T08:08:00.553Z",
    "redes": "Meta Platforms Ireland Limited,Charter Communications Inc,Uninet S.A. de C.V.,Television Internacional, S.A. de C.V.,UNINET"
   },
   {
    "robot": "Claude-User",
    "sitio": "ivaestudios-website.pages.dev",
-   "visitas": 123,
-   "genuinas": 88,
-   "paginas": 20,
-   "ultima": "2026-11-27T18:37:43.696Z",
-   "redes": "Anthropic, PBC,Mega Cable, S.A. de C.V.,Private Customer,TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.,ABIX TELECOMUNICACIONES S.A. DE C.V.,Magenta Austria,Compañía Dominicana de Teléfonos S. A.,UNINET,Etihad Etisalat,Optimum,Telefonica de Espana SAU Red de servicios IP Spain,Starlink Chile SpA,Ote SA (Hellenic Telecommunications Organisation),Nisatel Operator Publik i Telekomunikacioneve,Hetzner Online GmbH,ETB - Colombia,Cablemas Telecomunicaciones SA de CV,Chunghwa Telecom Data Communication Business Group,Comcast Cable Communications, LLC,WI-NET Telecom SAC,Gestión de direccionamiento UniNet,Hostinger Operations UAB"
-  },
-  {
-   "robot": "YouBot",
-   "sitio": "ivaestudios.com",
-   "visitas": 111,
-   "genuinas": 0,
-   "paginas": 84,
-   "ultima": "2026-11-27T23:21:49.527Z",
-   "redes": "You.com,Google LLC"
+   "visitas": 122,
+   "genuinas": 85,
+   "paginas": 17,
+   "ultima": "2026-11-29T17:26:44.408Z",
+   "redes": "Private Customer,TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.,ABIX TELECOMUNICACIONES S.A. DE C.V.,Anthropic, PBC,Magenta Austria,Compañía Dominicana de Teléfonos S. A.,UNINET,Etihad Etisalat,Optimum,Telefonica de Espana SAU Red de servicios IP Spain,Starlink Chile SpA,Ote SA (Hellenic Telecommunications Organisation),Nisatel Operator Publik i Telekomunikacioneve,Hetzner Online GmbH,ETB - Colombia,Cablemas Telecomunicaciones SA de CV,Chunghwa Telecom Data Communication Business Group,Comcast Cable Communications, LLC,WI-NET Telecom SAC,Gestión de direccionamiento UniNet,Hostinger Operations UAB,Cellcom Fixed Line Communication L.P,FIRE DOG SSC, LLC,Google LLC"
   },
   {
    "robot": "DuckAssistBot",
@@ -307,24 +298,33 @@
    "visitas": 104,
    "genuinas": 40,
    "paginas": 78,
-   "ultima": "2026-11-27T23:09:10.895Z",
+   "ultima": "2026-11-29T17:35:12.173Z",
    "redes": "Microsoft Limited,Microsoft Corporation,Google LLC,Microsoft Deutschland MCIO GmbH"
+  },
+  {
+   "robot": "YouBot",
+   "sitio": "ivaestudios.com",
+   "visitas": 98,
+   "genuinas": 0,
+   "paginas": 79,
+   "ultima": "2026-11-29T02:21:33.251Z",
+   "redes": "You.com,Google LLC"
   },
   {
    "robot": "Bravebot",
    "sitio": "ivaestudios.com",
-   "visitas": 96,
-   "genuinas": 29,
-   "paginas": 86,
-   "ultima": "2026-11-28T17:04:39.593Z",
+   "visitas": 95,
+   "genuinas": 28,
+   "paginas": 84,
+   "ultima": "2026-11-29T02:19:53.469Z",
    "redes": "Hetzner Online GmbH,Google LLC,Brave Software, Inc."
   },
   {
    "robot": "Meta-WebIndexer (en vivo)",
    "sitio": "bodasmx.com.mx",
-   "visitas": 91,
-   "genuinas": 91,
-   "paginas": 28,
+   "visitas": 85,
+   "genuinas": 85,
+   "paginas": 26,
    "ultima": "2026-11-20T17:55:45.725Z",
    "redes": "Cloudflare, Inc."
   },
@@ -376,20 +376,20 @@
   {
    "robot": "DuckDuckBot",
    "sitio": "ivaestudios.com",
-   "visitas": 57,
-   "genuinas": 57,
+   "visitas": 58,
+   "genuinas": 58,
    "paginas": 13,
-   "ultima": "2026-11-28T15:32:51.039Z",
+   "ultima": "2026-11-29T00:40:41.250Z",
    "redes": "Microsoft Corporation,Microsoft Limited,Microsoft Deutschland MCIO GmbH,Microsoft Limited UK"
   },
   {
    "robot": "Claude-User",
    "sitio": "bodasmx.com.mx",
-   "visitas": 54,
-   "genuinas": 8,
+   "visitas": 52,
+   "genuinas": 6,
    "paginas": 34,
    "ultima": "2026-11-23T13:17:51.331Z",
-   "redes": "Anthropic, PBC,Google LLC,UNINET,Packethub Czechia"
+   "redes": "Google LLC,Anthropic, PBC,UNINET,Packethub Czechia"
   },
   {
    "robot": "Meta-ExternalFetcher",
@@ -406,8 +406,8 @@
    "visitas": 51,
    "genuinas": 6,
    "paginas": 29,
-   "ultima": "2026-11-24T01:54:35.198Z",
-   "redes": "Microsoft Corporation,Google LLC,Microsoft Limited"
+   "ultima": "2026-11-29T08:26:15.075Z",
+   "redes": "Google LLC,Microsoft Corporation,Microsoft Limited"
   },
   {
    "robot": "Perplexity-User",
@@ -439,10 +439,10 @@
   {
    "robot": "GoogleOther",
    "sitio": "bodasmx.com.mx",
-   "visitas": 11,
-   "genuinas": 11,
-   "paginas": 7,
-   "ultima": "2026-11-27T03:15:10.115Z",
+   "visitas": 36,
+   "genuinas": 36,
+   "paginas": 29,
+   "ultima": "2026-11-29T15:44:35.228Z",
    "redes": "Google LLC"
   },
   {
@@ -457,9 +457,9 @@
   {
    "robot": "ChatGPT-User",
    "sitio": "ivaestudios-website.pages.dev",
-   "visitas": 4,
+   "visitas": 3,
    "genuinas": 0,
-   "paginas": 4,
+   "paginas": 3,
    "ultima": "2026-11-28T02:49:02.708Z",
    "redes": "Cloudflare, Inc."
   },
@@ -502,76 +502,208 @@
  ],
  "porDia": [
   {
+   "dia": "2026-11-29",
+   "robot": "Meta-WebIndexer",
+   "visitas": 1901,
+   "genuinas": 1901
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Meta-ExternalAgent",
+   "visitas": 594,
+   "genuinas": 594
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "FacebookExternalHit",
+   "visitas": 441,
+   "genuinas": 439
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "OAI-SearchBot",
+   "visitas": 413,
+   "genuinas": 413
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Applebot",
+   "visitas": 283,
+   "genuinas": 283
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "GoogleOther",
+   "visitas": 159,
+   "genuinas": 153
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Amazonbot",
+   "visitas": 154,
+   "genuinas": 154
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Bingbot",
+   "visitas": 147,
+   "genuinas": 147
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Bytespider",
+   "visitas": 115,
+   "genuinas": 1
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Googlebot",
+   "visitas": 92,
+   "genuinas": 92
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "PerplexityBot",
+   "visitas": 82,
+   "genuinas": 0
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "ChatGPT-User",
+   "visitas": 77,
+   "genuinas": 77
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Claude-User",
+   "visitas": 54,
+   "genuinas": 44
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "YandexBot",
+   "visitas": 46,
+   "genuinas": 46
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Meta-ExternalAds",
+   "visitas": 14,
+   "genuinas": 14
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "ClaudeBot",
+   "visitas": 5,
+   "genuinas": 5
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "GPTBot",
+   "visitas": 4,
+   "genuinas": 4
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "DuckAssistBot",
+   "visitas": 3,
+   "genuinas": 3
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "YouBot",
+   "visitas": 3,
+   "genuinas": 0
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "Bravebot",
+   "visitas": 1,
+   "genuinas": 1
+  },
+  {
+   "dia": "2026-11-29",
+   "robot": "DuckDuckBot",
+   "visitas": 1,
+   "genuinas": 1
+  },
+  {
    "dia": "2026-11-28",
    "robot": "Meta-WebIndexer",
-   "visitas": 1496,
-   "genuinas": 1496
+   "visitas": 1941,
+   "genuinas": 1941
   },
   {
    "dia": "2026-11-28",
    "robot": "Meta-ExternalAgent",
-   "visitas": 557,
-   "genuinas": 557
+   "visitas": 773,
+   "genuinas": 773
   },
   {
    "dia": "2026-11-28",
    "robot": "OAI-SearchBot",
-   "visitas": 418,
-   "genuinas": 418
+   "visitas": 547,
+   "genuinas": 547
   },
   {
    "dia": "2026-11-28",
    "robot": "FacebookExternalHit",
-   "visitas": 314,
-   "genuinas": 313
-  },
-  {
-   "dia": "2026-11-28",
-   "robot": "Amazonbot",
-   "visitas": 183,
-   "genuinas": 183
+   "visitas": 394,
+   "genuinas": 391
   },
   {
    "dia": "2026-11-28",
    "robot": "PerplexityBot",
-   "visitas": 160,
+   "visitas": 249,
    "genuinas": 0
   },
   {
    "dia": "2026-11-28",
-   "robot": "YandexBot",
-   "visitas": 121,
-   "genuinas": 121
+   "robot": "Amazonbot",
+   "visitas": 232,
+   "genuinas": 232
   },
   {
    "dia": "2026-11-28",
    "robot": "Bingbot",
-   "visitas": 108,
-   "genuinas": 108
+   "visitas": 141,
+   "genuinas": 141
+  },
+  {
+   "dia": "2026-11-28",
+   "robot": "YandexBot",
+   "visitas": 123,
+   "genuinas": 123
   },
   {
    "dia": "2026-11-28",
    "robot": "Bytespider",
-   "visitas": 95,
+   "visitas": 112,
    "genuinas": 2
   },
   {
    "dia": "2026-11-28",
    "robot": "ChatGPT-User",
-   "visitas": 68,
-   "genuinas": 57
-  },
-  {
-   "dia": "2026-11-28",
-   "robot": "Googlebot",
-   "visitas": 63,
-   "genuinas": 46
+   "visitas": 97,
+   "genuinas": 86
   },
   {
    "dia": "2026-11-28",
    "robot": "Applebot",
-   "visitas": 53,
-   "genuinas": 53
+   "visitas": 92,
+   "genuinas": 92
+  },
+  {
+   "dia": "2026-11-28",
+   "robot": "Googlebot",
+   "visitas": 77,
+   "genuinas": 60
+  },
+  {
+   "dia": "2026-11-28",
+   "robot": "GoogleOther",
+   "visitas": 63,
+   "genuinas": 63
   },
   {
    "dia": "2026-11-28",
@@ -581,21 +713,15 @@
   },
   {
    "dia": "2026-11-28",
-   "robot": "GoogleOther",
-   "visitas": 27,
-   "genuinas": 27
-  },
-  {
-   "dia": "2026-11-28",
    "robot": "Claude-User",
-   "visitas": 25,
-   "genuinas": 25
+   "visitas": 33,
+   "genuinas": 33
   },
   {
    "dia": "2026-11-28",
    "robot": "ClaudeBot",
-   "visitas": 16,
-   "genuinas": 16
+   "visitas": 28,
+   "genuinas": 28
   },
   {
    "dia": "2026-11-28",
@@ -606,8 +732,8 @@
   {
    "dia": "2026-11-28",
    "robot": "DuckDuckBot",
-   "visitas": 2,
-   "genuinas": 2
+   "visitas": 3,
+   "genuinas": 3
   },
   {
    "dia": "2026-11-28",
@@ -2360,141 +2486,51 @@
    "robot": "YouBot",
    "visitas": 3,
    "genuinas": 0
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Meta-ExternalAgent",
-   "visitas": 778,
-   "genuinas": 778
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "OAI-SearchBot",
-   "visitas": 522,
-   "genuinas": 522
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "FacebookExternalHit",
-   "visitas": 329,
-   "genuinas": 325
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Amazonbot",
-   "visitas": 245,
-   "genuinas": 245
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Bingbot",
-   "visitas": 241,
-   "genuinas": 241
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "YandexBot",
-   "visitas": 155,
-   "genuinas": 154
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Meta-WebIndexer",
-   "visitas": 144,
-   "genuinas": 144
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Bytespider",
-   "visitas": 143,
-   "genuinas": 0
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "GPTBot",
-   "visitas": 111,
-   "genuinas": 111
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "PerplexityBot",
-   "visitas": 102,
-   "genuinas": 0
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Googlebot",
-   "visitas": 88,
-   "genuinas": 87
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "ChatGPT-User",
-   "visitas": 73,
-   "genuinas": 70
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Claude-User",
-   "visitas": 53,
-   "genuinas": 46
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Meta-ExternalAds",
-   "visitas": 35,
-   "genuinas": 35
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "ClaudeBot",
-   "visitas": 27,
-   "genuinas": 27
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Applebot",
-   "visitas": 20,
-   "genuinas": 20
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "YouBot",
-   "visitas": 16,
-   "genuinas": 0
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Meta-WebIndexer (en vivo)",
-   "visitas": 12,
-   "genuinas": 12
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "GoogleOther",
-   "visitas": 10,
-   "genuinas": 8
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "DuckAssistBot",
-   "visitas": 3,
-   "genuinas": 3
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "Bravebot",
-   "visitas": 2,
-   "genuinas": 2
-  },
-  {
-   "dia": "2026-11-14",
-   "robot": "DuckDuckBot",
-   "visitas": 1,
-   "genuinas": 1
   }
  ],
  "copia": [
+  {
+   "robot": "Claude-User",
+   "ruta": "/blog/mexico-destination-wedding-cost-breakdown-2026",
+   "visitas": 8,
+   "genuinas": 7,
+   "ultima": "2026-11-29T17:26:44.408Z"
+  },
+  {
+   "robot": "Claude-User",
+   "ruta": "/robots.txt",
+   "visitas": 41,
+   "genuinas": 41,
+   "ultima": "2026-11-29T17:26:44.061Z"
+  },
+  {
+   "robot": "Claude-User",
+   "ruta": "/blog/restaurant-social-media-mexico-2026",
+   "visitas": 19,
+   "genuinas": 8,
+   "ultima": "2026-11-29T16:37:14.010Z"
+  },
+  {
+   "robot": "Claude-User",
+   "ruta": "/blog/wedding-photography-cancun-cost-2026",
+   "visitas": 6,
+   "genuinas": 5,
+   "ultima": "2026-11-29T15:43:24.088Z"
+  },
+  {
+   "robot": "Claude-User",
+   "ruta": "/blog/all-inclusive-resort-photographer",
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T15:31:08.103Z"
+  },
+  {
+   "robot": "Claude-User",
+   "ruta": "/post-luxury-family-photoshoot-cost-cancun-2026",
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T09:51:41.546Z"
+  },
   {
    "robot": "Googlebot",
    "ruta": "/_redirects",
@@ -2553,13 +2589,6 @@
   },
   {
    "robot": "Claude-User",
-   "ruta": "/robots.txt",
-   "visitas": 41,
-   "genuinas": 41,
-   "ultima": "2026-11-27T18:37:43.362Z"
-  },
-  {
-   "robot": "Claude-User",
    "ruta": "/social-media-luxury-hotels-mexico",
    "visitas": 8,
    "genuinas": 3,
@@ -2567,31 +2596,10 @@
   },
   {
    "robot": "Claude-User",
-   "ruta": "/blog/wedding-photography-cancun-cost-2026",
-   "visitas": 5,
-   "genuinas": 4,
-   "ultima": "2026-11-27T05:35:44.492Z"
-  },
-  {
-   "robot": "Claude-User",
-   "ruta": "/blog/mexico-destination-wedding-cost-breakdown-2026",
-   "visitas": 8,
-   "genuinas": 7,
-   "ultima": "2026-11-27T05:09:20.416Z"
-  },
-  {
-   "robot": "Claude-User",
    "ruta": "/ivae-marketing",
    "visitas": 3,
    "genuinas": 2,
    "ultima": "2026-11-27T03:25:23.916Z"
-  },
-  {
-   "robot": "Claude-User",
-   "ruta": "/blog/restaurant-social-media-mexico-2026",
-   "visitas": 19,
-   "genuinas": 9,
-   "ultima": "2026-11-26T23:28:10.238Z"
   },
   {
    "robot": "Claude-User",
@@ -2613,13 +2621,6 @@
    "visitas": 1,
    "genuinas": 0,
    "ultima": "2026-11-26T11:59:30.121Z"
-  },
-  {
-   "robot": "Claude-User",
-   "ruta": "/post-luxury-family-photoshoot-cost-cancun-2026",
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-26T05:58:10.173Z"
   },
   {
    "robot": "Claude-User",
@@ -2694,7 +2695,7 @@
   {
    "robot": "Claude-User",
    "ruta": "/social-media-restaurants-cancun",
-   "visitas": 2,
+   "visitas": 1,
    "genuinas": 0,
    "ultima": "2026-11-23T10:28:52.087Z"
   },
@@ -2718,82 +2719,17 @@
    "visitas": 1,
    "genuinas": 1,
    "ultima": "2026-11-18T07:05:39.632Z"
-  },
-  {
-   "robot": "Claude-User",
-   "ruta": "/blog/all-inclusive-resort-photographer",
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-17T14:09:59.287Z"
-  },
-  {
-   "robot": "ChatGPT-User",
-   "ruta": "/",
-   "visitas": 1,
-   "genuinas": 0,
-   "ultima": "2026-11-14T23:22:24.502Z"
-  },
-  {
-   "robot": "Claude-User",
-   "ruta": "/cenote-photographer-tulum",
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-14T19:08:26.835Z"
-  },
-  {
-   "robot": "Claude-User",
-   "ruta": "/blog/drone-photography-cancun-resorts",
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-14T19:08:26.806Z"
-  },
-  {
-   "robot": "Claude-User",
-   "ruta": "/cancun-wedding-cost-2026",
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-14T19:03:16.182Z"
   }
  ],
  "rutasClaude": [
-  {
-   "robot": "ClaudeBot",
-   "sitio": "ivaestudios.com",
-   "ruta": "/sitemap-images.xml",
-   "estado": 200,
-   "visitas": 46,
-   "genuinas": 46,
-   "ultima": "2026-11-28T18:41:59.852Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "ivaestudios.com",
-   "ruta": "/sitemap.xml",
-   "estado": 200,
-   "visitas": 44,
-   "genuinas": 44,
-   "ultima": "2026-11-28T18:41:59.353Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "ivaestudios.com",
-   "ruta": "/robots.txt",
-   "estado": 304,
-   "visitas": 46,
-   "genuinas": 46,
-   "ultima": "2026-11-28T18:41:59.324Z",
-   "red": "Anthropic, PBC"
-  },
   {
    "robot": "Claude-User",
    "sitio": "ivaestudios.com",
    "ruta": "/api/mcp",
    "estado": 200,
-   "visitas": 360,
-   "genuinas": 360,
-   "ultima": "2026-11-28T17:16:03.121Z",
+   "visitas": 373,
+   "genuinas": 373,
+   "ultima": "2026-11-29T19:02:26.607Z",
    "red": "Anthropic, PBC"
   },
   {
@@ -2801,9 +2737,219 @@
    "sitio": "ivaestudios.com",
    "ruta": "/api/mcp",
    "estado": 202,
-   "visitas": 109,
-   "genuinas": 109,
-   "ultima": "2026-11-28T17:16:02.376Z",
+   "visitas": 113,
+   "genuinas": 113,
+   "ultima": "2026-11-29T19:02:26.421Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/mexico-destination-wedding-cost-breakdown-2026",
+   "estado": 200,
+   "visitas": 8,
+   "genuinas": 7,
+   "ultima": "2026-11-29T17:26:44.894Z",
+   "red": "Comcast Cable Communications, LLC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios-website.pages.dev",
+   "ruta": "/blog/mexico-destination-wedding-cost-breakdown-2026",
+   "estado": 301,
+   "visitas": 8,
+   "genuinas": 7,
+   "ultima": "2026-11-29T17:26:44.408Z",
+   "red": "Comcast Cable Communications, LLC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios-website.pages.dev",
+   "ruta": "/robots.txt",
+   "estado": 301,
+   "visitas": 41,
+   "genuinas": 41,
+   "ultima": "2026-11-29T17:26:44.061Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/restaurant-social-media-mexico-2026",
+   "estado": 200,
+   "visitas": 19,
+   "genuinas": 8,
+   "ultima": "2026-11-29T16:37:17.322Z",
+   "red": "UNINET"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios-website.pages.dev",
+   "ruta": "/blog/restaurant-social-media-mexico-2026",
+   "estado": 301,
+   "visitas": 19,
+   "genuinas": 8,
+   "ultima": "2026-11-29T16:37:14.010Z",
+   "red": "UNINET"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/mexico-based-vs-fly-in-photographer-pros-cons",
+   "estado": 200,
+   "visitas": 4,
+   "genuinas": 2,
+   "ultima": "2026-11-29T16:09:15.113Z",
+   "red": "FIRE DOG SSC, LLC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/wedding-photography-cancun-cost-2026",
+   "estado": 200,
+   "visitas": 6,
+   "genuinas": 5,
+   "ultima": "2026-11-29T15:43:24.450Z",
+   "red": "Compañía Dominicana de Teléfonos S. A."
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios-website.pages.dev",
+   "ruta": "/blog/wedding-photography-cancun-cost-2026",
+   "estado": 301,
+   "visitas": 6,
+   "genuinas": 5,
+   "ultima": "2026-11-29T15:43:24.088Z",
+   "red": "Compañía Dominicana de Teléfonos S. A."
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/all-inclusive-resort-photographer-mexico",
+   "estado": 200,
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T15:31:22.002Z",
+   "red": "FIRE DOG SSC, LLC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/all-inclusive-resort-photographer",
+   "estado": 301,
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T15:31:21.941Z",
+   "red": "FIRE DOG SSC, LLC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios-website.pages.dev",
+   "ruta": "/blog/all-inclusive-resort-photographer",
+   "estado": 301,
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T15:31:08.103Z",
+   "red": "FIRE DOG SSC, LLC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/luxury-family-photoshoot-cost-cancun-2026",
+   "estado": 200,
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T09:51:53.325Z",
+   "red": "Cellcom Fixed Line Communication L.P"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/post-luxury-family-photoshoot-cost-cancun-2026",
+   "estado": 301,
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T09:51:53.267Z",
+   "red": "Cellcom Fixed Line Communication L.P"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios-website.pages.dev",
+   "ruta": "/post-luxury-family-photoshoot-cost-cancun-2026",
+   "estado": 301,
+   "visitas": 2,
+   "genuinas": 1,
+   "ultima": "2026-11-29T09:51:41.546Z",
+   "red": "Cellcom Fixed Line Communication L.P"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/videografo-bodas-destino-mexico",
+   "estado": 200,
+   "visitas": 1,
+   "genuinas": 1,
+   "ultima": "2026-11-29T06:24:53.472Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/water-park-lazy-river-resorts-cancun",
+   "estado": 200,
+   "visitas": 1,
+   "genuinas": 1,
+   "ultima": "2026-11-29T05:35:21.663Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/luxury-family-photos-cancun",
+   "estado": 200,
+   "visitas": 1,
+   "genuinas": 1,
+   "ultima": "2026-11-29T02:37:42.287Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "Claude-User",
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/kids-clubs-all-inclusive-resorts-cancun",
+   "estado": 200,
+   "visitas": 2,
+   "genuinas": 2,
+   "ultima": "2026-11-29T02:29:29.733Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "ClaudeBot",
+   "sitio": "ivaestudios.com",
+   "ruta": "/sitemap-images.xml",
+   "estado": 200,
+   "visitas": 47,
+   "genuinas": 47,
+   "ultima": "2026-11-29T01:37:02.500Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "ClaudeBot",
+   "sitio": "ivaestudios.com",
+   "ruta": "/sitemap.xml",
+   "estado": 200,
+   "visitas": 47,
+   "genuinas": 47,
+   "ultima": "2026-11-29T01:37:02.077Z",
+   "red": "Anthropic, PBC"
+  },
+  {
+   "robot": "ClaudeBot",
+   "sitio": "ivaestudios.com",
+   "ruta": "/robots.txt",
+   "estado": 304,
+   "visitas": 48,
+   "genuinas": 48,
+   "ultima": "2026-11-29T00:40:50.633Z",
    "red": "Anthropic, PBC"
   },
   {
@@ -2929,16 +3075,6 @@
   {
    "robot": "Claude-User",
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/kids-clubs-all-inclusive-resorts-cancun",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-27T18:55:38.889Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
    "ruta": "/destination-wedding-photographer-mexico",
    "estado": 200,
    "visitas": 2,
@@ -2971,19 +3107,9 @@
    "sitio": "ivaestudios.com",
    "ruta": "/robots.txt",
    "estado": 304,
-   "visitas": 25,
-   "genuinas": 25,
+   "visitas": 22,
+   "genuinas": 22,
    "ultima": "2026-11-27T18:37:43.599Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios-website.pages.dev",
-   "ruta": "/robots.txt",
-   "estado": 301,
-   "visitas": 41,
-   "genuinas": 41,
-   "ultima": "2026-11-27T18:37:43.362Z",
    "red": "Anthropic, PBC"
   },
   {
@@ -3039,46 +3165,6 @@
   {
    "robot": "Claude-User",
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/wedding-photography-cancun-cost-2026",
-   "estado": 200,
-   "visitas": 6,
-   "genuinas": 5,
-   "ultima": "2026-11-27T05:35:44.732Z",
-   "red": "Compañía Dominicana de Teléfonos S. A."
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios-website.pages.dev",
-   "ruta": "/blog/wedding-photography-cancun-cost-2026",
-   "estado": 301,
-   "visitas": 5,
-   "genuinas": 4,
-   "ultima": "2026-11-27T05:35:44.492Z",
-   "red": "Compañía Dominicana de Teléfonos S. A."
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/mexico-destination-wedding-cost-breakdown-2026",
-   "estado": 200,
-   "visitas": 8,
-   "genuinas": 7,
-   "ultima": "2026-11-27T05:09:20.709Z",
-   "red": "Comcast Cable Communications, LLC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios-website.pages.dev",
-   "ruta": "/blog/mexico-destination-wedding-cost-breakdown-2026",
-   "estado": 301,
-   "visitas": 8,
-   "genuinas": 7,
-   "ultima": "2026-11-27T05:09:20.416Z",
-   "red": "Comcast Cable Communications, LLC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
    "ruta": "/marketing-about",
    "estado": 200,
    "visitas": 3,
@@ -3105,26 +3191,6 @@
    "genuinas": 2,
    "ultima": "2026-11-27T03:25:23.916Z",
    "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/restaurant-social-media-mexico-2026",
-   "estado": 200,
-   "visitas": 19,
-   "genuinas": 9,
-   "ultima": "2026-11-26T23:28:20.089Z",
-   "red": "UNINET"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios-website.pages.dev",
-   "ruta": "/blog/restaurant-social-media-mexico-2026",
-   "estado": 301,
-   "visitas": 19,
-   "genuinas": 9,
-   "ultima": "2026-11-26T23:28:10.238Z",
-   "red": "UNINET"
   },
   {
    "robot": "Claude-User",
@@ -3158,46 +3224,6 @@
   },
   {
    "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/luxury-family-photoshoot-cost-cancun-2026",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-26T05:58:10.719Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
-   "ruta": "/post-luxury-family-photoshoot-cost-cancun-2026",
-   "estado": 301,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-26T05:58:10.516Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios-website.pages.dev",
-   "ruta": "/post-luxury-family-photoshoot-cost-cancun-2026",
-   "estado": 301,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-26T05:58:10.173Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "Claude-User",
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/mexico-based-vs-fly-in-photographer-pros-cons",
-   "estado": 200,
-   "visitas": 2,
-   "genuinas": 2,
-   "ultima": "2026-11-26T02:58:21.008Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "Claude-User",
    "sitio": "ivaestudios-website.pages.dev",
    "ruta": "/blog/mexico-based-vs-fly-in-photographer-pros-cons",
    "estado": 301,
@@ -3211,8 +3237,8 @@
    "sitio": "ivaestudios.com",
    "ruta": "/social-media-management",
    "estado": 200,
-   "visitas": 2,
-   "genuinas": 1,
+   "visitas": 1,
+   "genuinas": 0,
    "ultima": "2026-11-26T00:51:46.928Z",
    "red": "Gestión de direccionamiento UniNet"
   },
@@ -4195,159 +4221,134 @@
    "genuinas": 1,
    "ultima": "2026-11-25T09:32:24.080Z",
    "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/calendario/cuando-se-agotan-los-sabados-de-octubre-y-noviembre",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-25T09:32:23.990Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/fotografia/derecho-moral-del-fotografo-el-credito-no-se-compra",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-25T09:32:23.899Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/ciudades/casarse-en-puerto-vallarta-boda-en-yate-y-cuotas",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-25T09:32:23.811Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/fotografia/tornaboda-vale-la-pena-contratar-fotografo-y-cuanto",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-25T09:32:23.748Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/calendario/pacifico-o-caribe-cuando-empieza-la-temporada-de-ciclones",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-25T09:32:23.630Z",
-   "red": "Anthropic, PBC"
-  },
-  {
-   "robot": "ClaudeBot",
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/calendario/boda-en-julio-lluvias-vacaciones-y-tarifas",
-   "estado": 200,
-   "visitas": 1,
-   "genuinas": 1,
-   "ultima": "2026-11-25T09:32:23.522Z",
-   "red": "Anthropic, PBC"
   }
  ],
  "noExisten": [
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/null",
-   "visitas": 309,
+   "visitas": 343,
    "robots": "Meta-WebIndexer,Meta-ExternalAgent",
-   "ultima": "2026-11-28T15:21:08.881Z"
+   "ultima": "2026-11-29T15:13:04.035Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/tramites/null",
-   "visitas": 184,
+   "visitas": 201,
    "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T12:14:18.098Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/null",
-   "visitas": 148,
-   "robots": "Meta-WebIndexer,Meta-ExternalAgent",
-   "ultima": "2026-11-28T12:14:59.399Z"
+   "ultima": "2026-11-29T14:00:05.480Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/es/null",
-   "visitas": 144,
+   "visitas": 161,
    "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T12:22:59.960Z"
+   "ultima": "2026-11-29T14:27:47.664Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/null",
+   "visitas": 161,
+   "robots": "Meta-WebIndexer,Meta-ExternalAgent",
+   "ultima": "2026-11-29T13:36:18.442Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/es/blog/null",
-   "visitas": 123,
+   "visitas": 141,
    "robots": "Meta-ExternalAgent,Meta-WebIndexer",
-   "ultima": "2026-11-28T13:23:47.142Z"
+   "ultima": "2026-11-29T14:26:55.361Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/comparison/null",
-   "visitas": 49,
+   "visitas": 54,
    "robots": "Meta-WebIndexer,Meta-ExternalAgent",
-   "ultima": "2026-11-28T12:55:07.879Z"
+   "ultima": "2026-11-29T11:48:20.493Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/presupuesto/null",
-   "visitas": 49,
+   "visitas": 52,
    "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T09:32:18.369Z"
+   "ultima": "2026-11-29T10:05:00.031Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/lgbtq-couples-photographer-cancun-riviera-maya",
-   "visitas": 28,
+   "visitas": 29,
    "robots": "Googlebot,Meta-ExternalAgent",
-   "ultima": "2026-11-27T18:34:18.191Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/fotografo-bodas-mismo-sexo-cancun-lgbtq",
-   "visitas": 25,
-   "robots": "Googlebot,Meta-ExternalAgent",
-   "ultima": "2026-11-28T04:38:35.113Z"
+   "ultima": "2026-11-29T04:08:47.051Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/ciudades/null",
-   "visitas": 24,
+   "visitas": 28,
    "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T12:36:50.998Z"
+   "ultima": "2026-11-29T14:02:24.891Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/post/the-complete-guide-to-planning-a-photoshoot-in-cancun-2026",
    "visitas": 23,
    "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-28T11:06:05.288Z"
+   "ultima": "2026-11-29T18:09:50.537Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/category/body-products",
    "visitas": 23,
    "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T19:42:56.338Z"
+   "ultima": "2026-11-29T03:34:31.114Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/same-sex-wedding-photographer-cancun-lgbtq-inclusive",
    "visitas": 22,
-   "robots": "Meta-ExternalAgent,ChatGPT-User",
-   "ultima": "2026-11-27T20:23:34.485Z"
+   "robots": "ChatGPT-User,Meta-ExternalAgent",
+   "ultima": "2026-11-29T05:36:50.070Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/fotografo-bodas-mismo-sexo-cancun-lgbtq",
+   "visitas": 22,
+   "robots": "Googlebot,Meta-ExternalAgent",
+   "ultima": "2026-11-28T04:38:35.113Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/category/face-products",
+   "visitas": 21,
+   "robots": "Meta-ExternalAgent",
+   "ultima": "2026-11-29T05:14:47.464Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/post/what-to-wear-for-your-cancun-beach-photoshoot-the-complete-outfit-guide-2026",
+   "visitas": 21,
+   "robots": "Meta-ExternalAgent",
+   "ultima": "2026-11-29T03:45:49.384Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/terms-and-conditions",
+   "visitas": 21,
+   "robots": "Meta-ExternalAgent",
+   "ultima": "2026-11-28T23:47:55.756Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/category/all-products",
+   "visitas": 21,
+   "robots": "Meta-ExternalAgent",
+   "ultima": "2026-11-28T22:47:12.916Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/category/hair-products",
+   "visitas": 21,
+   "robots": "Meta-ExternalAgent",
+   "ultima": "2026-11-28T20:12:32.240Z"
   },
   {
    "sitio": "ivaestudios.com",
@@ -4357,25 +4358,11 @@
    "ultima": "2026-11-28T07:38:05.550Z"
   },
   {
-   "sitio": "ivaestudios.com",
-   "ruta": "/post/what-to-wear-for-your-cancun-beach-photoshoot-the-complete-outfit-guide-2026",
-   "visitas": 21,
-   "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T21:51:15.201Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/category/hair-products",
-   "visitas": 21,
-   "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T13:46:46.541Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/terms-and-conditions",
-   "visitas": 21,
-   "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T06:13:54.553Z"
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tradiciones/null",
+   "visitas": 20,
+   "robots": "Meta-WebIndexer",
+   "ultima": "2026-11-29T12:11:34.845Z"
   },
   {
    "sitio": "ivaestudios.com",
@@ -4386,73 +4373,59 @@
   },
   {
    "sitio": "ivaestudios.com",
+   "ruta": "/es/comparativa/null",
+   "visitas": 19,
+   "robots": "Meta-WebIndexer",
+   "ultima": "2026-11-29T10:35:09.477Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
    "ruta": "/post/couples-photographer-cancun-romantic-getaway",
-   "visitas": 20,
+   "visitas": 19,
    "robots": "Meta-ExternalAgent",
    "ultima": "2026-11-28T09:36:39.738Z"
   },
   {
-   "sitio": "ivaestudios.com",
-   "ruta": "/category/face-products",
-   "visitas": 19,
-   "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-28T03:38:31.784Z"
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/permisos/null",
+   "visitas": 18,
+   "robots": "Meta-WebIndexer",
+   "ultima": "2026-11-29T09:04:32.862Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/meta.json",
-   "visitas": 19,
+   "visitas": 18,
    "robots": "FacebookExternalHit",
    "ultima": "2026-11-27T19:43:52.232Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/category/all-products",
-   "visitas": 19,
+   "ruta": "/post/trash-the-dress-photoshoot-in-cancun-riviera-maya-2026",
+   "visitas": 15,
    "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T04:44:37.116Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tradiciones/null",
-   "visitas": 17,
-   "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T10:33:01.175Z"
+   "ultima": "2026-11-29T19:00:20.680Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/es/comparativa/null",
-   "visitas": 17,
-   "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T09:13:12.608Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/permisos/null",
-   "visitas": 16,
-   "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T09:19:18.722Z"
+   "ruta": "/post/sesion-familiar-playa-cancun",
+   "visitas": 15,
+   "robots": "Meta-ExternalAgent",
+   "ultima": "2026-11-29T18:29:25.955Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/sitemap-ai.xml",
    "visitas": 15,
    "robots": "GPTBot",
-   "ultima": "2026-11-28T01:07:33.095Z"
+   "ultima": "2026-11-29T01:11:24.209Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/post/sesion-familiar-playa-cancun",
-   "visitas": 14,
+   "ruta": "/post/proposal-photography-in-cancun-how-to-plan-the-perfect-surprise-2026",
+   "visitas": 12,
    "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-28T18:42:11.224Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/post/trash-the-dress-photoshoot-in-cancun-riviera-maya-2026",
-   "visitas": 14,
-   "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-28T01:26:18.979Z"
+   "ultima": "2026-11-29T04:03:49.450Z"
   },
   {
    "sitio": "ivaestudios.com",
@@ -4463,73 +4436,66 @@
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/post/proposal-photography-in-cancun-how-to-plan-the-perfect-surprise-2026",
-   "visitas": 10,
-   "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T22:08:32.929Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
    "ruta": "/post/cenote-photoshoot-in-cancun-riviera-maya-the-complete-guide-2026",
-   "visitas": 10,
+   "visitas": 11,
    "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T16:26:48.747Z"
+   "ultima": "2026-11-28T23:31:49.254Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/post/c%C3%B3mo-prepararte-para-tu-sesi%C3%B3n-familiar-en-la-playa",
    "visitas": 10,
    "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T11:23:37.125Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/imagenes/permisos/zofemat-multa-boda-sin-permiso.webp",
-   "visitas": 8,
-   "robots": "Googlebot",
-   "ultima": "2026-11-28T17:04:19.077Z"
+   "ultima": "2026-11-29T02:49:58.933Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/fotografia/null",
-   "visitas": 8,
+   "visitas": 9,
    "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T09:23:42.839Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/imagenes/permisos/musica-en-playa-hasta-que-hora-quintana-roo.webp",
-   "visitas": 8,
-   "robots": "Bingbot,Googlebot",
-   "ultima": "2026-11-27T11:11:38.919Z"
+   "ultima": "2026-11-29T09:24:58.136Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/post/engagement-session-cancun",
-   "visitas": 8,
+   "visitas": 9,
    "robots": "Meta-ExternalAgent",
-   "ultima": "2026-11-27T08:29:59.695Z"
+   "ultima": "2026-11-29T05:44:29.411Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/imagenes/permisos/permiso-club-de-playa-playa-del-carmen.webp",
+   "visitas": 8,
+   "robots": "Googlebot",
+   "ultima": "2026-11-29T14:31:20.186Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/imagenes/permisos/musica-en-playa-hasta-que-hora-quintana-roo.webp",
    "visitas": 7,
    "robots": "Googlebot",
-   "ultima": "2026-11-27T11:49:12.806Z"
+   "ultima": "2026-11-29T10:59:18.177Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/imagenes/autores/vianey-diaz.webp",
-   "visitas": 6,
+   "visitas": 7,
    "robots": "Meta-WebIndexer",
-   "ultima": "2026-11-28T09:19:14.079Z"
+   "ultima": "2026-11-29T09:04:29.693Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/imagenes/permisos/boda-catolica-en-playa-se-puede.webp",
-   "visitas": 6,
+   "visitas": 7,
    "robots": "Googlebot",
-   "ultima": "2026-11-26T15:03:11.406Z"
+   "ultima": "2026-11-28T20:49:23.899Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/imagenes/permisos/zofemat-multa-boda-sin-permiso.webp",
+   "visitas": 7,
+   "robots": "Googlebot",
+   "ultima": "2026-11-28T17:04:19.077Z"
   },
   {
    "sitio": "ivaestudios.com",
@@ -4565,6 +4531,27 @@
    "visitas": 2,
    "robots": "Bingbot,YandexBot",
    "ultima": "2026-11-15T00:57:50.891Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/venues/jw-marriott-cancun/null",
+   "visitas": 1,
+   "robots": "Meta-WebIndexer",
+   "ultima": "2026-11-29T11:51:52.218Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/derechos/null",
+   "visitas": 1,
+   "robots": "Meta-WebIndexer",
+   "ultima": "2026-11-29T10:48:25.334Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/proveedores/null",
+   "visitas": 1,
+   "robots": "Meta-WebIndexer",
+   "ultima": "2026-11-29T10:20:18.408Z"
   },
   {
    "sitio": "bodasmx.com.mx",
@@ -4642,27 +4629,6 @@
    "visitas": 1,
    "robots": "Bingbot",
    "ultima": "2026-11-15T15:18:54.198Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/fotografo-luna-miel-riviera-maya",
-   "visitas": 1,
-   "robots": "Bingbot",
-   "ultima": "2026-11-14T19:51:17.663Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/auth/me",
-   "visitas": 1,
-   "robots": "Googlebot",
-   "ultima": "2026-11-14T17:59:36.358Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/destination-family-photographer-mexico&gsessionid=YyP8nxka3RmJ3oJTGXpNCRK83ZzN5ollIdTRdTxDq1jd57tOiWVCQg",
-   "visitas": 1,
-   "robots": "Bravebot",
-   "ultima": "2026-11-14T05:40:05.039Z"
   }
  ],
  "metaVivo": [
@@ -4789,7 +4755,7 @@
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/tramites/boda-civil-cancun-benito-juarez-requisitos",
-   "visitas": 15,
+   "visitas": 14,
    "ultima": "2026-11-19T23:40:02.498Z"
   },
   {
@@ -4813,7 +4779,7 @@
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/cancun-sargassum-seaweed-season-guide",
-   "visitas": 40,
+   "visitas": 35,
    "ultima": "2026-11-19T23:00:00.005Z"
   },
   {
@@ -5041,7 +5007,7 @@
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/cancun-cenote-photoshoot-guide",
-   "visitas": 2,
+   "visitas": 1,
    "ultima": "2026-11-18T21:08:52.993Z"
   },
   {
@@ -5059,19 +5025,19 @@
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/tramites/curso-prematrimonial-dif-jalisco-obligatorio",
-   "visitas": 4,
+   "visitas": 3,
    "ultima": "2026-11-18T15:02:44.908Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/tramites/matrimonio-mixto-mexicano-extranjero-quintana-roo",
-   "visitas": 2,
+   "visitas": 1,
    "ultima": "2026-11-18T13:21:08.015Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/permisos/permiso-zofemat-los-cabos-boda-playa",
-   "visitas": 3,
+   "visitas": 2,
    "ultima": "2026-11-18T05:00:22.916Z"
   },
   {
@@ -5133,1220 +5099,1208 @@
    "ruta": "/tramites/cita-registro-civil-nuevo-leon-como-se-saca",
    "visitas": 3,
    "ultima": "2026-11-15T20:05:38.280Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-tulum-requisitos",
-   "visitas": 1,
-   "ultima": "2026-11-14T17:39:31.331Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tradiciones/traslado-de-expediente-matrimonial-a-otra-parroquia",
-   "visitas": 1,
-   "ultima": "2026-11-14T02:50:20.047Z"
   }
  ],
  "metaIndice": [
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/permisos-dron-bodas-mexico-afac",
-   "visitas": 23,
-   "ultima": "2026-11-28T18:43:32.819Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/tipping-in-mexico-resorts-guide-for-tourists",
-   "visitas": 44,
-   "ultima": "2026-11-28T18:42:32.220Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/large-family-photoshoot-color-ideas-cancun",
-   "visitas": 57,
-   "ultima": "2026-11-28T18:41:23.332Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/wedding-photography-trends-2027",
-   "visitas": 122,
-   "ultima": "2026-11-28T18:40:50.261Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/new-us-flights-cancun-tulum-winter-2026-27",
-   "visitas": 91,
-   "ultima": "2026-11-28T18:39:10.038Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/photographing-cancun-hotel-zone-guide",
-   "visitas": 27,
-   "ultima": "2026-11-28T18:38:27.722Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-chiapas-2026",
-   "visitas": 19,
-   "ultima": "2026-11-28T18:37:26.361Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
    "ruta": "/es/blog/sargazo-2026-boda-playa-mes-a-mes",
-   "visitas": 46,
-   "ultima": "2026-11-28T18:35:31.937Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/playa-del-carmen-photographer",
-   "visitas": 2,
-   "ultima": "2026-11-28T18:34:04.013Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/destination-wedding-photographer-mexico",
-   "visitas": 58,
-   "ultima": "2026-11-28T18:34:00.995Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/toddler-friendly-all-inclusives-cancun",
-   "visitas": 108,
-   "ultima": "2026-11-28T18:33:58.181Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/fotografia/tendencias-de-fotografia-de-boda-en-cancun-y-riviera-maya",
-   "visitas": 405,
-   "ultima": "2026-11-28T18:32:00.612Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cruise-day-family-photos-cozumel",
-   "visitas": 47,
-   "ultima": "2026-11-28T18:31:40.439Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tradiciones/pagina-3",
-   "visitas": 33,
-   "ultima": "2026-11-28T18:30:50.139Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/guayabera-embroidered-dress-family-photos-cancun",
-   "visitas": 58,
-   "ultima": "2026-11-28T18:28:48.758Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-suites-for-five-all-inclusive-cancun",
-   "visitas": 74,
-   "ultima": "2026-11-28T18:28:11.096Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cancun-resorts-for-three-generations",
-   "visitas": 39,
-   "ultima": "2026-11-28T18:28:05.100Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-oaxaca-de-juarez-requisitos-y-costo",
-   "visitas": 52,
-   "ultima": "2026-11-28T18:28:03.269Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/water-park-lazy-river-resorts-cancun",
-   "visitas": 70,
-   "ultima": "2026-11-28T18:27:30.673Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cancun-sargassum-seaweed-season-guide",
-   "visitas": 166,
-   "ultima": "2026-11-28T18:27:27.344Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/travel-insurance-family-trip-cancun",
-   "visitas": 105,
-   "ultima": "2026-11-28T18:27:26.538Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/fotos-familiares-playa-todos-de-blanco",
-   "visitas": 61,
-   "ultima": "2026-11-28T18:26:19.539Z"
+   "visitas": 51,
+   "ultima": "2026-11-29T19:09:25.795Z"
   },
   {
    "sitio": "bodasmx.com.mx",
    "ruta": "/tramites/requisitos-boda-civil-cdmx-2026",
-   "visitas": 163,
-   "ultima": "2026-11-28T18:25:46.215Z"
+   "visitas": 191,
+   "ultima": "2026-11-29T19:08:50.939Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/phone-photo-tips-parents-beach-cancun",
-   "visitas": 54,
-   "ultima": "2026-11-28T18:23:45.643Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/ciudades/casarse-en-puerto-vallarta-boda-en-yate-y-cuotas",
-   "visitas": 19,
-   "ultima": "2026-11-28T18:21:42.778Z"
+   "ruta": "/blog/hyatt-zilara-cancun-photographer",
+   "visitas": 7,
+   "ultima": "2026-11-29T19:08:32.643Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/hotel-quiam-playa-del-carmen-photoshoot",
-   "visitas": 20,
-   "ultima": "2026-11-28T18:20:58.970Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/luxury-family-photoshoot-cost-cancun-2026",
-   "visitas": 37,
-   "ultima": "2026-11-28T18:20:08.933Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/grand-park-royal-cancun-photoshoot",
-   "visitas": 25,
-   "ultima": "2026-11-28T18:18:04.393Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/",
-   "visitas": 27,
-   "ultima": "2026-11-28T18:17:13.174Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/luxury-maternity-photoshoot-cancun-cost",
+   "ruta": "/blog/tulum-family-photo-session-guide",
    "visitas": 49,
-   "ultima": "2026-11-28T18:15:39.183Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-nuevo-leon-2026",
-   "visitas": 140,
-   "ultima": "2026-11-28T18:14:22.133Z"
+   "ultima": "2026-11-29T19:08:25.471Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/all-inclusive-or-vacation-rental-cancun",
-   "visitas": 24,
-   "ultima": "2026-11-28T18:14:03.209Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/presupuesto/pagina-3",
-   "visitas": 23,
-   "ultima": "2026-11-28T18:13:45.865Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/playa-del-carmen-proposal-photographer",
-   "visitas": 15,
-   "ultima": "2026-11-28T18:13:27.131Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/isla-mujeres-proposal-photographer",
-   "visitas": 12,
-   "ultima": "2026-11-28T18:12:03.165Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/finest-playa-mujeres-family-photoshoot",
-   "visitas": 18,
-   "ultima": "2026-11-28T18:12:01.075Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/best-family-photographer-playa-mujeres",
-   "visitas": 5,
-   "ultima": "2026-11-28T18:11:59.280Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/playa-mujeres-wedding-photographer",
-   "visitas": 4,
-   "ultima": "2026-11-28T18:11:57.151Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/dreams-playa-mujeres-family-photoshoot",
-   "visitas": 31,
-   "ultima": "2026-11-28T18:11:55.172Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/generations-riviera-maya-family-photoshoot",
-   "visitas": 12,
-   "ultima": "2026-11-28T18:11:25.760Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-sinaloa-2026",
-   "visitas": 46,
-   "ultima": "2026-11-28T18:11:04.030Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-bodas-ciudad-de-mexico",
-   "visitas": 15,
-   "ultima": "2026-11-28T18:09:39.970Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/new-years-eve-with-kids-cancun",
-   "visitas": 32,
-   "ultima": "2026-11-28T18:08:34.054Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/live-aqua-cancun-photoshoot",
-   "visitas": 24,
-   "ultima": "2026-11-28T18:08:32.208Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/dreams-vista-cancun-photoshoot",
-   "visitas": 17,
-   "ultima": "2026-11-28T18:08:30.198Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/seadust-cancun-family-photoshoot",
-   "visitas": 14,
-   "ultima": "2026-11-28T18:08:28.013Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/westin-resort-spa-cancun-photoshoot",
-   "visitas": 33,
-   "ultima": "2026-11-28T18:08:26.094Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cancun-sunset-times-golden-hour-by-month",
-   "visitas": 32,
-   "ultima": "2026-11-28T18:08:24.092Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/club-med-cancun-family-photoshoot",
-   "visitas": 18,
-   "ultima": "2026-11-28T18:08:22.106Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/fiesta-americana-villas-cancun-photoshoot",
-   "visitas": 26,
-   "ultima": "2026-11-28T18:08:20.045Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-photos-on-a-chartered-yacht-cancun",
-   "visitas": 59,
-   "ultima": "2026-11-28T18:06:52.758Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-trip-from-canada-to-cancun",
-   "visitas": 54,
-   "ultima": "2026-11-28T18:06:32.033Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/events-calendar-2027-cancun",
-   "visitas": 77,
-   "ultima": "2026-11-28T18:06:22.805Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/what-is-riviera-cancun",
-   "visitas": 56,
-   "ultima": "2026-11-28T18:06:17.345Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/toddler-board-book-from-vacation-photos-cancun",
-   "visitas": 55,
-   "ultima": "2026-11-28T18:05:28.452Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/dreams-playa-mujeres-wedding-photographer",
-   "visitas": 22,
-   "ultima": "2026-11-28T18:05:19.867Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/things-to-do-with-kids-cancun",
-   "visitas": 56,
-   "ultima": "2026-11-28T18:04:25.980Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/fotografo-en-holbox",
-   "visitas": 1,
-   "ultima": "2026-11-28T18:03:39.126Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-monterrey-costo-y-cita",
-   "visitas": 70,
-   "ultima": "2026-11-28T18:03:15.452Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/pregnancy-announcement-photos-cancun",
-   "visitas": 59,
-   "ultima": "2026-11-28T18:02:56.947Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/fotografia-drone-cancun-resorts",
-   "visitas": 42,
-   "ultima": "2026-11-28T18:02:12.513Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/plus-size-beach-family-photos-cancun",
-   "visitas": 58,
-   "ultima": "2026-11-28T18:01:44.443Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/acerca-de",
-   "visitas": 74,
-   "ultima": "2026-11-28T18:00:48.662Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-familiar-merida",
-   "visitas": 24,
-   "ultima": "2026-11-28T18:00:13.095Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-jalisco-2026",
-   "visitas": 9,
-   "ultima": "2026-11-28T17:58:50.410Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-zapopan-requisitos",
-   "visitas": 71,
-   "ultima": "2026-11-28T17:58:48.455Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/maternity-photographer-cancun",
-   "visitas": 58,
-   "ultima": "2026-11-28T17:57:47.013Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/maternity-photos-with-toddler-cancun",
-   "visitas": 59,
-   "ultima": "2026-11-28T17:57:19.904Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/riu-palace-kukulkan-photoshoot",
-   "visitas": 34,
-   "ultima": "2026-11-28T17:56:48.168Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/riu-palace-las-americas-photoshoot",
-   "visitas": 33,
-   "ultima": "2026-11-28T17:56:46.151Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-familiar-puerto-vallarta",
-   "visitas": 3,
-   "ultima": "2026-11-28T17:56:37.614Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/juez-a-domicilio-monterrey-boda-civil",
-   "visitas": 49,
-   "ultima": "2026-11-28T17:55:42.644Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cancun-letters-sign-photo-guide",
-   "visitas": 41,
-   "ultima": "2026-11-28T17:55:07.117Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/riu-dunamar-costa-mujeres-photographer",
-   "visitas": 36,
-   "ultima": "2026-11-28T17:55:03.317Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/riu-palace-costa-mujeres-family-photoshoot",
-   "visitas": 16,
-   "ultima": "2026-11-28T17:55:01.250Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/pauta-facebook-instagram-clinicas-dentales-cancun",
-   "visitas": 38,
-   "ultima": "2026-11-28T17:54:36.429Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/beach-conditions-today-cancun",
-   "visitas": 48,
-   "ultima": "2026-11-28T17:54:14.267Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-guanajuato-2026",
-   "visitas": 97,
-   "ultima": "2026-11-28T17:52:48.629Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-familiar-ciudad-de-mexico",
-   "visitas": 32,
-   "ultima": "2026-11-28T17:52:31.312Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-vacation-packages-cancun",
-   "visitas": 53,
-   "ultima": "2026-11-28T17:52:28.772Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/new-flights-canada-cancun-tulum-winter-2026-27",
-   "visitas": 64,
-   "ultima": "2026-11-28T17:52:14.783Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/new-family-resorts-2026-2027-cancun-riviera-maya",
-   "visitas": 159,
-   "ultima": "2026-11-28T17:51:16.692Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cun-vs-tqo-airport-guests-2026",
-   "visitas": 20,
-   "ultima": "2026-11-28T17:51:14.654Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/costo-boda-destino-mexico-desglose-2026",
-   "visitas": 29,
-   "ultima": "2026-11-28T17:51:06.439Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-of-three-photos-cancun",
-   "visitas": 4,
-   "ultima": "2026-11-28T17:49:32.470Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/luxury-proposal-ideas-cancun",
-   "visitas": 57,
-   "ultima": "2026-11-28T17:49:13.967Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/whatsapp-esim-phone-plans-cancun",
-   "visitas": 53,
-   "ultima": "2026-11-28T17:48:40.567Z"
+   "ruta": "/blog/como-viralizar-restaurante-cancun-redes",
+   "visitas": 7,
+   "ultima": "2026-11-29T19:08:10.301Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/kids-clubs-all-inclusive-resorts-cancun",
-   "visitas": 129,
-   "ultima": "2026-11-28T17:47:47.602Z"
+   "visitas": 149,
+   "ultima": "2026-11-29T19:07:10.232Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/bacalar-couples-photo-session-guide",
-   "visitas": 16,
-   "ultima": "2026-11-28T17:47:17.390Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/ideas-fotos-de-grupo-en-la-playa",
-   "visitas": 60,
-   "ultima": "2026-11-28T17:46:08.047Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-mazatlan-requisitos-costo-y-cita",
-   "visitas": 50,
-   "ultima": "2026-11-28T17:45:39.066Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/winter-family-trip-aruba-vs-cancun",
-   "visitas": 52,
-   "ultima": "2026-11-28T17:44:40.304Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/senior-pictures-graduation-trip-cancun",
-   "visitas": 47,
-   "ultima": "2026-11-28T17:44:21.833Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-cruise-vs-all-inclusive-cancun",
-   "visitas": 43,
-   "ultima": "2026-11-28T17:44:06.318Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-reunion-photo-ideas-cancun-beach",
+   "ruta": "/es/blog/fotografo-en-holbox",
    "visitas": 4,
-   "ultima": "2026-11-28T17:42:58.572Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/etereo-riviera-maya-photoshoot",
-   "visitas": 21,
-   "ultima": "2026-11-28T17:42:56.662Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/school-breaks-2027-family-photos-cancun",
-   "visitas": 57,
-   "ultima": "2026-11-28T17:42:36.975Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/analisis-prenupciales-nuevo-leon",
-   "visitas": 43,
-   "ultima": "2026-11-28T17:42:26.829Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/luxury-photoshoot-ideas-cancun",
-   "visitas": 59,
-   "ultima": "2026-11-28T17:42:20.472Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-resorts-costa-mujeres-vs-riviera-cancun",
-   "visitas": 54,
-   "ultima": "2026-11-28T17:41:52.585Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/multigenerational-family-photo-ideas-cancun",
-   "visitas": 62,
-   "ultima": "2026-11-28T17:41:38.734Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/visitax-tourist-fees-family-cancun",
-   "visitas": 218,
-   "ultima": "2026-11-28T17:40:29.254Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/editorial-photoshoot-ideas-couples-cancun",
-   "visitas": 55,
-   "ultima": "2026-11-28T17:38:29.396Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/bilingual-family-photo-session-cancun",
-   "visitas": 40,
-   "ultima": "2026-11-28T17:34:38.659Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/isla-mujeres-family-photographer",
-   "visitas": 51,
-   "ultima": "2026-11-28T17:34:36.639Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/cancun-family-photoshoot-packages",
-   "visitas": 2,
-   "ultima": "2026-11-28T17:34:34.718Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cancun-photo-session-with-pickup-for-groups",
-   "visitas": 29,
-   "ultima": "2026-11-28T17:34:32.701Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/presupuesto/cuanto-cobra-un-dj-de-boda-o-un-grupo-en-vivo",
-   "visitas": 86,
-   "ultima": "2026-11-28T17:34:09.098Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/anniversary-photos-with-kids-cancun",
-   "visitas": 61,
-   "ultima": "2026-11-28T17:34:00.184Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/precios-fotografo-cancun",
-   "visitas": 56,
-   "ultima": "2026-11-28T17:32:51.598Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-cancun",
-   "visitas": 12,
-   "ultima": "2026-11-28T17:32:50.998Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/grand-fiesta-americana-los-cabos-wedding-photographer",
-   "visitas": 9,
-   "ultima": "2026-11-28T17:32:39.580Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cabo-surf-hotel-wedding-photographer",
-   "visitas": 1,
-   "ultima": "2026-11-28T17:32:37.585Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/viceroy-los-cabos-wedding-photographer",
-   "visitas": 19,
-   "ultima": "2026-11-28T17:32:35.715Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/presupuesto/cuanto-cuesta-una-boda-en-queretaro",
-   "visitas": 5,
-   "ultima": "2026-11-28T17:32:08.285Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/grand-palladium-costa-mujeres-family-photoshoot",
-   "visitas": 39,
-   "ultima": "2026-11-28T17:31:42.731Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-queretaro-2026",
-   "visitas": 79,
-   "ultima": "2026-11-28T17:30:45.211Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/calendario/pagina-4",
-   "visitas": 22,
-   "ultima": "2026-11-28T17:29:41.031Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/sesion-quinceanera-cancun",
-   "visitas": 31,
-   "ultima": "2026-11-28T17:27:55.548Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/kids-only-portraits-family-session-cancun",
-   "visitas": 59,
-   "ultima": "2026-11-28T17:26:35.845Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/comparison/best-couples-photographer-cancun",
-   "visitas": 38,
-   "ultima": "2026-11-28T17:24:50.315Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/comparison/best-family-photographer-cancun",
-   "visitas": 32,
-   "ultima": "2026-11-28T17:24:48.338Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/luxury-family-photos-cancun",
-   "visitas": 56,
-   "ultima": "2026-11-28T17:24:46.389Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/familymoon-honeymoon-with-kids-cancun",
-   "visitas": 44,
-   "ultima": "2026-11-28T17:24:44.145Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/is-cancun-safe-for-families",
-   "visitas": 92,
-   "ultima": "2026-11-28T17:22:48.122Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/candid-vs-posed-family-photos-cancun",
-   "visitas": 48,
-   "ultima": "2026-11-28T17:22:03.220Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/fotografia-propuesta-sorpresa-cancun",
-   "visitas": 23,
-   "ultima": "2026-11-28T17:20:41.083Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/sargassum-2026-forecast-beach-by-beach",
-   "visitas": 11,
-   "ultima": "2026-11-28T17:19:25.408Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/indian-wedding-photographer-cancun",
-   "visitas": 11,
-   "ultima": "2026-11-28T17:18:34.581Z"
+   "ultima": "2026-11-29T19:05:51.855Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/family-photos-with-adult-children-cancun",
-   "visitas": 41,
-   "ultima": "2026-11-28T17:18:12.708Z"
+   "visitas": 46,
+   "ultima": "2026-11-29T19:05:42.617Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/sesion-de-fotos-familiar-con-abuelos-cancun",
-   "visitas": 52,
-   "ultima": "2026-11-28T17:17:34.554Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-estado-de-mexico-2026",
-   "visitas": 15,
-   "ultima": "2026-11-28T17:16:53.714Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/ciudades/casarse-en-guadalajara-cuotas-del-municipio",
-   "visitas": 31,
-   "ultima": "2026-11-28T17:16:24.926Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/juez-a-domicilio-jalisco-boda-civil",
-   "visitas": 58,
-   "ultima": "2026-11-28T17:16:22.924Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-bodas-oaxaca",
-   "visitas": 5,
-   "ultima": "2026-11-28T17:15:16.781Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-trip-punta-cana-vs-cancun",
-   "visitas": 3,
-   "ultima": "2026-11-28T17:09:57.542Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-san-miguel-de-allende-requisitos",
-   "visitas": 6,
-   "ultima": "2026-11-28T17:09:29.281Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/cancun-in-december-weather-photos",
-   "visitas": 76,
-   "ultima": "2026-11-28T17:03:05.341Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/jw-marriott-costa-mujeres-photographer",
-   "visitas": 25,
-   "ultima": "2026-11-28T17:02:43.686Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/matrimonio-mixto-mexicano-extranjero-quintana-roo",
-   "visitas": 44,
-   "ultima": "2026-11-28T17:01:11.878Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/kimpton-tres-rios-family-photoshoot",
-   "visitas": 48,
-   "ultima": "2026-11-28T17:01:03.216Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/best-costa-mujeres-resorts-family-photos",
-   "visitas": 5,
-   "ultima": "2026-11-28T16:59:42.844Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/pagina-6",
-   "visitas": 19,
-   "ultima": "2026-11-28T16:57:57.847Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/requisitos-boda-civil-nayarit-2026",
-   "visitas": 64,
-   "ultima": "2026-11-28T16:57:51.110Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/about",
-   "visitas": 41,
-   "ultima": "2026-11-28T16:57:48.827Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/w-costa-mujeres-photographer",
-   "visitas": 1,
-   "ultima": "2026-11-28T16:56:19.205Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/st-regis-costa-mujeres-photographer",
-   "visitas": 33,
-   "ultima": "2026-11-28T16:56:17.218Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/majestic-elegance-costa-mujeres-photoshoot",
-   "visitas": 33,
-   "ultima": "2026-11-28T16:56:15.210Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/majestic-mirage-costa-mujeres-family-photoshoot",
-   "visitas": 35,
-   "ultima": "2026-11-28T16:56:13.269Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-photos-with-kids-6-to-12-cancun",
-   "visitas": 37,
-   "ultima": "2026-11-28T16:54:04.161Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/babymoon-photography-cancun",
-   "visitas": 22,
-   "ultima": "2026-11-28T16:53:05.554Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/lugares-sesion-fotos-cancun",
-   "visitas": 33,
-   "ultima": "2026-11-28T16:52:22.741Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-queretaro-costo-y-cita",
-   "visitas": 76,
-   "ultima": "2026-11-28T16:51:12.800Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/the-cape-thompson-los-cabos-photographer",
-   "visitas": 2,
-   "ultima": "2026-11-28T16:50:22.288Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/summer-2027-with-kids-cancun",
-   "visitas": 44,
-   "ultima": "2026-11-28T16:47:43.186Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/secrets-playa-mujeres-photoshoot",
-   "visitas": 23,
-   "ultima": "2026-11-28T16:45:06.459Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/royalton-splash-riviera-cancun-family-photoshoot",
-   "visitas": 24,
-   "ultima": "2026-11-28T16:43:56.343Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/what-to-wear-for-proposal-photos",
-   "visitas": 3,
-   "ultima": "2026-11-28T16:43:05.823Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/comparison/best-maternity-photographer-cancun",
-   "visitas": 43,
-   "ultima": "2026-11-28T16:42:40.021Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/calendario/pagina-3",
-   "visitas": 9,
-   "ultima": "2026-11-28T16:42:32.884Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/10-preguntas-fotografo-bodas-antes-reservar",
-   "visitas": 28,
-   "ultima": "2026-11-28T16:42:28.379Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/mia-reef-isla-mujeres-family-photoshoot",
-   "visitas": 50,
-   "ultima": "2026-11-28T16:40:42.640Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/calm-water-beaches-toddlers-riviera-maya",
-   "visitas": 37,
-   "ultima": "2026-11-28T16:38:55.666Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-parejas-playa-del-carmen",
-   "visitas": 2,
-   "ultima": "2026-11-28T16:36:59.750Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/resort-day-pass-family-photos-cancun",
-   "visitas": 59,
-   "ultima": "2026-11-28T16:36:54.517Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/fotografo-tulum",
-   "visitas": 14,
-   "ultima": "2026-11-28T16:36:47.008Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-trip-bahamas-turks-caicos-vs-cancun",
-   "visitas": 38,
-   "ultima": "2026-11-28T16:36:21.507Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/costo-boda-civil-cdmx-oficina-vs-domicilio",
-   "visitas": 60,
-   "ultima": "2026-11-28T16:35:23.258Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/haven-riviera-cancun-wedding-photographer",
-   "visitas": 14,
-   "ultima": "2026-11-28T16:25:47.788Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/iberostar-selection-riviera-cancun-wedding-photographer",
-   "visitas": 16,
-   "ultima": "2026-11-28T16:25:45.777Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/mejores-lugares-proponer-cancun-riviera-maya",
-   "visitas": 39,
-   "ultima": "2026-11-28T16:25:10.204Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/acta-de-presentacion-matrimonial-puebla-8-dias",
-   "visitas": 36,
-   "ultima": "2026-11-28T16:24:32.789Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/presupuesto/cuanto-cuesta-el-juez-fuera-de-oficina-por-ciudad",
-   "visitas": 28,
-   "ultima": "2026-11-28T16:24:31.010Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/inscripcion-de-matrimonio-extranjero-en-qroo",
-   "visitas": 32,
-   "ultima": "2026-11-28T16:24:01.823Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/october-2027-thanksgiving-fall-break-cancun",
-   "visitas": 24,
-   "ultima": "2026-11-28T16:20:18.312Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/comparison/luxury-photographers-cancun",
-   "visitas": 26,
-   "ultima": "2026-11-28T16:20:07.580Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/es/blog/ivae-studios-prensa-cobertura-medios",
-   "visitas": 5,
-   "ultima": "2026-11-28T16:19:57.209Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/nichupte-lagoon-sunset-photoshoot",
-   "visitas": 48,
-   "ultima": "2026-11-28T16:18:24.367Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/is-downtown-cancun-worth-visiting",
-   "visitas": 31,
-   "ultima": "2026-11-28T16:10:00.317Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/day-before-family-photo-session-cancun",
-   "visitas": 51,
-   "ultima": "2026-11-28T16:09:18.310Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/the-sens-cancun-photographer",
-   "visitas": 2,
-   "ultima": "2026-11-28T16:08:23.220Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-all-inclusive-jamaica-vs-cancun",
-   "visitas": 37,
-   "ultima": "2026-11-28T16:06:20.070Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/cancun-wedding-giveaway-rules",
-   "visitas": 40,
-   "ultima": "2026-11-28T16:06:06.884Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/secrets-playa-mujeres-proposal",
-   "visitas": 18,
-   "ultima": "2026-11-28T16:04:38.030Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/grand-fiesta-americana-coral-beach-proposal",
-   "visitas": 12,
-   "ultima": "2026-11-28T16:04:36.038Z"
+   "ruta": "/blog/getting-around-with-kids-cancun",
+   "visitas": 63,
+   "ultima": "2026-11-29T19:05:32.293Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/excellence-coral-playa-mujeres-proposal",
-   "visitas": 18,
-   "ultima": "2026-11-28T16:04:34.132Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/family-trip-los-cabos-vs-cancun",
-   "visitas": 51,
-   "ultima": "2026-11-28T16:03:16.992Z"
-  },
-  {
-   "sitio": "bodasmx.com.mx",
-   "ruta": "/tramites/boda-civil-cdmx-extranjeros-requisitos",
-   "visitas": 37,
-   "ultima": "2026-11-28T16:02:14.777Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/water-temperature-by-month-cancun",
-   "visitas": 55,
-   "ultima": "2026-11-28T16:01:54.760Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/maternity-photos-with-the-whole-family-cancun",
-   "visitas": 53,
-   "ultima": "2026-11-28T16:01:02.929Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/fine-art-vs-editorial-family-portraits",
-   "visitas": 52,
-   "ultima": "2026-11-28T16:00:16.058Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/royal-resorts-cancun-photoshoot",
-   "visitas": 25,
-   "ultima": "2026-11-28T16:00:08.525Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/amare-cancun-photoshoot",
-   "visitas": 13,
-   "ultima": "2026-11-28T16:00:06.526Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/calypso-hotel-cancun-photoshoot",
    "visitas": 21,
-   "ultima": "2026-11-28T16:00:04.662Z"
+   "ultima": "2026-11-29T19:05:10.424Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/cancun-photo-spots",
-   "visitas": 7,
-   "ultima": "2026-11-28T15:57:12.077Z"
-  },
-  {
-   "sitio": "ivaestudios.com",
-   "ruta": "/blog/majestic-mirage-costa-mujeres-wedding-photographer",
-   "visitas": 32,
-   "ultima": "2026-11-28T15:56:02.962Z"
+   "ruta": "/es/blog/ideas-fotos-de-grupo-en-la-playa",
+   "visitas": 71,
+   "ultima": "2026-11-29T19:04:51.826Z"
   },
   {
    "sitio": "bodasmx.com.mx",
-   "ruta": "/ciudades/casarse-en-zapopan-cuotas-del-municipio",
-   "visitas": 5,
-   "ultima": "2026-11-28T15:55:41.321Z"
+   "ruta": "/ciudades/pagina-3",
+   "visitas": 31,
+   "ultima": "2026-11-29T19:04:46.511Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/mayan-ruins-with-kids-near-cancun",
-   "visitas": 56,
-   "ultima": "2026-11-28T15:52:00.797Z"
+   "ruta": "/blog/waldorf-astoria-cancun-wedding-photographer",
+   "visitas": 4,
+   "ultima": "2026-11-29T19:04:20.074Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/surprise-proposal-photographer-cancun",
+   "visitas": 3,
+   "ultima": "2026-11-29T19:02:54.938Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/requisitos-boda-civil-nuevo-leon-2026",
+   "visitas": 158,
+   "ultima": "2026-11-29T19:02:46.769Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/packing-list-with-kids-cancun",
+   "visitas": 68,
+   "ultima": "2026-11-29T19:02:10.618Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/holbox-honeymoon-photoshoot",
+   "visitas": 10,
+   "ultima": "2026-11-29T19:01:36.823Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/comparison/best-family-photographer-cancun",
+   "visitas": 36,
+   "ultima": "2026-11-29T19:00:45.549Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/hilton-cancun-all-inclusive-family-photoshoot",
+   "visitas": 49,
+   "ultima": "2026-11-29T19:00:43.735Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/large-family-photoshoot-color-ideas-cancun",
+   "visitas": 62,
+   "ultima": "2026-11-29T18:59:58.411Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/luxury-family-photos-cancun",
+   "visitas": 62,
+   "ultima": "2026-11-29T18:59:49.948Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/maternity-photos-with-toddler-cancun",
+   "visitas": 65,
+   "ultima": "2026-11-29T18:57:52.745Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/wedding-photography-trends-2027",
+   "visitas": 138,
+   "ultima": "2026-11-29T18:56:32.979Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/tulum-honeymoon-photoshoot-guide",
+   "visitas": 52,
+   "ultima": "2026-11-29T18:56:30.985Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/pedida-de-mano-con-la-familia-cancun",
+   "visitas": 54,
+   "ultima": "2026-11-29T18:54:50.609Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/requisitos-boda-civil-guanajuato-2026",
+   "visitas": 107,
+   "ultima": "2026-11-29T18:54:20.593Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/how-many-photos-family-session-cancun",
+   "visitas": 42,
+   "ultima": "2026-11-29T18:54:17.397Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/large-family-photoshoot-cancun",
+   "visitas": 7,
+   "ultima": "2026-11-29T18:54:15.338Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/resort-day-pass-family-photos-cancun",
+   "visitas": 65,
+   "ultima": "2026-11-29T18:54:03.923Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/westin-resort-spa-cancun-photoshoot",
+   "visitas": 38,
+   "ultima": "2026-11-29T18:53:44.513Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/riu-dunamar-costa-mujeres-photographer",
+   "visitas": 41,
+   "ultima": "2026-11-29T18:53:28.776Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/acerca-de",
+   "visitas": 79,
+   "ultima": "2026-11-29T18:52:50.340Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/vianey-diaz-fotografa-lujo-trayectoria",
+   "visitas": 8,
+   "ultima": "2026-11-29T18:52:48.352Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/what-is-riviera-cancun",
+   "visitas": 63,
+   "ultima": "2026-11-29T18:52:19.442Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/pinterest-family-beach-photos-cancun",
+   "visitas": 7,
+   "ultima": "2026-11-29T18:47:06.410Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/destination-wedding-videographer-mexico",
+   "visitas": 13,
+   "ultima": "2026-11-29T18:47:02.450Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/xcaret-parks-with-kids-riviera-maya",
+   "visitas": 80,
+   "ultima": "2026-11-29T18:44:02.323Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-vacation-packages-cancun",
+   "visitas": 59,
+   "ultima": "2026-11-29T18:42:16.975Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/phone-photo-tips-parents-beach-cancun",
+   "visitas": 60,
+   "ultima": "2026-11-29T18:41:49.008Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/events-calendar-2027-cancun",
+   "visitas": 87,
+   "ultima": "2026-11-29T18:41:28.927Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/grand-palladium-costa-mujeres-wedding-photographer",
+   "visitas": 14,
+   "ultima": "2026-11-29T18:39:10.187Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/cancun-sargassum-seaweed-season-guide",
+   "visitas": 172,
+   "ultima": "2026-11-29T18:39:08.108Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/cancun-in-december-weather-photos",
+   "visitas": 87,
+   "ultima": "2026-11-29T18:39:03.458Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/boda-civil-zapopan-requisitos",
+   "visitas": 79,
+   "ultima": "2026-11-29T18:38:37.325Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/editorial-photoshoot-ideas-couples-cancun",
+   "visitas": 61,
+   "ultima": "2026-11-29T18:38:33.714Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/multigenerational-family-photo-ideas-cancun",
+   "visitas": 69,
+   "ultima": "2026-11-29T18:38:20.241Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/departure-day-family-photos-near-cancun-airport",
+   "visitas": 35,
+   "ultima": "2026-11-29T18:38:01.381Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/margaritaville-riviera-cancun-family-photoshoot",
+   "visitas": 57,
+   "ultima": "2026-11-29T18:37:59.338Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-photos-on-a-chartered-yacht-cancun",
+   "visitas": 65,
+   "ultima": "2026-11-29T18:37:45.396Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/inscripcion-de-matrimonio-extranjero-en-qroo",
+   "visitas": 37,
+   "ultima": "2026-11-29T18:37:26.652Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografo-cancun",
+   "visitas": 22,
+   "ultima": "2026-11-29T18:37:16.594Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/best-beaches-cancun-hotel-zone-photos",
+   "visitas": 48,
+   "ultima": "2026-11-29T18:36:47.471Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/luxury-honeymoon-packages-cancun-photos",
+   "visitas": 64,
+   "ultima": "2026-11-29T18:34:26.951Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-photos-with-kids-6-to-12-cancun",
+   "visitas": 42,
+   "ultima": "2026-11-29T18:33:34.410Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-trip-costa-rica-vs-cancun",
+   "visitas": 49,
+   "ultima": "2026-11-29T18:32:57.724Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/luxury-proposal-ideas-cancun",
+   "visitas": 63,
+   "ultima": "2026-11-29T18:31:43.090Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/luxury-photoshoot-ideas-cancun",
+   "visitas": 66,
+   "ultima": "2026-11-29T18:31:14.577Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/boda-civil-puerto-vallarta-requisitos",
+   "visitas": 70,
+   "ultima": "2026-11-29T18:30:01.535Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/boda-civil-merida-costo-y-cita",
+   "visitas": 35,
+   "ultima": "2026-11-29T18:30:00.062Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-resorts-costa-mujeres-vs-riviera-cancun",
+   "visitas": 60,
+   "ultima": "2026-11-29T18:29:58.387Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/fotografia/tendencias-de-fotografia-de-boda-en-cancun-y-riviera-maya",
+   "visitas": 441,
+   "ultima": "2026-11-29T18:29:36.782Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/plus-size-beach-family-photos-cancun",
+   "visitas": 64,
+   "ultima": "2026-11-29T18:29:30.124Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografo-bodas-tulum",
+   "visitas": 4,
+   "ultima": "2026-11-29T18:27:13.741Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografo-tulum",
+   "visitas": 18,
+   "ultima": "2026-11-29T18:27:11.723Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/analisis-prenupciales-nuevo-leon",
+   "visitas": 51,
+   "ultima": "2026-11-29T18:25:54.250Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/where-to-propose-in-tulum",
+   "visitas": 39,
+   "ultima": "2026-11-29T18:25:04.069Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/merida-wedding-photographer",
+   "visitas": 28,
+   "ultima": "2026-11-29T18:24:21.597Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/visitax-tourist-fees-family-cancun",
+   "visitas": 244,
+   "ultima": "2026-11-29T18:23:53.879Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/toddler-board-book-from-vacation-photos-cancun",
+   "visitas": 65,
+   "ultima": "2026-11-29T18:23:08.425Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/tren-maya-day-trips-with-kids-cancun",
+   "visitas": 71,
+   "ultima": "2026-11-29T18:20:16.076Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/splash-photos-family-session-cancun",
+   "visitas": 9,
+   "ultima": "2026-11-29T18:19:48.101Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/calendario/pagina-4",
+   "visitas": 24,
+   "ultima": "2026-11-29T18:19:29.689Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/pregnancy-announcement-photos-cancun",
+   "visitas": 65,
+   "ultima": "2026-11-29T18:19:17.459Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/spring-break-2027-with-kids-cancun",
+   "visitas": 4,
+   "ultima": "2026-11-29T18:18:37.321Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/school-breaks-2027-family-photos-cancun",
+   "visitas": 63,
+   "ultima": "2026-11-29T18:18:35.403Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/mia-reef-isla-mujeres-family-photoshoot",
+   "visitas": 55,
+   "ultima": "2026-11-29T18:16:06.511Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/october-2027-thanksgiving-fall-break-cancun",
+   "visitas": 28,
+   "ultima": "2026-11-29T18:15:49.740Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-vacation-hawaii-vs-cancun",
+   "visitas": 44,
+   "ultima": "2026-11-29T18:15:00.418Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/majestic-mirage-costa-mujeres-family-photoshoot",
+   "visitas": 40,
+   "ultima": "2026-11-29T18:14:54.483Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/costa-mujeres-family-photo-session-guide",
+   "visitas": 53,
+   "ultima": "2026-11-29T18:14:52.531Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/playa-del-carmen-proposal-photographer",
+   "visitas": 20,
+   "ultima": "2026-11-29T18:14:50.504Z"
   },
   {
    "sitio": "ivaestudios.com",
    "ruta": "/blog/solo-parent-trip-family-photos-cancun",
-   "visitas": 53,
-   "ultima": "2026-11-28T15:50:29.541Z"
+   "visitas": 58,
+   "ultima": "2026-11-29T18:14:41.072Z"
   },
   {
    "sitio": "ivaestudios.com",
-   "ruta": "/blog/secrets-moxche-playa-del-carmen-photoshoot",
-   "visitas": 30,
-   "ultima": "2026-11-28T15:50:21.233Z"
+   "ruta": "/blog/toddler-friendly-all-inclusives-cancun",
+   "visitas": 120,
+   "ultima": "2026-11-29T18:14:25.672Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/sesion-de-fotos-familiar-elegante-editorial",
+   "visitas": 61,
+   "ultima": "2026-11-29T18:11:31.920Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/publicidad-meta-ads-restaurantes-cancun-costos",
+   "visitas": 20,
+   "ultima": "2026-11-29T18:11:31.138Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografo-bodas-ciudad-de-mexico",
+   "visitas": 17,
+   "ultima": "2026-11-29T18:11:11.250Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/viaje-de-novios-riviera-maya-fotos",
+   "visitas": 1,
+   "ultima": "2026-11-29T18:11:08.860Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/tipping-in-mexico-resorts-guide-for-tourists",
+   "visitas": 48,
+   "ultima": "2026-11-29T18:10:54.554Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/costo-boda-civil-cdmx-oficina-vs-domicilio",
+   "visitas": 68,
+   "ultima": "2026-11-29T18:09:25.968Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/legal-estancia-para-casarse-en-mexico-que-vale",
+   "visitas": 2,
+   "ultima": "2026-11-29T18:08:36.590Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-trip-from-canada-to-cancun",
+   "visitas": 62,
+   "ultima": "2026-11-29T18:07:40.202Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/sesion-parejas-lluvia-viento-plan-b",
+   "visitas": 1,
+   "ultima": "2026-11-29T18:07:33.339Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/requisitos-boda-civil-sinaloa-2026",
+   "visitas": 53,
+   "ultima": "2026-11-29T18:07:30.106Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/wedding-guest-family-photos-cancun",
+   "visitas": 56,
+   "ultima": "2026-11-29T18:04:47.120Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/entrega-fotos-boda-1-a-3-dias",
+   "visitas": 1,
+   "ultima": "2026-11-29T18:03:51.453Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/requisitos-boda-civil-nayarit-2026",
+   "visitas": 69,
+   "ultima": "2026-11-29T18:03:21.317Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/new-family-resorts-2026-2027-cancun-riviera-maya",
+   "visitas": 172,
+   "ultima": "2026-11-29T18:03:14.198Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/wedding-photography-cancun-cost-2026",
+   "visitas": 39,
+   "ultima": "2026-11-29T18:02:53.878Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/water-temperature-by-month-cancun",
+   "visitas": 62,
+   "ultima": "2026-11-29T18:02:36.285Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/what-to-wear-for-proposal-photos",
+   "visitas": 9,
+   "ultima": "2026-11-29T18:02:29.410Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/boda-civil-queretaro-costo-y-cita",
+   "visitas": 79,
+   "ultima": "2026-11-29T18:02:27.866Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/mexico-number-one-destination-wedding-country",
+   "visitas": 2,
+   "ultima": "2026-11-29T18:02:19.776Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/honeymoon-photographer-riviera-maya",
+   "visitas": 3,
+   "ultima": "2026-11-29T17:59:51.508Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/finest-riviera-cancun-photographer",
+   "visitas": 6,
+   "ultima": "2026-11-29T17:57:27.869Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografo-playa-del-carmen",
+   "visitas": 29,
+   "ultima": "2026-11-29T17:56:40.610Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/casarse-con-extranjero-en-mexico-permiso-inm",
+   "visitas": 6,
+   "ultima": "2026-11-29T17:56:00.573Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/destination-wedding-photographer-mexico",
+   "visitas": 61,
+   "ultima": "2026-11-29T17:55:30.216Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/best-family-photographer-cancun-hotel-zone",
+   "visitas": 2,
+   "ultima": "2026-11-29T17:51:54.205Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/requisitos-boda-civil-quintana-roo-2026",
+   "visitas": 82,
+   "ultima": "2026-11-29T17:48:29.654Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/boda-civil-cancun-benito-juarez-requisitos",
+   "visitas": 114,
+   "ultima": "2026-11-29T17:48:13.838Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/requisitos-boda-civil-queretaro-2026",
+   "visitas": 88,
+   "ultima": "2026-11-29T17:48:04.126Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-reunion-photo-ideas-cancun-beach",
+   "visitas": 10,
+   "ultima": "2026-11-29T17:46:10.727Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/water-park-lazy-river-resorts-cancun",
+   "visitas": 80,
+   "ultima": "2026-11-29T17:43:16.814Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/isla-mujeres-family-photographer",
+   "visitas": 55,
+   "ultima": "2026-11-29T17:43:14.679Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/isla-mujeres-photographer",
+   "visitas": 19,
+   "ultima": "2026-11-29T17:43:12.767Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/couples-boudoir-riviera-maya-what-to-expect",
+   "visitas": 2,
+   "ultima": "2026-11-29T17:42:26.243Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/isla-mujeres-proposal-photographer",
+   "visitas": 16,
+   "ultima": "2026-11-29T17:42:15.701Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/new-flights-canada-cancun-tulum-winter-2026-27",
+   "visitas": 71,
+   "ultima": "2026-11-29T17:41:01.405Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/costo-boda-civil-guadalajara-oficina",
+   "visitas": 62,
+   "ultima": "2026-11-29T17:39:59.321Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/fine-art-vs-editorial-family-portraits",
+   "visitas": 58,
+   "ultima": "2026-11-29T17:38:31.869Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/luxury-maternity-photoshoot-cancun-cost",
+   "visitas": 52,
+   "ultima": "2026-11-29T17:37:20.875Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/maternity-photographer-cancun",
+   "visitas": 64,
+   "ultima": "2026-11-29T17:37:18.861Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/comparison/best-maternity-photographer-cancun",
+   "visitas": 49,
+   "ultima": "2026-11-29T17:37:16.826Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/surprise-vow-renewal-family-trip-cancun",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:36:42.259Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/majestic-elegance-costa-mujeres-photoshoot",
+   "visitas": 36,
+   "ultima": "2026-11-29T17:36:00.320Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/playa-mujeres-wedding-photographer",
+   "visitas": 7,
+   "ultima": "2026-11-29T17:35:58.446Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/el-arco-lovers-beach-photoshoot",
+   "visitas": 5,
+   "ultima": "2026-11-29T17:34:41.740Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/xv-anos-editorial-vs-flying-dress-cancun",
+   "visitas": 38,
+   "ultima": "2026-11-29T17:34:14.680Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/babymoon-photography-cancun",
+   "visitas": 25,
+   "ultima": "2026-11-29T17:33:07.831Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/lugares-sesion-fotos-cancun",
+   "visitas": 37,
+   "ultima": "2026-11-29T17:32:32.302Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/playas-publicas-zofemat-fotos-boda",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:32:28.600Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/fotografo-parejas-cancun",
+   "visitas": 17,
+   "ultima": "2026-11-29T17:32:26.632Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/wheelchair-accessible-beaches-cancun",
+   "visitas": 38,
+   "ultima": "2026-11-29T17:31:50.049Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/park-hyatt-riviera-maya-photographer",
+   "visitas": 4,
+   "ultima": "2026-11-29T17:31:29.567Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/riu-cancun-wedding-photographer",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:31:07.239Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/riu-cancun-photoshoot",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:31:05.476Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/groom-groomsmen-beach-wedding-attire",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:30:58.777Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografo-parejas-tulum",
+   "visitas": 14,
+   "ultima": "2026-11-29T17:29:23.753Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/sesion-graduacion-cancun-locaciones",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:25:57.121Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/nobu-hotel-los-cabos-photographer",
+   "visitas": 4,
+   "ultima": "2026-11-29T17:23:49.859Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/cabo-photographer",
+   "visitas": 18,
+   "ultima": "2026-11-29T17:23:47.955Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/all-inclusive-or-vacation-rental-cancun",
+   "visitas": 26,
+   "ultima": "2026-11-29T17:23:32.743Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/guia-fotografo-los-cabos",
+   "visitas": 16,
+   "ultima": "2026-11-29T17:23:22.066Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/winter-family-trip-aruba-vs-cancun",
+   "visitas": 57,
+   "ultima": "2026-11-29T17:22:23.627Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/anniversary-photos-with-kids-cancun",
+   "visitas": 67,
+   "ultima": "2026-11-29T17:21:11.800Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/cuanto-tardan-las-fotos-de-una-sesion-en-cancun",
+   "visitas": 49,
+   "ultima": "2026-11-29T17:19:43.843Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/juez-a-domicilio-san-miguel-de-allende",
+   "visitas": 8,
+   "ultima": "2026-11-29T17:19:10.309Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/boda-civil-san-miguel-de-allende-requisitos",
+   "visitas": 10,
+   "ultima": "2026-11-29T17:19:08.323Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/boda-en-alila-mayakoba-guia-2026",
+   "visitas": 10,
+   "ultima": "2026-11-29T17:18:24.870Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/boda-civil-tulum-requisitos",
+   "visitas": 32,
+   "ultima": "2026-11-29T17:18:24.518Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/kids-only-portraits-family-session-cancun",
+   "visitas": 65,
+   "ultima": "2026-11-29T17:17:38.010Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/things-to-do-with-kids-cancun",
+   "visitas": 62,
+   "ultima": "2026-11-29T17:16:17.486Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografia-parejas-mexico",
+   "visitas": 41,
+   "ultima": "2026-11-29T17:15:18.866Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/fotografo-quinceanera-cancun",
+   "visitas": 10,
+   "ultima": "2026-11-29T17:14:29.733Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/is-cancun-safe-for-families",
+   "visitas": 98,
+   "ultima": "2026-11-29T17:13:54.467Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/mondrian-cancun-photographer",
+   "visitas": 2,
+   "ultima": "2026-11-29T17:12:33.316Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/hilton-cancun-mar-caribe-wedding-photographer",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:12:17.798Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/mexico-primer-destino-bodas-datos-2026",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:10:46.211Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/cancun-photo-session-with-pickup-for-groups",
+   "visitas": 31,
+   "ultima": "2026-11-29T17:10:28.189Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/family-reunion-photographer-cancun",
+   "visitas": 10,
+   "ultima": "2026-11-29T17:10:26.342Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-photos-cancun-guide",
+   "visitas": 56,
+   "ultima": "2026-11-29T17:08:24.545Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/first-birthday-photos-cancun",
+   "visitas": 63,
+   "ultima": "2026-11-29T17:05:45.788Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/presupuesto/cuanto-cobra-un-dj-de-boda-o-un-grupo-en-vivo",
+   "visitas": 92,
+   "ultima": "2026-11-29T17:03:48.476Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/couples-photographer-cancun",
+   "visitas": 18,
+   "ultima": "2026-11-29T17:03:04.720Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/fotos-familiares-playa-todos-de-blanco",
+   "visitas": 65,
+   "ultima": "2026-11-29T17:02:50.355Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/grand-oasis-cancun-photoshoot",
+   "visitas": 1,
+   "ultima": "2026-11-29T17:00:51.489Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/caso-exito-restaurante-cancun-redes-sociales",
+   "visitas": 68,
+   "ultima": "2026-11-29T16:55:42.423Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/sesion-parejas-isla-mujeres-guia",
+   "visitas": 2,
+   "ultima": "2026-11-29T16:52:45.158Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/cancun-photographer-prices",
+   "visitas": 39,
+   "ultima": "2026-11-29T16:51:10.387Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/excellence-playa-mujeres-photoshoot",
+   "visitas": 1,
+   "ultima": "2026-11-29T16:49:42.492Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/canadian-dollars-in-cancun",
+   "visitas": 53,
+   "ultima": "2026-11-29T16:49:39.698Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-spring-break-florida-vs-cancun",
+   "visitas": 34,
+   "ultima": "2026-11-29T16:48:56.081Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/isla-mujeres-couples-photographer",
+   "visitas": 23,
+   "ultima": "2026-11-29T16:48:36.288Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/puerto-morelos-family-photographer",
+   "visitas": 23,
+   "ultima": "2026-11-29T16:48:34.379Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/los-cabos-family-photographer",
+   "visitas": 19,
+   "ultima": "2026-11-29T16:47:20.380Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/que-usar-novio-padrinos-boda-playa",
+   "visitas": 3,
+   "ultima": "2026-11-29T16:44:48.028Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/kimpton-tres-rios-family-photoshoot",
+   "visitas": 53,
+   "ultima": "2026-11-29T16:41:26.928Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/sesion-quinceanera-cancun",
+   "visitas": 36,
+   "ultima": "2026-11-29T16:39:59.673Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/cancun-sunset-times-golden-hour-by-month",
+   "visitas": 35,
+   "ultima": "2026-11-29T16:38:09.280Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/antera-playa-del-carmen-photoshoot",
+   "visitas": 3,
+   "ultima": "2026-11-29T16:37:15.805Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/aloft-cancun-photographer",
+   "visitas": 3,
+   "ultima": "2026-11-29T16:37:01.088Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/bacalar-couples-photo-session-guide",
+   "visitas": 19,
+   "ultima": "2026-11-29T16:35:13.222Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/cancun-wedding-giveaway-rules",
+   "visitas": 45,
+   "ultima": "2026-11-29T16:33:19.974Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/curso-prenupcial-obligatorio-por-estado",
+   "visitas": 6,
+   "ultima": "2026-11-29T16:32:21.914Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/redes-sociales-spa-wellness-mexico",
+   "visitas": 10,
+   "ultima": "2026-11-29T16:31:08.802Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/family-trip-los-cabos-vs-cancun",
+   "visitas": 56,
+   "ultima": "2026-11-29T16:27:30.272Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/cancun-photographer",
+   "visitas": 59,
+   "ultima": "2026-11-29T16:26:04.927Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/mejores-lugares-proponer-cancun-riviera-maya",
+   "visitas": 43,
+   "ultima": "2026-11-29T16:25:30.026Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/curso-prematrimonial-dif-jalisco-obligatorio",
+   "visitas": 64,
+   "ultima": "2026-11-29T16:25:04.925Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/ciudades/casarse-en-zapopan-cuotas-del-municipio",
+   "visitas": 9,
+   "ultima": "2026-11-29T16:24:38.094Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/cancun-family-photoshoot-packages",
+   "visitas": 8,
+   "ultima": "2026-11-29T16:23:39.331Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/cita-registro-civil-jalisco-en-linea",
+   "visitas": 66,
+   "ultima": "2026-11-29T16:23:06.321Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/ceremonia-maya-chaman-fotos-riviera-maya",
+   "visitas": 19,
+   "ultima": "2026-11-29T16:22:44.255Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/es/blog/permisos-dron-bodas-mexico-afac",
+   "visitas": 27,
+   "ultima": "2026-11-29T16:22:32.290Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/amare-cancun-photoshoot",
+   "visitas": 18,
+   "ultima": "2026-11-29T16:19:33.610Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/jw-marriott-costa-mujeres-photographer",
+   "visitas": 28,
+   "ultima": "2026-11-29T16:19:31.445Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/club-med-cancun-family-photoshoot",
+   "visitas": 22,
+   "ultima": "2026-11-29T16:18:22.739Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/nizuc-photoshoot",
+   "visitas": 3,
+   "ultima": "2026-11-29T16:18:20.648Z"
+  },
+  {
+   "sitio": "ivaestudios.com",
+   "ruta": "/blog/grand-fiesta-americana-los-cabos-wedding-photographer",
+   "visitas": 11,
+   "ultima": "2026-11-29T16:16:10.991Z"
+  },
+  {
+   "sitio": "bodasmx.com.mx",
+   "ruta": "/tramites/requisitos-boda-civil-chiapas-2026",
+   "visitas": 24,
+   "ultima": "2026-11-29T16:13:49.963Z"
   }
  ]
 }
