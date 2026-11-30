@@ -29,12 +29,12 @@
 //   · decidir     → POST /posts/:id/approve · /request-changes
 //   · guion       → PATCH /posts/:id { hook, body, cta }
 // ============================================================================
-import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202611301340';
-import { icon } from '../shell/icons.js?v=202611301340';
-import { T, isEN } from '../shell/i18n.js?v=202611301340';
-import { openSheet } from '../shell/sheet.js?v=202611301340';
-import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202611301340';
-import { multipartUpload } from '../lib/video-upload.js?v=202611301340';
+import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202611301425';
+import { icon } from '../shell/icons.js?v=202611301425';
+import { T, isEN } from '../shell/i18n.js?v=202611301425';
+import { openSheet } from '../shell/sheet.js?v=202611301425';
+import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202611301425';
+import { multipartUpload } from '../lib/video-upload.js?v=202611301425';
 
 const VIEW_ID = 'contenido';
 
@@ -192,13 +192,19 @@ function entregable(p) {
 function videoDirecto(u) {
   const s = String(u || '').trim();
   if (!/^https?:\/\//i.test(s)) return null;
-  return (/\/api\/marketing\/(publico\/entregable|deliverables)\/[^/?#]+\/video/i.test(s) || /\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(s)) ? s : null;
+  // posts/<id>/video = video subido DIRECTO a la pieza ("Subir videos"): antes
+  // no se reconocía y la tarjeta se quedaba en "Video en edición" aunque el
+  // video ya estuviera arriba. ligero/ = la copia ligera para ver (30-nov-2026).
+  return (/\/api\/marketing\/(publico\/entregable|deliverables|posts)\/[^/?#]+\/video/i.test(s)
+    || /\/api\/marketing\/ligero\/[ep]\/[^/?#]+/i.test(s)
+    || /\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(s)) ? s : null;
 }
 function videoDe(p) {
   const m = medios.get(p.id);
   const datos = m && m !== 'cargando' ? m : null;
   const d = entregable(p);
-  return (datos && datos.video) || (d && d.video_url) || videoDirecto(p.video_url) || null;
+  // datos.video ya viene en su versión ligera si existe (GET /posts/:id/slides).
+  return (datos && datos.video) || (d && (d.video_ligero_url || d.video_url)) || videoDirecto(p.video_url) || null;
 }
 // Sin portada, el video enseña su primer cuadro (antes salía un recuadro negro).
 const conPrimerCuadro = (u) => (u.includes('#') ? u : `${u}#t=0.1`);
@@ -1463,8 +1469,8 @@ async function montarSub(nombre) {
   cuerpoEl.appendChild(host);
   try {
     const mod = nombre === 'metricas'
-      ? await import('./metricas.js?v=202611301340')
-      : await import('./conexiones.js?v=202611301340');
+      ? await import('./metricas.js?v=202611301425')
+      : await import('./conexiones.js?v=202611301425');
     if (!rootEl || pestana !== nombre) return;
     const vista = mod.default;
     vista.mount(host, ctx);
@@ -1583,7 +1589,7 @@ function ensureCss() {
   if (has) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/marketing/css/contenido.css?v=202611301340';
+  link.href = '/marketing/css/contenido.css?v=202611301425';
   document.head.appendChild(link);
 }
 

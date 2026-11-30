@@ -14,7 +14,7 @@
 // "Video final" del calendario). Antes cada uno tenía su propio camino y el del
 // calendario obligaba a comprimir a mano todo lo que pasara de 100 MB.
 // ============================================================================
-import { T } from '../shell/i18n.js?v=202611301340';
+import { T } from '../shell/i18n.js?v=202611301425';
 
 // Partes de ~15MB: el Worker lee CADA parte completa en memoria para dárselas a
 // R2, así que partes de 50MB × 3 en paralelo podían reventarle la memoria con un
@@ -301,7 +301,9 @@ async function putPartWithRetry(base, uploadId, ext, partNumber, blob, onProgres
 // Sube un File/Blob COMPLETO por partes. onProgress(pct 0-100).
 // `api` se recibe por parámetro para no crear una dependencia circular entre
 // módulos: cada vista pasa el suyo (el mismo de ../api.js).
-export async function multipartUpload(api, base, src, onProgress) {
+// opts.ligero === false: no armar la versión ligera para VER (las tiras de
+// carrusel de video: bajarlas a 1920 de largo dejaría cada slide diminuto).
+export async function multipartUpload(api, base, src, onProgress, opts = {}) {
   const start = await api.post(`${base}/multipart/start`, { mime: guessMime(src) });
   const { uploadId, ext } = start;
   const total = src.size;
@@ -359,5 +361,12 @@ export async function multipartUpload(api, base, src, onProgress) {
     { timeout: 180000 }
   );
   if (onProgress) onProgress(100);
+  // Versión ligera para VER (30-nov-2026): este navegador la arma en segundo
+  // plano con el archivo que acaba de subir. Nunca retrasa ni tumba la subida.
+  if (!opts || opts.ligero !== false) {
+    import('./video-ligero.js?v=202611301425')
+      .then((m) => m.programarLigero(base, src))
+      .catch((e) => console.warn('[video ligero]', (e && e.message) || e));
+  }
   return res;
 }

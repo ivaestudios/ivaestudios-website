@@ -4671,6 +4671,7 @@ async function handleUploadVideo(request, env, session, postId) {
   await env.R2_BUCKET.put(`marketing/video/${postId}.${ext}`, file.stream(), {
     httpMetadata: { contentType: mime, cacheControl: 'private, max-age=3600' },
   });
+  await invalidarLigero(env, 'p', postId);   // la copia ligera era del video anterior
 
   const origin = new URL(request.url).origin;
   const videoUrl = `${origin}/api/marketing/posts/${postId}/video`;
@@ -4753,6 +4754,7 @@ async function handleDeleteVideo(env, session, postId) {
   const { error } = await mktPostForVideo(env, session, postId);
   if (error) return error;
   for (const e of MKT_VIDEO_EXTS) { try { await env.R2_BUCKET.delete(`marketing/video/${postId}.${e}`); } catch {} }
+  await invalidarLigero(env, 'p', postId);
   await env.DB.prepare("UPDATE mkt_posts SET video_url = NULL, updated_at = datetime('now') WHERE id = ?").bind(postId).run();
   const updated = await env.DB.prepare('SELECT * FROM mkt_posts WHERE id = ?').bind(postId).first();
   return json(shapePost(updated), 200);
@@ -4815,6 +4817,163 @@ async function firmaEntregable(env, id) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(String(id))));
   return [...mac].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+
+// ── VERSIÓN LIGERA PARA VER (30-nov-2026) ──────────────────────────────────
+// Pedido: "que no se trabe el video… que sea súper rápido". Medido ese día:
+// los reels de diciembre llegaban en 4K (2160×3840) a 20-31 Mbps, con el índice
+// (moov) AL FINAL del archivo, y cada tramo tardaba ~0.5 s en salir (sesión +
+// D1 + R2). En un celular eso no alcanza a reproducirse sin pausas.
+// Junto al original se guarda una copia de 1080p a ~3.5 Mbps con el índice al
+// inicio, SOLO para reproducir (Feed y Entregables). El original no se toca: es
+// lo que se descarga, lo que va en el PDF y lo que se publica en las redes.
+//   · La arma el navegador del equipo al terminar de subir (WebCodecs, sin
+//     servidor ni costo: js/lib/video-ligero.js) o el script de respaldo
+//     (scripts/video_ligero.py) para lo que ya estaba subido.
+//   · Se sirve en /api/marketing/ligero/<e|p>/<id>?v=<N>&f=<firma>: la firma se
+//     revisa SIN tocar D1 y el archivo se guarda en la caché de Cloudflare (como
+//     las miniaturas de la galería), así que los tramos siguientes salen de la
+//     orilla en milisegundos.
+//   · Si el original cambia o se borra, la copia se borra (invalidarLigero).
+const LIGERO_MAX_BYTES = 95 * 1024 * 1024;   // un solo PUT, bajo el tope de 100 MB por petición
+const LIGERO_TIPOS = new Set(['e', 'p']);    // e = entregable · p = video subido directo a la pieza
+const ligeroKey = (tipo, id) => (tipo === 'e' ? `marketing/deliverable/${id}.ligero.mp4` : `marketing/video/${id}.ligero.mp4`);
+
+async function firmaLigero(env, tipo, id, version) {
+  const clave = env.MKT_CRON_SECRET || 'ivae-entregables-publico-2026';
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`ligero:${tipo}:${id}:${version}`)));
+  return [...mac].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+async function urlLigero(env, origin, tipo, id, version) {
+  const v = String(Math.floor(Number(version) || 0));
+  return `${origin}/api/marketing/ligero/${tipo}/${id}?v=${v}&f=${await firmaLigero(env, tipo, id, v)}`;
+}
+
+// Borra la copia ligera y la desanuncia. Best-effort: nunca debe tumbar la
+// subida o el borrado del original que la llamó.
+async function invalidarLigero(env, tipo, id) {
+  try { if (env.R2_BUCKET) await env.R2_BUCKET.delete(ligeroKey(tipo, id)); } catch { /* noop */ }
+  try {
+    if (tipo === 'e') await env.DB.prepare('UPDATE mkt_deliverables SET ligero = 0 WHERE id = ? AND ligero != 0').bind(id).run();
+    else await env.DB.prepare('UPDATE mkt_posts SET video_ligero = 0 WHERE id = ? AND video_ligero != 0').bind(id).run();
+  } catch { /* sin la migración 054 no hay nada que desanunciar */ }
+}
+
+// GET/HEAD /ligero/<e|p>/<id>?v=&f= — público con firma, igual que
+// /publico/entregable (solo VER: nunca ofrece descarga).
+async function handleServeLigero(request, env, tipo, id, waitUntil) {
+  if (!env.R2_BUCKET) return new Response('Almacenamiento no disponible', { status: 503 });
+  if (!LIGERO_TIPOS.has(tipo) || !/^[a-f0-9]{16,64}$/i.test(id)) return new Response('No encontrado', { status: 404 });
+  const u = new URL(request.url);
+  const v = u.searchParams.get('v') || '';
+  const f = u.searchParams.get('f') || '';
+  if (!/^\d{1,12}$/.test(v) || !f || f !== await firmaLigero(env, tipo, id, v)) {
+    return new Response('Enlace no válido', { status: 403, headers: { 'Cache-Control': 'no-store' } });
+  }
+  const key = ligeroKey(tipo, id);
+  const cache = (typeof caches !== 'undefined' && caches.default) ? caches.default : null;
+  const cacheKey = `${u.origin}/api/marketing/ligero/${tipo}/${id}?v=${v}`;
+  const rango = request.headers.get('Range');
+  const esGet = request.method === 'GET';
+  if (cache && esGet) {
+    let hit = null;
+    try { hit = await cache.match(new Request(cacheKey, rango ? { headers: { Range: rango } } : {})); } catch { hit = null; }
+    // Con Range solo sirve un 206 de la caché: si devolviera el archivo entero
+    // (200) a quien pidió un tramo, se descarta y el tramo sale de R2.
+    if (hit && (!rango || hit.status === 206)) return hit;
+    if (hit) { try { if (hit.body) await hit.body.cancel(); } catch { /* noop */ } }
+  }
+  const headers = new Headers();
+  headers.set('Content-Type', 'video/mp4');
+  headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('Content-Disposition', 'inline');
+  const res = await mktServeRangedWithMeta(request, (opt) => env.R2_BUCKET.get(key, opt), headers);
+  if (!res) {
+    // La copia ya no existe (el original cambió después de pintar la página):
+    // se manda al ORIGINAL para que el video se vea igual, aunque más lento.
+    let original = null;
+    if (tipo === 'e') original = `${u.origin}/api/marketing/publico/entregable/${id}/video?f=${await firmaEntregable(env, id)}`;
+    else original = `${u.origin}/api/marketing/posts/${id}/video`;
+    return new Response(null, { status: 302, headers: { Location: original, 'Cache-Control': 'no-store' } });
+  }
+  // Primer tramo (Chrome pide bytes=0-, Safari bytes=0-1): el archivo COMPLETO
+  // se guarda en la caché de la orilla en segundo plano, para los que siguen.
+  if (cache && esGet && typeof waitUntil === 'function' && (!rango || /^bytes=0-/.test(rango))) {
+    waitUntil((async () => {
+      const o = await env.R2_BUCKET.get(key);
+      if (!o) return;
+      if (o.size > LIGERO_MAX_BYTES) { try { await o.body.cancel(); } catch { /* noop */ } return; }
+      const h = new Headers({
+        'Content-Type': 'video/mp4', 'Content-Length': String(o.size), 'Accept-Ranges': 'bytes',
+        'Cache-Control': 'public, max-age=31536000, immutable', 'Content-Disposition': 'inline',
+      });
+      if (o.httpEtag) h.set('ETag', o.httpEtag);
+      await cache.put(new Request(cacheKey), new Response(o.body, { status: 200, headers: h }));
+    })().catch((e) => console.error('[ligero cache]', e && e.message)));
+  }
+  return res;
+}
+
+// POST /deliverables/:id/ligero (equipo) · POST /posts/:id/video-ligero (equipo
+// o cliente de la marca, igual que subir el video). Cuerpo: el MP4 tal cual.
+// ?tam=<bytes del original> es el candado: si el original cambió mientras el
+// navegador armaba la copia, la copia es de OTRO video y se rechaza.
+async function handleUploadDeliverableLigero(request, env, session, id) {
+  if (session.role === 'client') return json({ error: 'Forbidden' }, 403);
+  const { d, error } = await dlvForAccess(env, session, id);
+  if (error) return error;
+  if (!d.video_ext) return json({ error: 'Este entregable no tiene video.' }, 409);
+  // Solo reels: una tira de carrusel de video bajada a 1920 de largo dejaría
+  // cada slide diminuto (el visor de carruseles sigue usando el original).
+  if (d.type !== 'reel') return json({ error: 'La versión ligera es solo para reels.' }, 409);
+  return guardarLigero(request, env, 'e', id, `marketing/deliverable/${id}.${d.video_ext}`);
+}
+async function handleUploadPostLigero(request, env, session, postId) {
+  if (!env.R2_BUCKET) return json({ error: 'Almacenamiento no disponible' }, 503);
+  const { error } = await mktPostForVideo(env, session, postId);
+  if (error) return error;
+  let original = null;
+  for (const e of MKT_VIDEO_EXTS) {
+    try { if (await env.R2_BUCKET.head(`marketing/video/${postId}.${e}`)) { original = `marketing/video/${postId}.${e}`; break; } } catch { /* noop */ }
+  }
+  if (!original) return json({ error: 'Esta pieza no tiene video subido.' }, 409);
+  return guardarLigero(request, env, 'p', postId, original);
+}
+async function guardarLigero(request, env, tipo, id, keyOriginal) {
+  if (!env.R2_BUCKET) return json({ error: 'Almacenamiento no disponible' }, 503);
+  const largo = Number(request.headers.get('Content-Length') || 0);
+  if (!largo || largo < 1024 || !request.body) return json({ error: 'Falta el archivo.' }, 400);
+  if (largo > LIGERO_MAX_BYTES) return json({ error: 'La versión ligera debe pesar menos de 95 MB.' }, 413);
+  let orig = null;
+  try { orig = await env.R2_BUCKET.head(keyOriginal); } catch { orig = null; }
+  if (!orig) return json({ error: 'El video original ya no está.' }, 409);
+  const tam = Number(new URL(request.url).searchParams.get('tam') || 0);
+  if (tam && orig.size !== tam) return json({ error: 'El video original cambió mientras se preparaba la versión ligera.' }, 409);
+  const key = ligeroKey(tipo, id);
+  // En flujo (sin cargarlo entero en memoria: el Worker tiene 128 MB).
+  const puesto = await env.R2_BUCKET.put(key, request.body, {
+    httpMetadata: { contentType: 'video/mp4', cacheControl: 'public, max-age=31536000, immutable' },
+  });
+  // Se revisa DESPUÉS de guardar y antes de anunciarla: que haya llegado
+  // completa y que de verdad sea un MP4 (caja 'ftyp' en el byte 4).
+  let ok = !!puesto && puesto.size === largo;
+  if (ok) {
+    try {
+      const cab = await env.R2_BUCKET.get(key, { range: { offset: 0, length: 12 } });
+      const b = cab ? new Uint8Array(await cab.arrayBuffer()) : new Uint8Array(0);
+      ok = b.length >= 8 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70;
+    } catch { ok = false; }
+  }
+  if (!ok) {
+    await invalidarLigero(env, tipo, id);
+    return json({ error: 'La versión ligera llegó incompleta o no es un MP4.' }, 422);
+  }
+  const version = Math.floor(Date.now() / 1000);
+  if (tipo === 'e') await env.DB.prepare('UPDATE mkt_deliverables SET ligero = ? WHERE id = ?').bind(version, id).run();
+  else await env.DB.prepare('UPDATE mkt_posts SET video_ligero = ? WHERE id = ?').bind(version, id).run();
+  return json({ ok: true, ligero: version, bytes: largo });
 }
 
 function shapeDeliverable(d, origin, comments = [], piece = null, firma = null) {
@@ -4976,10 +5135,16 @@ async function handleListDeliverables(env, session, url) {
     } catch (e) { console.error('[mkt dlv piece]', e && e.message); }
   }
   const esStaff = session.role !== 'client';
-  const conFirma = await Promise.all(rows.map(async (r) => shapeDeliverable(
-    r, origin, byDlv.get(r.id) || [], r.post_id ? pieceById.get(r.post_id) : null,
-    esStaff && r.video_ext ? await firmaEntregable(env, r.id) : null
-  )));
+  const conFirma = await Promise.all(rows.map(async (r) => {
+    const s = shapeDeliverable(
+      r, origin, byDlv.get(r.id) || [], r.post_id ? pieceById.get(r.post_id) : null,
+      esStaff && r.video_ext ? await firmaEntregable(env, r.id) : null
+    );
+    // Para VER se usa la copia ligera si ya existe; video_url (el original)
+    // sigue siendo lo que se descarga.
+    s.video_ligero_url = (r.video_ext && Number(r.ligero) > 0) ? await urlLigero(env, origin, 'e', r.id, r.ligero) : null;
+    return s;
+  }));
   return json({ deliverables: conFirma });
 }
 
@@ -5201,6 +5366,8 @@ async function handlePublicDeliverableVideo(request, env, id) {
 // Una tira entera reemplaza a los SLIDES que hubiera: un carrusel es lo uno o
 // lo otro, nunca los dos.
 async function dlvVideoNuevo(env, id, ext) {
+  // La versión ligera era del video ANTERIOR: se borra antes de anunciar el nuevo.
+  await invalidarLigero(env, 'e', id);
   try {
     const row = await env.DB.prepare('SELECT slides_n FROM mkt_deliverables WHERE id = ?').bind(id).first();
     if (row && Number(row.slides_n) > 0) await dlvBorrarSlides(env, id);
@@ -5234,6 +5401,7 @@ async function handleDeleteDeliverable(request, env, session, id) {
   const { d, error } = await dlvForAccess(env, session, id);
   if (error) return error;
   for (const e of MKT_VIDEO_EXTS) { try { await env.R2_BUCKET.delete(`marketing/deliverable/${id}.${e}`); } catch {} }
+  try { await env.R2_BUCKET.delete(ligeroKey('e', id)); } catch { /* noop */ }
   if (Number(d.slides_n) > 0) await dlvBorrarSlides(env, id);
   try { await env.R2_BUCKET.delete(`marketing/deliverable/${id}.poster.jpg`); } catch {}
   try { await env.DB.prepare('DELETE FROM mkt_deliverable_comments WHERE deliverable_id = ?').bind(id).run(); } catch { /* tabla puede no existir aún */ }
@@ -5311,6 +5479,7 @@ async function handleFinishDeliverableSlides(request, env, session, id) {
   await dlvBorrarSlides(env, id, count + 1);
   if (d.video_ext) {
     for (const e of MKT_VIDEO_EXTS) { try { await env.R2_BUCKET.delete(`marketing/deliverable/${id}.${e}`); } catch { /* noop */ } }
+    await invalidarLigero(env, 'e', id);
   }
   try {
     await env.DB.prepare(`UPDATE mkt_deliverables SET slides_n = ?, video_ext = NULL, updated_at = ${MKT_NOW_MS} WHERE id = ?`).bind(count, id).run();
@@ -5543,6 +5712,8 @@ async function handleDlvMultipartComplete(request, env, session, id) {
       // re-descargaria en 4G un video que no cambio ni un byte.
       if (alive !== (d.video_ext || null)) {
         await env.DB.prepare(`UPDATE mkt_deliverables SET video_ext = ?, updated_at = ${MKT_NOW_MS} WHERE id = ?`).bind(alive, id).run();
+        // Lo que se ve ya no es el video de la copia ligera: se desanuncia.
+        await invalidarLigero(env, 'e', id);
       }
     } catch (e) { console.error('[mkt dlv purge]', e && e.message); }
     // Mensaje HONESTO: no es lo mismo "no se guardo, sigues teniendo el de antes"
@@ -5596,6 +5767,8 @@ async function handlePostMultipartComplete(request, env, session, postId) {
   if (error) return error;
   let b; try { b = await request.json(); } catch { return json({ error: 'JSON invalido' }, 400); }
   const r = await mktMpuComplete(request, env, `marketing/video/${postId}`, b);
+  // Terminó (bien, o cortada y purgada): la copia ligera ya no es del video que queda.
+  if (!r.res || r.purged) await invalidarLigero(env, 'p', postId);
   if (r.res) {
     // Solo se limpia video_url si apuntaba a NUESTRO archivo. video_url es de
     // doble uso: tambien guarda enlaces pegados a mano (Drive, WeTransfer) y una
@@ -5681,6 +5854,10 @@ async function route(request, env, authCtx) {
   //    y solo permite VER (nunca ?download). ──
   if (parts[0] === 'publico' && parts[1] === 'entregable' && parts.length === 4 && parts[3] === 'video' && (method === 'GET' || method === 'HEAD')) {
     return handlePublicDeliverableVideo(request, env, parts[2]);
+  }
+  // ── VERSIÓN LIGERA PARA VER (firmada, desde la caché de Cloudflare) ──
+  if (parts[0] === 'ligero' && parts.length === 3 && (method === 'GET' || method === 'HEAD')) {
+    return handleServeLigero(request, env, parts[1], parts[2], authCtx && authCtx.waitUntil);
   }
   // Slides de carrusel para el publicador (Meta los baja de aquí).
   if (parts[0] === 'publico' && parts[1] === 'carrusel' && parts.length === 4 && (method === 'GET' || method === 'HEAD')) {
@@ -6014,6 +6191,8 @@ async function route(request, env, authCtx) {
         if (method === 'DELETE') return handleDeleteVideo(env, session, postId);
         return json({ error: 'Method not allowed' }, 405);
       }
+      // Versión ligera para VER del video subido directo a la pieza.
+      if (sub === 'video-ligero' && method === 'POST') return handleUploadPostLigero(request, env, session, postId);
     }
     // Video final POR PARTES (videos grandes, mismo mecanismo que Entregables):
     // /posts/:id/video/multipart/{start|part|complete}
@@ -6069,6 +6248,10 @@ async function route(request, env, authCtx) {
         if (method === 'POST') return handleUploadDeliverableVideo(request, env, session, id);
         if (method === 'GET' || method === 'HEAD') return handleServeDeliverableVideo(request, env, session, id);
         return json({ error: 'Method not allowed' }, 405);
+      }
+      // Versión ligera para VER (la sube el navegador del equipo al terminar de subir).
+      if (parts.length === 3 && parts[2] === 'ligero' && method === 'POST') {
+        return handleUploadDeliverableLigero(request, env, session, parts[1]);
       }
       if (parts.length === 3 && parts[2] === 'poster') {
         const id = parts[1];
@@ -6361,6 +6544,26 @@ async function route(request, env, authCtx) {
         video = `https://ivaestudios.com/api/marketing/publico/entregable/${d.id}/video?f=${fv}`;
       }
     } catch { video = null; }
+    // Versión ligera para VER (30-nov-2026). En consulta aparte a propósito: si
+    // faltara la migración 054, el video de siempre se sigue viendo igual.
+    try {
+      const d = await env.DB.prepare(
+        'SELECT id, ligero FROM mkt_deliverables WHERE post_id = ? AND video_ext IS NOT NULL ORDER BY updated_at DESC LIMIT 1'
+      ).bind(post.id).first();
+      if (d && Number(d.ligero) > 0) {
+        video = await urlLigero(env, url.origin, 'e', d.id, d.ligero);
+      } else if (!d) {
+        // Video subido DIRECTO a la pieza ("Subir videos" del Feed). Antes no
+        // salía en el feed: solo se buscaba el del entregable. Solo cuenta si
+        // video_url es NUESTRO archivo (también guarda enlaces de Drive pegados
+        // a mano, que ni se reproducen ni deben salir aquí).
+        const pv = await env.DB.prepare('SELECT video_url, video_ligero FROM mkt_posts WHERE id = ?').bind(post.id).first();
+        if (pv && Number(pv.video_ligero) > 0) video = await urlLigero(env, url.origin, 'p', post.id, pv.video_ligero);
+        else if (pv && /\/api\/marketing\/posts\/[a-f0-9]+\/video(\?|$)/i.test(String(pv.video_url || ''))) {
+          video = `${url.origin}/api/marketing/posts/${post.id}/video`;
+        }
+      }
+    } catch { /* se queda el video de siempre */ }
     return json({ slides, portada, video });
   }
   if (parts[0] === 'posts' && parts.length === 3 && parts[2] === 'portada' && method === 'POST') {

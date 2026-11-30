@@ -18,11 +18,11 @@ import {
   PRIORITIES, PRIORITY_ORDER,
   statusLabel, contentTypeLabel, approvalLabel, priorityLabel,
   ymd, parseDate, avatar,
-} from '../api.js?v=202611301340';
-import { openSheet, pickFrom, confirmDiscard } from '../shell/sheet.js?v=202611301340';
-import { T } from '../shell/i18n.js?v=202611301340';
-import { iconMarca } from '../shell/icons.js?v=202611301340';
-import { openTikTokSheet, openYouTubeSheet, resumenTikTok } from '../editor/canales.js?v=202611301340';
+} from '../api.js?v=202611301425';
+import { openSheet, pickFrom, confirmDiscard } from '../shell/sheet.js?v=202611301425';
+import { T } from '../shell/i18n.js?v=202611301425';
+import { iconMarca } from '../shell/icons.js?v=202611301425';
+import { openTikTokSheet, openYouTubeSheet, resumenTikTok } from '../editor/canales.js?v=202611301425';
 
 // ── Pickers de enum ──────────────────────────────────────────────────────────
 

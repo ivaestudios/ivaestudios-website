@@ -12,9 +12,9 @@
 // dos temas (usa --warn / --text-mute / --text-dim).
 // ============================================================================
 
-import { el } from '../api.js?v=202611301340';
-import { icon } from '../shell/icons.js?v=202611301340';
-import { T } from '../shell/i18n.js?v=202611301340';
+import { el } from '../api.js?v=202611301425';
+import { icon } from '../shell/icons.js?v=202611301425';
+import { T } from '../shell/i18n.js?v=202611301425';
 
 /**
  * Card unica de error con reintento.

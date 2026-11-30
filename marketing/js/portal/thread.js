@@ -12,10 +12,10 @@
 // ya filtra en SQL. Datos SIEMPRE via textContent.
 // ============================================================================
 
-import { el, clear, initials, timeAgo } from '../api.js?v=202611301340';
-import { toast } from '../shell/toast.js?v=202611301340';
-import { openSheet } from '../shell/sheet.js?v=202611301340';
-import * as store from './store.js?v=202611301340';
+import { el, clear, initials, timeAgo } from '../api.js?v=202611301425';
+import { toast } from '../shell/toast.js?v=202611301425';
+import { openSheet } from '../shell/sheet.js?v=202611301425';
+import * as store from './store.js?v=202611301425';
 
 function bubble(c) {
   const mine = !!c._mine || c.author_role === 'client';

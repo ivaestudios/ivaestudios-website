@@ -6,24 +6,24 @@
 // (abre el link, nunca el link crudo). Todo agrupado por mes.
 // Backend: GET/POST /deliverables · POST/GET /deliverables/:id/video · DELETE.
 // ============================================================================
-import { api, el, clear, toast } from '../api.js?v=202611301340';
-import { icon } from '../shell/icons.js?v=202611301340';
-import { T } from '../shell/i18n.js?v=202611301340';
-import { openSheet, pickFrom, confirmar } from '../shell/sheet.js?v=202611301340';
+import { api, el, clear, toast } from '../api.js?v=202611301425';
+import { icon } from '../shell/icons.js?v=202611301425';
+import { T } from '../shell/i18n.js?v=202611301425';
+import { openSheet, pickFrom, confirmar } from '../shell/sheet.js?v=202611301425';
 // Apple 1.2: reportar contenido / bloquear autor desde cualquier comentario.
-import { moderarComentario } from '../shell/moderacion.js?v=202611301340';
+import { moderarComentario } from '../shell/moderacion.js?v=202611301425';
 // Tarjeta compartida "Error + Reintentar" (la misma de Inicio / Mi trabajo).
-import { errorCard } from '../ui/states.js?v=202611301340';
+import { errorCard } from '../ui/states.js?v=202611301425';
 import {
   tieneWebCodecs, cargarVideo, soltarPagina, analizarPagina, slidesRealesDe,
   cortarWebCodecs, cuadroDeSlides, armarZip, MAX_SLIDES,
   aceptarCortesDudosos, resumenDudoso,
-} from '../lib/cortador-video.js?v=202611301340';
+} from '../lib/cortador-video.js?v=202611301425';
 // Todo lo de subir video (revisión previa de formato/HEVC + subida por partes)
 // vive en UN solo módulo compartido con la columna "Video final" del calendario.
 import {
   MAX_VIDEO_MB, isVideoFile, screenVideoFiles, msgUnplayable, msgHevc, multipartUpload,
-} from '../lib/video-upload.js?v=202611301340';
+} from '../lib/video-upload.js?v=202611301425';
 
 const VIEW_ID = 'entregables';
 const MES = T(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
@@ -199,7 +199,7 @@ function ensureCss() {
   if (has) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/marketing/css/entregables.css?v=202611301340';
+  link.href = '/marketing/css/entregables.css?v=202611301425';
   document.head.appendChild(link);
 }
 
@@ -443,7 +443,7 @@ async function subirTiraDeVideo(file, m, qinfo) {
   busy = true; uploadPct = 0; queueInfo = qinfo || null; render();
   try {
     creado = await api.post('/deliverables', { client_id: client.id, month, type: 'carrusel', title: null });
-    await multipartUpload(api, `/deliverables/${creado.id}/video`, file, (pp) => { uploadPct = pp; updateProgressUI(); });
+    await multipartUpload(api, `/deliverables/${creado.id}/video`, file, (pp) => { uploadPct = pp; updateProgressUI(); }, { ligero: false });
     // Cuadro tardío a propósito: en una tira animada los slides de la derecha
     // aparecen después, y un cuadro del arranque dejaría la tira medio en blanco.
     const tira = (await cuadroDeTira(file, 900, 0.85)) || (await cuadroDeTira(file));
@@ -798,7 +798,7 @@ async function ejecutarSwap({ it, file, note, hadVideo }) {
   swapId = it.id; busy = true; uploadPct = 0; queueInfo = null; render();
   try {
     // Mismo endpoint y mismo id -> los comentarios NO se tocan.
-    await multipartUpload(api, `/deliverables/${it.id}/video`, file, (p) => { uploadPct = p; updateProgressUI(); });
+    await multipartUpload(api, `/deliverables/${it.id}/video`, file, (p) => { uploadPct = p; updateProgressUI(); }, { ligero: it.type === 'reel' });
     uploadPct = 100; updateProgressUI();
     // Miniatura del video NUEVO (best-effort): si no, la tarjeta se quedaría con
     // el póster del video viejo.
@@ -2437,7 +2437,9 @@ function buildItem(it, staff) {
       // servirlo— pero cierra el camino fácil, que es lo que se pidió.)
       const sinDescarga = isClient() && !descargasActivas();
       const v = el('video', {
-        class: 'dlv-video', src: it.video_url, poster: it.poster_url || null,
+        // Para VER, la copia ligera (1080p, rápida en el celular) si ya existe;
+        // "Descargar" sigue bajando el original (video_url).
+        class: 'dlv-video', src: it.video_ligero_url || it.video_url, poster: it.poster_url || null,
         controls: true, playsinline: true, preload: 'none',
         controlsList: sinDescarga ? 'nodownload noplaybackrate' : null,
         oncontextmenu: sinDescarga ? ((e) => e.preventDefault()) : null,
@@ -2781,10 +2783,10 @@ function buildPdfBtn(month, itemsDelMes) {
       const label = btn.querySelector('span');
       const antes = label ? label.textContent : '';
       try {
-        const mod = await import('../lib/pdf-entregables.js?v=202611301340');
+        const mod = await import('../lib/pdf-entregables.js?v=202611301425');
         // La voz de la marca vive en pdf-lienzo (compartida con el PDF de
         // Contenido); sin receta, cae al @instagram de la ficha del cliente.
-        const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202611301340');
+        const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202611301425');
         const { clients, activeClientId } = ctx.store.getState();
         const cliente = (clients || []).find((c) => c.id === activeClientId) || {};
         const voz = vozDeMarca(cliente);
