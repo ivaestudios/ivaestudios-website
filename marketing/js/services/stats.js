@@ -20,9 +20,9 @@
 //     publicadosMes, porEstado:{}, porTipo:{}, porPersona:{}, porCliente:{} }
 // ============================================================================
 
-import { api } from '../api.js?v=202611251515';
-import * as store from '../shell/store.js?v=202611251515';
-import { addDaysISO, todayISO } from '../lib/dates.js?v=202611251515';
+import { api } from '../api.js?v=202611301340';
+import * as store from '../shell/store.js?v=202611301340';
+import { addDaysISO, todayISO } from '../lib/dates.js?v=202611301340';
 
 export const STATS_TTL_MS = 60000;
 

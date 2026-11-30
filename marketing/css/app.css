@@ -1467,3 +1467,14 @@ textarea.gedit { resize: vertical; min-height: 70px; line-height: 1.45; }
 .logo__nombre { font-weight: 600; letter-spacing: -.045em; font-size: 1.25em; color: var(--text); }
 .logo__punto { color: var(--brand); }
 .logo__sub { font-size: .42em; font-weight: 500; letter-spacing: .32em; color: var(--text-dim); }
+
+/* ── Video en pantalla completa: se ve COMPLETO, nunca recortado (30-nov-2026) ──
+   Las tarjetas del Feed recortan el video a su caja (object-fit: cover), y el
+   navegador conserva ese recorte al agrandarlo: un reel vertical en la pantalla
+   horizontal de la compu perdía arriba y abajo (los subtítulos incluidos). En
+   pantalla completa va entero, con franjas negras a los lados. Va con
+   !important porque contenido.css se carga después y ganaría el empate. Son dos
+   reglas separadas a propósito: un selector que el navegador no conoce tira la
+   regla entera. El iPhone no pasa por aquí: abre su reproductor nativo. */
+video:fullscreen { object-fit: contain !important; background: #000 !important; }
+video:-webkit-full-screen { object-fit: contain !important; background: #000 !important; }

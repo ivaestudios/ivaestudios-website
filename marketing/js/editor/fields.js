@@ -13,11 +13,11 @@
 //   isSafeHttpUrl validacion: solo http/https via new URL (jamas javascript:)
 // ============================================================================
 
-import { el } from '../api.js?v=202611251515';
-import { T } from '../shell/i18n.js?v=202611251515';
-import { icon } from '../shell/icons.js?v=202611251515';
-import { openSheet } from '../shell/sheet.js?v=202611251515';
-import { textExpand } from '../ui/pickers.js?v=202611251515';
+import { el } from '../api.js?v=202611301340';
+import { T } from '../shell/i18n.js?v=202611301340';
+import { icon } from '../shell/icons.js?v=202611301340';
+import { openSheet } from '../shell/sheet.js?v=202611301340';
+import { textExpand } from '../ui/pickers.js?v=202611301340';
 
 // ── Validacion de URLs (regla dura: solo http/https) ─────────────────────────
 export function isSafeHttpUrl(value) {
