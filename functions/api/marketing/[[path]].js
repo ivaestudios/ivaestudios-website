@@ -4876,19 +4876,26 @@ async function handleServeLigero(request, env, tipo, id, waitUntil) {
   const cacheKey = `${u.origin}/api/marketing/ligero/${tipo}/${id}?v=${v}`;
   const rango = request.headers.get('Range');
   const esGet = request.method === 'GET';
+  let diag = cache ? 'r2' : 'r2 (sin cache)';   // cabecera X-Ligero: de dónde salió (diagnóstico)
   if (cache && esGet) {
     let hit = null;
     try { hit = await cache.match(new Request(cacheKey, rango ? { headers: { Range: rango } } : {})); } catch { hit = null; }
     // Con Range solo sirve un 206 de la caché: si devolviera el archivo entero
     // (200) a quien pidió un tramo, se descarta y el tramo sale de R2.
-    if (hit && (!rango || hit.status === 206)) return hit;
+    if (hit && (!rango || hit.status === 206)) {
+      const h = new Headers(hit.headers);
+      h.set('X-Ligero', 'cache-' + hit.status);
+      return new Response(hit.body, { status: hit.status, headers: h });
+    }
     if (hit) { try { if (hit.body) await hit.body.cancel(); } catch { /* noop */ } }
+    diag = hit ? 'r2 (cache dio ' + hit.status + ')' : 'r2 (no estaba en cache)';
   }
   const headers = new Headers();
   headers.set('Content-Type', 'video/mp4');
   headers.set('Cache-Control', 'public, max-age=31536000, immutable');
   headers.set('Accept-Ranges', 'bytes');
   headers.set('Content-Disposition', 'inline');
+  headers.set('X-Ligero', diag);
   const res = await mktServeRangedWithMeta(request, (opt) => env.R2_BUCKET.get(key, opt), headers);
   if (!res) {
     // La copia ya no existe (el original cambió después de pintar la página):
@@ -4912,6 +4919,7 @@ async function handleServeLigero(request, env, tipo, id, waitUntil) {
       if (o.httpEtag) h.set('ETag', o.httpEtag);
       await cache.put(new Request(cacheKey), new Response(o.body, { status: 200, headers: h }));
     })().catch((e) => console.error('[ligero cache]', e && e.message)));
+    res.headers.set('X-Ligero-Guardando', '1');
   }
   return res;
 }
