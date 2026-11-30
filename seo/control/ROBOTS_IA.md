@@ -1,6 +1,6 @@
 # Robots que leyeron el sitio
 
-Actualizado: 2026-11-29 14:11 (hora de Cancun). Ventana: ultimos 14 dias. El registro empezo el 11 de noviembre de 2026 en la noche.
+Actualizado: 2026-11-30 18:55 (hora de Cancun). Ventana: ultimos 14 dias. El registro empezo el 11 de noviembre de 2026 en la noche.
 
 Solo cuentan las visitas **genuinas**: las que vienen de la red del propio robot. Las demas son alguien usando el nombre del robot.
 
@@ -8,57 +8,72 @@ Solo cuentan las visitas **genuinas**: las que vienen de la red del propio robot
 
 - **Todavia no.** El robot del buscador de Claude (Claude-SearchBot) no ha pasado por ivaestudios.com en esta ventana.
 - No ha pedido la copia vieja en esta ventana.
-- El otro robot de Anthropic (ClaudeBot, el que junta material para entrenar a Claude) si leyo el sitio real: 298 paginas. Ultima: 28-11 20:37. No es el del buscador, pero confirma que Anthropic llega sin problema a ivaestudios.com.
-- Ademas, Claude abrio paginas del sitio real porque alguien se lo pidio en una conversacion: 577 visitas. Ultima: 29-11 14:02.
+- El otro robot de Anthropic (ClaudeBot, el que junta material para entrenar a Claude) si leyo el sitio real: 156 paginas. Ultima: 30-11 04:35. No es el del buscador, pero confirma que Anthropic llega sin problema a ivaestudios.com.
+- Ademas, Claude abrio paginas del sitio real porque alguien se lo pidio en una conversacion: 597 visitas. Ultima: 30-11 18:03.
 
 ## Todos los robots
 
 | Robot | Para que sirve | Visitas genuinas a ivaestudios.com | Paginas | Ultima visita | Copia vieja | bodasmx.com.mx |
 |---|---|---:|---:|---|---:|---:|
 | Claude-SearchBot | Claude: arma su buscador (el que decide si nos nombra) | 0 | 69 | 19-11 11:28 | 0 | 0 |
-| Claude-User | Claude: abre una pagina porque una persona se lo pidio | 577 | 124 | 29-11 14:02 | 85 | 6 |
-| ClaudeBot | Claude: entrenamiento | 367 | 298 | 28-11 20:37 | 2 | 896 |
-| OAI-SearchBot | ChatGPT: arma su buscador | 2123 | 1065 | 29-11 14:09 | 1 | 6715 |
-| ChatGPT-User | ChatGPT: abre una pagina porque una persona se lo pidio | 717 | 312 | 29-11 13:43 | 0 | 644 |
-| GPTBot | ChatGPT: entrenamiento | 265 | 280 | 28-11 22:54 | 1 | 307 |
-| Meta-WebIndexer (en vivo) | Meta: Muse o Meta AI abren una pagina para contestarle a una persona | 186 | 52 | 20-11 12:56 | 0 | 85 |
-| Meta-WebIndexer | Meta: arma el buscador de Meta AI y Muse | 15682 | 642 | 29-11 14:09 | 0 | 4437 |
+| Claude-User | Claude: abre una pagina porque una persona se lo pidio | 597 | 130 | 30-11 18:03 | 85 | 4 |
+| ClaudeBot | Claude: entrenamiento | 238 | 156 | 30-11 04:35 | 2 | 896 |
+| OAI-SearchBot | ChatGPT: arma su buscador | 2184 | 1046 | 30-11 18:48 | 1 | 6771 |
+| ChatGPT-User | ChatGPT: abre una pagina porque una persona se lo pidio | 746 | 321 | 30-11 17:33 | 0 | 672 |
+| GPTBot | ChatGPT: entrenamiento | 151 | 166 | 29-11 22:55 | 1 | 307 |
+| Meta-WebIndexer (en vivo) | Meta: Muse o Meta AI abren una pagina para contestarle a una persona | 177 | 52 | 20-11 12:56 | 0 | 79 |
+| Meta-WebIndexer | Meta: arma el buscador de Meta AI y Muse | 17964 | 761 | 30-11 18:55 | 0 | 5006 |
 | Meta-ExternalFetcher | Meta: abre una pagina a pedido (Meta AI, Muse) | 0 | 60 | 19-11 11:28 | 0 | 0 |
-| Meta-ExternalAgent | Meta: entrenamiento | 13204 | 1588 | 29-11 14:08 | 0 | 27 |
-| PerplexityBot | Perplexity: arma su buscador | 0 | 1338 | 29-11 14:06 | 0 | 0 |
+| Meta-ExternalAgent | Meta: entrenamiento | 13205 | 1586 | 30-11 18:52 | 0 | 27 |
+| PerplexityBot | Perplexity: arma su buscador | 0 | 1323 | 30-11 17:26 | 0 | 0 |
 | Perplexity-User | Perplexity: abre una pagina a pedido | 0 | 66 | 19-11 11:28 | 0 | 0 |
-| Googlebot | Google: buscador | 1512 | 848 | 29-11 13:42 | 0 | 614 |
-| Bingbot | Bing: buscador (lo usa ChatGPT) | 1897 | 1016 | 29-11 13:57 | 0 | 848 |
-| Amazonbot | Amazon: Alexa | 2266 | 1207 | 29-11 13:41 | 0 | 1379 |
-| Applebot | Apple: Siri y Spotlight | 1116 | 546 | 29-11 14:08 | 0 | 128 |
-| Bravebot | Brave: buscador | 28 | 84 | 28-11 21:19 | 0 | 0 |
-| Bytespider |  | 39 | 1345 | 29-11 14:03 | 0 | 0 |
-| CCBot |  | 0 | 176 | 27-11 14:01 | 0 | 0 |
-| DuckAssistBot | DuckDuckGo: respuestas con IA | 40 | 78 | 29-11 12:35 | 0 | 6 |
-| DuckDuckBot |  | 58 | 13 | 28-11 19:40 | 0 | 0 |
-| FacebookExternalHit | Facebook: vista previa de enlaces compartidos | 12863 | 124 | 29-11 14:08 | 0 | 137 |
-| GoogleOther | Google: otros productos | 677 | 521 | 29-11 14:04 | 0 | 36 |
-| Meta-ExternalAds | Meta: anuncios | 744 | 23 | 29-11 11:51 | 0 | 0 |
-| YandexBot |  | 1596 | 992 | 27-11 14:01 | 2 | 1560 |
-| YouBot |  | 0 | 79 | 28-11 21:21 | 0 | 0 |
+| Googlebot | Google: buscador | 1115 | 665 | 30-11 17:24 | 0 | 592 |
+| Bingbot | Bing: buscador (lo usa ChatGPT) | 1893 | 999 | 30-11 18:41 | 0 | 882 |
+| Amazonbot | Amazon: Alexa | 2322 | 1228 | 30-11 18:53 | 0 | 1402 |
+| Applebot | Apple: Siri y Spotlight | 1654 | 949 | 30-11 11:25 | 0 | 116 |
+| Bravebot | Brave: buscador | 29 | 85 | 30-11 13:37 | 0 | 0 |
+| Bytespider |  | 41 | 1331 | 30-11 18:30 | 0 | 0 |
+| CCBot |  | 0 | 178 | 30-11 17:30 | 0 | 0 |
+| DuckAssistBot | DuckDuckGo: respuestas con IA | 45 | 81 | 30-11 13:53 | 0 | 6 |
+| DuckDuckBot |  | 59 | 14 | 30-11 13:53 | 0 | 0 |
+| FacebookExternalHit | Facebook: vista previa de enlaces compartidos | 13118 | 129 | 30-11 18:55 | 0 | 158 |
+| GoogleOther | Google: otros productos | 593 | 493 | 30-11 02:19 | 0 | 32 |
+| Meta-ExternalAds | Meta: anuncios | 757 | 23 | 30-11 16:46 | 0 | 0 |
+| YandexBot |  | 1475 | 945 | 27-11 14:01 | 2 | 1571 |
+| YouBot |  | 0 | 80 | 29-11 20:44 | 0 | 0 |
 | cohere-ai |  | 0 | 63 | 19-11 11:28 | 0 | 0 |
 
 ## Lo ultimo que leyo Claude
 
 | Cuando | Robot | Sitio | Pagina | Respuesta | Red |
 |---|---|---|---|---:|---|
-| 29-11 14:02 | Claude-User | ivaestudios.com | `/api/mcp` | 200 | Anthropic, PBC |
-| 29-11 14:02 | Claude-User | ivaestudios.com | `/api/mcp` | 202 | Anthropic, PBC |
+| 30-11 18:03 | Claude-User | ivaestudios.com | `/api/mcp` | 200 | Anthropic, PBC |
+| 30-11 18:03 | Claude-User | ivaestudios.com | `/api/mcp` | 202 | Anthropic, PBC |
+| 30-11 12:11 | Claude-User | ivaestudios.com | `/social-media-dental-clinic-mexico` | 200 | WI-NET Telecom SAC |
+| 30-11 12:11 | Claude-User | copia vieja | `/social-media-dental-clinic-mexico` | 301 | WI-NET Telecom SAC |
+| 30-11 11:59 | Claude-User | ivaestudios.com | `/about` | 200 | Anthropic, PBC |
+| 30-11 11:37 | Claude-User | ivaestudios.com | `/blog/restaurant-social-media-mexico-2026` | 200 | UNINET |
+| 30-11 11:37 | Claude-User | copia vieja | `/blog/restaurant-social-media-mexico-2026` | 301 | UNINET |
+| 30-11 11:19 | Claude-User | ivaestudios.com | `/vianey-diaz` | 200 | Anthropic, PBC |
+| 30-11 11:19 | Claude-User | copia vieja | `/vianey-diaz` | 301 | Anthropic, PBC |
+| 30-11 11:19 | Claude-User | ivaestudios.com | `/robots.txt` | 304 | Anthropic, PBC |
+| 30-11 11:19 | Claude-User | copia vieja | `/robots.txt` | 301 | Anthropic, PBC |
+| 30-11 11:04 | Claude-User | ivaestudios.com | `/blog/kids-clubs-all-inclusive-resorts-cancun` | 200 | Comcast Cable Communications,  |
+| 30-11 09:36 | Claude-User | ivaestudios.com | `/robots.txt` | 200 | Anthropic, PBC |
+| 30-11 05:54 | Claude-User | copia vieja | `/blog/mexico-based-vs-fly-in-photographer-pros-cons` | 301 | STAYBRIDGE SUITES TALLAHAEE |
+| 30-11 04:35 | ClaudeBot | ivaestudios.com | `/sitemap-images.xml` | 200 | Anthropic, PBC |
+| 30-11 04:35 | ClaudeBot | ivaestudios.com | `/sitemap.xml` | 200 | Anthropic, PBC |
+| 30-11 03:39 | ClaudeBot | ivaestudios.com | `/robots.txt` | 304 | Anthropic, PBC |
+| 29-11 23:20 | ClaudeBot | ivaestudios.com | `/` | 200 | Anthropic, PBC |
+| 29-11 21:53 | Claude-User | ivaestudios.com | `/blog/all-inclusive-resort-photographer-mexico` | 200 | STAYBRIDGE SUITES TALLAHAEE |
+| 29-11 21:53 | Claude-User | ivaestudios.com | `/blog/all-inclusive-resort-photographer` | 301 | STAYBRIDGE SUITES TALLAHAEE |
+| 29-11 21:23 | Claude-User | ivaestudios.com | `/blog/mexico-based-vs-fly-in-photographer-pros-cons` | 200 | STAYBRIDGE SUITES TALLAHAEE |
+| 29-11 17:51 | Claude-User | ivaestudios.com | `/blog/cancun-sargassum-seaweed-season-guide` | 200 | Anthropic, PBC |
+| 29-11 15:42 | Claude-User | ivaestudios.com | `/blog/hotel-instagram-strategy-mexico-2026` | 200 | UNINET |
 | 29-11 12:26 | Claude-User | ivaestudios.com | `/blog/mexico-destination-wedding-cost-breakdown-2026` | 200 | Comcast Cable Communications,  |
 | 29-11 12:26 | Claude-User | copia vieja | `/blog/mexico-destination-wedding-cost-breakdown-2026` | 301 | Comcast Cable Communications,  |
-| 29-11 12:26 | Claude-User | copia vieja | `/robots.txt` | 301 | Anthropic, PBC |
-| 29-11 11:37 | Claude-User | ivaestudios.com | `/blog/restaurant-social-media-mexico-2026` | 200 | UNINET |
-| 29-11 11:37 | Claude-User | copia vieja | `/blog/restaurant-social-media-mexico-2026` | 301 | UNINET |
-| 29-11 11:09 | Claude-User | ivaestudios.com | `/blog/mexico-based-vs-fly-in-photographer-pros-cons` | 200 | FIRE DOG SSC, LLC |
 | 29-11 10:43 | Claude-User | ivaestudios.com | `/blog/wedding-photography-cancun-cost-2026` | 200 | Compañía Dominicana de Teléfon |
 | 29-11 10:43 | Claude-User | copia vieja | `/blog/wedding-photography-cancun-cost-2026` | 301 | Compañía Dominicana de Teléfon |
-| 29-11 10:31 | Claude-User | ivaestudios.com | `/blog/all-inclusive-resort-photographer-mexico` | 200 | FIRE DOG SSC, LLC |
-| 29-11 10:31 | Claude-User | ivaestudios.com | `/blog/all-inclusive-resort-photographer` | 301 | FIRE DOG SSC, LLC |
 | 29-11 10:31 | Claude-User | copia vieja | `/blog/all-inclusive-resort-photographer` | 301 | FIRE DOG SSC, LLC |
 | 29-11 04:51 | Claude-User | ivaestudios.com | `/blog/luxury-family-photoshoot-cost-cancun-2026` | 200 | Cellcom Fixed Line Communicati |
 | 29-11 04:51 | Claude-User | ivaestudios.com | `/post-luxury-family-photoshoot-cost-cancun-2026` | 301 | Cellcom Fixed Line Communicati |
@@ -66,33 +81,18 @@ Solo cuentan las visitas **genuinas**: las que vienen de la red del propio robot
 | 29-11 01:24 | Claude-User | ivaestudios.com | `/es/videografo-bodas-destino-mexico` | 200 | Anthropic, PBC |
 | 29-11 00:35 | Claude-User | ivaestudios.com | `/blog/water-park-lazy-river-resorts-cancun` | 200 | Anthropic, PBC |
 | 28-11 21:37 | Claude-User | ivaestudios.com | `/luxury-family-photos-cancun` | 200 | Anthropic, PBC |
-| 28-11 21:29 | Claude-User | ivaestudios.com | `/blog/kids-clubs-all-inclusive-resorts-cancun` | 200 | Anthropic, PBC |
-| 28-11 20:37 | ClaudeBot | ivaestudios.com | `/sitemap-images.xml` | 200 | Anthropic, PBC |
-| 28-11 20:37 | ClaudeBot | ivaestudios.com | `/sitemap.xml` | 200 | Anthropic, PBC |
-| 28-11 19:40 | ClaudeBot | ivaestudios.com | `/robots.txt` | 304 | Anthropic, PBC |
 | 28-11 09:45 | ClaudeBot | ivaestudios.com | `/marketing-blog` | 200 | Anthropic, PBC |
 | 28-11 03:31 | Claude-User | ivaestudios.com | `/blog/spa-wellness-social-media-mexico` | 200 | Anthropic, PBC |
 | 27-11 14:01 | ClaudeBot | ivaestudios.com | `/about` | 200 | Infraly, LLC |
 | 27-11 13:37 | Claude-User | ivaestudios.com | `/destination-wedding-photographer-mexico` | 200 | Anthropic, PBC |
 | 27-11 13:37 | Claude-User | ivaestudios.com | `/luxury-weddings` | 301 | Anthropic, PBC |
 | 27-11 13:37 | Claude-User | copia vieja | `/luxury-weddings` | 301 | Anthropic, PBC |
-| 27-11 13:37 | Claude-User | ivaestudios.com | `/robots.txt` | 304 | Anthropic, PBC |
-| 27-11 12:35 | Claude-User | ivaestudios.com | `/social-media-luxury-hotels-mexico` | 200 | UNINET |
-| 27-11 12:35 | Claude-User | ivaestudios.com | `/blog/hotel-instagram-strategy-mexico-2026` | 200 | UNINET |
-| 27-11 12:35 | Claude-User | copia vieja | `/social-media-luxury-hotels-mexico` | 301 | UNINET |
-| 27-11 07:45 | ClaudeBot | ivaestudios.com | `/es/redes-sociales-ciudad-de-mexico` | 200 | Anthropic, PBC |
-| 27-11 07:20 | Claude-User | ivaestudios.com | `/es/redes-sociales-hoteles-lujo-mexico` | 200 | Anthropic, PBC |
-| 26-11 22:25 | Claude-User | ivaestudios.com | `/marketing-about` | 200 | Anthropic, PBC |
-| 26-11 22:25 | Claude-User | ivaestudios.com | `/ivae-marketing` | 301 | Anthropic, PBC |
-| 26-11 22:25 | Claude-User | copia vieja | `/ivae-marketing` | 301 | Anthropic, PBC |
-| 26-11 14:45 | Claude-User | ivaestudios.com | `/destination-wedding-videographer-mexico` | 200 | Anthropic, PBC |
-| 26-11 12:51 | Claude-User | ivaestudios.com | `/blog/tiktok-for-luxury-hotels-mexico` | 200 | Etihad Etisalat |
 
 ## Muse y Meta AI: paginas que abrieron para contestarle a alguien
 
 Cada fila es una pagina que el asistente de Meta abrio en ese momento porque una persona le pregunto algo. Son las visitas de Meta-WebIndexer que llegan por la red de Cloudflare: el 11 de noviembre de 2026 se comprobo, con pruebas hechas en Muse, que cuando Muse abre una pagina del sitio queda una visita asi en el mismo minuto. Si la abrio hace pocos minutos usa la que ya tiene y no deja visita nueva, asi que el conteo es un minimo. No dice quien pregunto ni que pregunto.
 
-- En esta ventana: **271 aperturas** de 78 paginas. Ultima: 20-11 12:56.
+- En esta ventana: **256 aperturas** de 77 paginas. Ultima: 20-11 12:56.
 
 | Ultima vez | Sitio | Pagina | Veces |
 |---|---|---|---:|
@@ -101,10 +101,10 @@ Cada fila es una pagina que el asistente de Meta abrio en ese momento porque una
 | 20-11 12:49 | bodasmx.com.mx | `/fotografia/tendencias-de-fotografia-de-boda-en-cancun-y-riviera-maya` | 11 |
 | 20-11 12:37 | ivaestudios.com | `/es/blog/10-preguntas-fotografo-bodas-antes-reservar` | 3 |
 | 20-11 12:31 | ivaestudios.com | `/blog/visitax-tourist-fees-family-cancun` | 6 |
-| 20-11 11:01 | bodasmx.com.mx | `/tramites/boda-civil-puerto-vallarta-requisitos` | 5 |
+| 20-11 11:01 | bodasmx.com.mx | `/tramites/boda-civil-puerto-vallarta-requisitos` | 4 |
 | 20-11 10:28 | ivaestudios.com | `/blog/family-suites-for-five-all-inclusive-cancun` | 3 |
 | 20-11 09:16 | ivaestudios.com | `/blog/hotel-xcaret-mexico-photoshoot` | 2 |
-| 20-11 08:59 | bodasmx.com.mx | `/tramites/requisitos-boda-civil-queretaro-2026` | 6 |
+| 20-11 08:59 | bodasmx.com.mx | `/tramites/requisitos-boda-civil-queretaro-2026` | 5 |
 | 20-11 03:34 | ivaestudios.com | `/blog/canadian-couples-los-cabos-wedding-guide` | 1 |
 | 20-11 02:53 | ivaestudios.com | `/blog/travel-insurance-family-trip-cancun` | 5 |
 | 20-11 00:21 | ivaestudios.com | `/blog/atelier-playa-mujeres-wedding-photographer` | 1 |
@@ -120,7 +120,7 @@ Cada fila es una pagina que el asistente de Meta abrio en ese momento porque una
 | 19-11 18:25 | ivaestudios.com | `/es/blog/ideas-fotos-de-grupo-en-la-playa` | 7 |
 | 19-11 18:18 | bodasmx.com.mx | `/tramites/boda-civil-monterrey-costo-y-cita` | 2 |
 | 19-11 18:13 | ivaestudios.com | `/blog/kids-clubs-all-inclusive-resorts-cancun` | 23 |
-| 19-11 18:00 | ivaestudios.com | `/blog/cancun-sargassum-seaweed-season-guide` | 35 |
+| 19-11 18:00 | ivaestudios.com | `/blog/cancun-sargassum-seaweed-season-guide` | 26 |
 | 19-11 17:47 | ivaestudios.com | `/blog/family-resorts-costa-mujeres-vs-riviera-cancun` | 1 |
 | 19-11 17:12 | ivaestudios.com | `/blog/new-years-eve-with-kids-cancun` | 1 |
 | 19-11 17:11 | ivaestudios.com | `/blog/things-to-do-with-kids-cancun` | 2 |
@@ -143,66 +143,66 @@ Lo que Meta-WebIndexer leyo por la red de Meta. De ahi salen los resultados cuan
 
 | Ultima vez | Sitio | Pagina | Veces |
 |---|---|---|---:|
-| 29-11 14:09 | ivaestudios.com | `/es/blog/sargazo-2026-boda-playa-mes-a-mes` | 51 |
-| 29-11 14:08 | bodasmx.com.mx | `/tramites/requisitos-boda-civil-cdmx-2026` | 191 |
-| 29-11 14:08 | ivaestudios.com | `/blog/hyatt-zilara-cancun-photographer` | 7 |
-| 29-11 14:08 | ivaestudios.com | `/blog/tulum-family-photo-session-guide` | 49 |
-| 29-11 14:08 | ivaestudios.com | `/blog/como-viralizar-restaurante-cancun-redes` | 7 |
-| 29-11 14:07 | ivaestudios.com | `/blog/kids-clubs-all-inclusive-resorts-cancun` | 149 |
-| 29-11 14:05 | ivaestudios.com | `/es/blog/fotografo-en-holbox` | 4 |
-| 29-11 14:05 | ivaestudios.com | `/blog/family-photos-with-adult-children-cancun` | 46 |
-| 29-11 14:05 | ivaestudios.com | `/blog/getting-around-with-kids-cancun` | 63 |
-| 29-11 14:05 | ivaestudios.com | `/blog/excellence-coral-playa-mujeres-proposal` | 21 |
-| 29-11 14:04 | ivaestudios.com | `/es/blog/ideas-fotos-de-grupo-en-la-playa` | 71 |
-| 29-11 14:04 | bodasmx.com.mx | `/ciudades/pagina-3` | 31 |
-| 29-11 14:04 | ivaestudios.com | `/blog/waldorf-astoria-cancun-wedding-photographer` | 4 |
-| 29-11 14:02 | ivaestudios.com | `/surprise-proposal-photographer-cancun` | 3 |
-| 29-11 14:02 | bodasmx.com.mx | `/tramites/requisitos-boda-civil-nuevo-leon-2026` | 158 |
-| 29-11 14:02 | ivaestudios.com | `/blog/packing-list-with-kids-cancun` | 68 |
-| 29-11 14:01 | ivaestudios.com | `/blog/holbox-honeymoon-photoshoot` | 10 |
-| 29-11 14:00 | ivaestudios.com | `/comparison/best-family-photographer-cancun` | 36 |
-| 29-11 14:00 | ivaestudios.com | `/blog/hilton-cancun-all-inclusive-family-photoshoot` | 49 |
-| 29-11 13:59 | ivaestudios.com | `/blog/large-family-photoshoot-color-ideas-cancun` | 62 |
-| 29-11 13:59 | ivaestudios.com | `/luxury-family-photos-cancun` | 62 |
-| 29-11 13:57 | ivaestudios.com | `/blog/maternity-photos-with-toddler-cancun` | 65 |
-| 29-11 13:56 | ivaestudios.com | `/blog/wedding-photography-trends-2027` | 138 |
-| 29-11 13:56 | ivaestudios.com | `/blog/tulum-honeymoon-photoshoot-guide` | 52 |
-| 29-11 13:54 | ivaestudios.com | `/es/blog/pedida-de-mano-con-la-familia-cancun` | 54 |
-| 29-11 13:54 | bodasmx.com.mx | `/tramites/requisitos-boda-civil-guanajuato-2026` | 107 |
-| 29-11 13:54 | ivaestudios.com | `/blog/how-many-photos-family-session-cancun` | 42 |
-| 29-11 13:54 | ivaestudios.com | `/blog/large-family-photoshoot-cancun` | 7 |
-| 29-11 13:54 | ivaestudios.com | `/blog/resort-day-pass-family-photos-cancun` | 65 |
-| 29-11 13:53 | ivaestudios.com | `/blog/westin-resort-spa-cancun-photoshoot` | 38 |
-| 29-11 13:53 | ivaestudios.com | `/blog/riu-dunamar-costa-mujeres-photographer` | 41 |
-| 29-11 13:52 | ivaestudios.com | `/es/acerca-de` | 79 |
-| 29-11 13:52 | ivaestudios.com | `/es/blog/vianey-diaz-fotografa-lujo-trayectoria` | 8 |
-| 29-11 13:52 | ivaestudios.com | `/blog/what-is-riviera-cancun` | 63 |
-| 29-11 13:47 | ivaestudios.com | `/blog/pinterest-family-beach-photos-cancun` | 7 |
-| 29-11 13:47 | ivaestudios.com | `/destination-wedding-videographer-mexico` | 13 |
-| 29-11 13:44 | ivaestudios.com | `/blog/xcaret-parks-with-kids-riviera-maya` | 80 |
-| 29-11 13:42 | ivaestudios.com | `/blog/family-vacation-packages-cancun` | 59 |
-| 29-11 13:41 | ivaestudios.com | `/blog/phone-photo-tips-parents-beach-cancun` | 60 |
-| 29-11 13:41 | ivaestudios.com | `/blog/events-calendar-2027-cancun` | 87 |
-| 29-11 13:39 | ivaestudios.com | `/blog/grand-palladium-costa-mujeres-wedding-photographer` | 14 |
-| 29-11 13:39 | ivaestudios.com | `/blog/cancun-sargassum-seaweed-season-guide` | 172 |
-| 29-11 13:39 | ivaestudios.com | `/blog/cancun-in-december-weather-photos` | 87 |
-| 29-11 13:38 | bodasmx.com.mx | `/tramites/boda-civil-zapopan-requisitos` | 79 |
-| 29-11 13:38 | ivaestudios.com | `/blog/editorial-photoshoot-ideas-couples-cancun` | 61 |
-| 29-11 13:38 | ivaestudios.com | `/blog/multigenerational-family-photo-ideas-cancun` | 69 |
-| 29-11 13:38 | ivaestudios.com | `/blog/departure-day-family-photos-near-cancun-airport` | 35 |
-| 29-11 13:37 | ivaestudios.com | `/blog/margaritaville-riviera-cancun-family-photoshoot` | 57 |
-| 29-11 13:37 | ivaestudios.com | `/blog/family-photos-on-a-chartered-yacht-cancun` | 65 |
-| 29-11 13:37 | bodasmx.com.mx | `/tramites/inscripcion-de-matrimonio-extranjero-en-qroo` | 37 |
-| 29-11 13:37 | ivaestudios.com | `/es/fotografo-cancun` | 22 |
-| 29-11 13:36 | ivaestudios.com | `/blog/best-beaches-cancun-hotel-zone-photos` | 48 |
-| 29-11 13:34 | ivaestudios.com | `/blog/luxury-honeymoon-packages-cancun-photos` | 64 |
-| 29-11 13:33 | ivaestudios.com | `/blog/family-photos-with-kids-6-to-12-cancun` | 42 |
-| 29-11 13:32 | ivaestudios.com | `/blog/family-trip-costa-rica-vs-cancun` | 49 |
-| 29-11 13:31 | ivaestudios.com | `/blog/luxury-proposal-ideas-cancun` | 63 |
-| 29-11 13:31 | ivaestudios.com | `/blog/luxury-photoshoot-ideas-cancun` | 66 |
-| 29-11 13:30 | bodasmx.com.mx | `/tramites/boda-civil-puerto-vallarta-requisitos` | 70 |
-| 29-11 13:30 | bodasmx.com.mx | `/tramites/boda-civil-merida-costo-y-cita` | 35 |
-| 29-11 13:29 | ivaestudios.com | `/blog/family-resorts-costa-mujeres-vs-riviera-cancun` | 60 |
+| 30-11 18:55 | bodasmx.com.mx | `/tramites/requisitos-boda-civil-chiapas-2026` | 32 |
+| 30-11 18:55 | bodasmx.com.mx | `/tramites/boda-civil-mazatlan-requisitos-costo-y-cita` | 62 |
+| 30-11 18:55 | ivaestudios.com | `/es/acerca-de` | 80 |
+| 30-11 18:54 | ivaestudios.com | `/blog/does-it-rain-every-day-in-cancun` | 41 |
+| 30-11 18:54 | ivaestudios.com | `/blog/wedding-photography-trends-2027` | 158 |
+| 30-11 18:53 | ivaestudios.com | `/blog/what-is-riviera-cancun` | 70 |
+| 30-11 18:53 | ivaestudios.com | `/es/fotografo-bodas-tulum` | 5 |
+| 30-11 18:52 | ivaestudios.com | `/blog/caso-exito-restaurante-cancun-redes-sociales` | 75 |
+| 30-11 18:52 | ivaestudios.com | `/es/blog/sesion-quinceanera-cancun` | 41 |
+| 30-11 18:51 | ivaestudios.com | `/blog/splash-photos-family-session-cancun` | 16 |
+| 30-11 18:51 | ivaestudios.com | `/blog/events-calendar-2027-cancun` | 98 |
+| 30-11 18:50 | ivaestudios.com | `/blog/legal-vs-symbolic-wedding-mexico-foreigners` | 45 |
+| 30-11 18:50 | ivaestudios.com | `/blog/family-resorts-costa-mujeres-vs-riviera-cancun` | 67 |
+| 30-11 18:50 | ivaestudios.com | `/es/blog/permisos-inah-fotos-zonas-arqueologicas` | 8 |
+| 30-11 18:49 | ivaestudios.com | `/blog/family-photos-puerto-cancun` | 59 |
+| 30-11 18:49 | ivaestudios.com | `/es/blog/playas-publicas-zofemat-fotos-boda` | 4 |
+| 30-11 18:49 | ivaestudios.com | `/blog/mexico-number-one-destination-wedding-country` | 6 |
+| 30-11 18:49 | ivaestudios.com | `/san-miguel-de-allende-couples-photographer` | 11 |
+| 30-11 18:45 | ivaestudios.com | `/es/blog/sesion-familiar-playa-publica-cancun-permisos` | 14 |
+| 30-11 18:45 | ivaestudios.com | `/blog/cancun-sargassum-seaweed-season-guide` | 181 |
+| 30-11 18:44 | ivaestudios.com | `/blog/phone-photo-tips-parents-beach-cancun` | 67 |
+| 30-11 18:44 | ivaestudios.com | `/blog/family-photos-on-a-chartered-yacht-cancun` | 72 |
+| 30-11 18:44 | ivaestudios.com | `/sitemap.xml` | 15 |
+| 30-11 18:42 | bodasmx.com.mx | `/presupuesto/cuanto-cuesta-el-juez-fuera-de-oficina-por-ciudad` | 36 |
+| 30-11 18:42 | bodasmx.com.mx | `/presupuesto/pagina-3` | 32 |
+| 30-11 18:42 | bodasmx.com.mx | `/ciudades/pagina-3` | 37 |
+| 30-11 18:41 | ivaestudios.com | `/es/blog/xv-anos-editorial-vs-flying-dress-cancun` | 44 |
+| 30-11 18:40 | ivaestudios.com | `/blog/yukon-playa-del-carmen-photoshoot` | 4 |
+| 30-11 18:40 | ivaestudios.com | `/blog/sahara-playa-del-carmen-photoshoot` | 4 |
+| 30-11 18:40 | ivaestudios.com | `/blog/haddai-playa-del-carmen-photoshoot` | 2 |
+| 30-11 18:40 | ivaestudios.com | `/blog/colonial-deluxe-playa-del-carmen-photoshoot` | 1 |
+| 30-11 18:40 | ivaestudios.com | `/blog/wabi-hotel-playa-del-carmen-photoshoot` | 27 |
+| 30-11 18:40 | ivaestudios.com | `/blog/amanaa-playa-del-carmen-photoshoot` | 1 |
+| 30-11 18:40 | ivaestudios.com | `/blog/grand-fiesta-americana-coral-beach-family-photo-session-guide` | 53 |
+| 30-11 18:40 | ivaestudios.com | `/blog/visitax-tourist-fees-family-cancun` | 269 |
+| 30-11 18:40 | ivaestudios.com | `/blog/guayabera-embroidered-dress-family-photos-cancun` | 72 |
+| 30-11 18:38 | ivaestudios.com | `/blog/anniversary-trip-photoshoot-ideas-cancun` | 7 |
+| 30-11 18:37 | ivaestudios.com | `/blog/plus-size-beach-family-photos-cancun` | 72 |
+| 30-11 18:37 | ivaestudios.com | `/blog/secrets-the-vine-cancun-photoshoot` | 4 |
+| 30-11 18:36 | ivaestudios.com | `/es/paquetes-sesion-fotos-cancun` | 74 |
+| 30-11 18:36 | ivaestudios.com | `/es/fotografo-parejas-tulum` | 19 |
+| 30-11 18:34 | ivaestudios.com | `/es/blog/sargazo-2026-boda-playa-mes-a-mes` | 57 |
+| 30-11 18:33 | ivaestudios.com | `/blog/travel-insurance-family-trip-cancun` | 118 |
+| 30-11 18:33 | ivaestudios.com | `/es/blog/guia-fotografo-los-cabos` | 21 |
+| 30-11 18:32 | ivaestudios.com | `/blog/two-families-one-photo-session-cancun` | 59 |
+| 30-11 18:32 | ivaestudios.com | `/es/blog/mejores-lugares-propuesta-cancun-riviera-maya` | 22 |
+| 30-11 18:32 | ivaestudios.com | `/es/blog/mejores-fechas-para-casarse-2027-cancun` | 8 |
+| 30-11 18:32 | bodasmx.com.mx | `/ciudades/casarse-en-zapopan-cuotas-del-municipio` | 12 |
+| 30-11 18:32 | bodasmx.com.mx | `/tramites/costo-boda-civil-guadalajara-oficina` | 70 |
+| 30-11 18:32 | bodasmx.com.mx | `/tramites/juez-a-domicilio-jalisco-boda-civil` | 72 |
+| 30-11 18:32 | ivaestudios.com | `/blog/toddler-friendly-all-inclusives-cancun` | 134 |
+| 30-11 18:32 | ivaestudios.com | `/es/blog/vianey-diaz-fotografa-lujo-trayectoria` | 14 |
+| 30-11 18:31 | ivaestudios.com | `/blog/luxury-photoshoot-ideas-cancun` | 73 |
+| 30-11 18:31 | bodasmx.com.mx | `/tramites/boda-civil-zapopan-requisitos` | 87 |
+| 30-11 18:30 | ivaestudios.com | `/es/fotografo-bodas-destino-mexico` | 43 |
+| 30-11 18:30 | bodasmx.com.mx | `/fotografia/tendencias-de-fotografia-de-boda-en-cancun-y-riviera-maya` | 478 |
+| 30-11 18:29 | ivaestudios.com | `/blog/school-breaks-2027-family-photos-cancun` | 71 |
+| 30-11 18:29 | bodasmx.com.mx | `/tramites/requisitos-boda-civil-oaxaca-2026` | 58 |
+| 30-11 18:29 | ivaestudios.com | `/es/comparativa/precio-sesion-fotos-familiar-cancun` | 66 |
+| 30-11 18:29 | ivaestudios.com | `/es/sesion-de-fotos-familiar-cancun` | 14 |
 
 ## Direcciones que no existen y que los robots pidieron
 
@@ -210,50 +210,51 @@ Son enlaces viejos que siguen vivos en algun lado. Las que tengan pagina equival
 
 | Sitio | Direccion | Veces | Quien la pidio | Ultima vez |
 |---|---|---:|---|---|
-| ivaestudios.com | `/blog/null` | 343 | Meta-WebIndexer,Meta-ExternalAgent | 29-11 10:13 |
-| bodasmx.com.mx | `/tramites/null` | 201 | Meta-WebIndexer | 29-11 09:00 |
-| ivaestudios.com | `/es/null` | 161 | Meta-WebIndexer | 29-11 09:27 |
-| ivaestudios.com | `/null` | 161 | Meta-WebIndexer,Meta-ExternalAgent | 29-11 08:36 |
-| ivaestudios.com | `/es/blog/null` | 141 | Meta-ExternalAgent,Meta-WebIndexer | 29-11 09:26 |
-| ivaestudios.com | `/comparison/null` | 54 | Meta-WebIndexer,Meta-ExternalAgent | 29-11 06:48 |
-| bodasmx.com.mx | `/presupuesto/null` | 52 | Meta-WebIndexer | 29-11 05:05 |
-| ivaestudios.com | `/blog/lgbtq-couples-photographer-cancun-riviera-maya` | 29 | Googlebot,Meta-ExternalAgent | 28-11 23:08 |
-| bodasmx.com.mx | `/ciudades/null` | 28 | Meta-WebIndexer | 29-11 09:02 |
+| ivaestudios.com | `/blog/null` | 407 | Meta-WebIndexer,Meta-ExternalAgent | 30-11 17:52 |
+| bodasmx.com.mx | `/tramites/null` | 230 | Meta-WebIndexer | 30-11 17:21 |
+| ivaestudios.com | `/null` | 195 | Meta-WebIndexer,Meta-ExternalAgent | 30-11 17:22 |
+| ivaestudios.com | `/es/null` | 190 | Meta-WebIndexer | 30-11 17:22 |
+| ivaestudios.com | `/es/blog/null` | 169 | Meta-ExternalAgent,Meta-WebIndexer | 30-11 17:45 |
+| ivaestudios.com | `/comparison/null` | 64 | Meta-WebIndexer,Meta-ExternalAgent | 30-11 17:35 |
+| bodasmx.com.mx | `/presupuesto/null` | 63 | Meta-WebIndexer | 30-11 15:03 |
+| bodasmx.com.mx | `/ciudades/null` | 34 | Meta-WebIndexer | 30-11 17:33 |
+| ivaestudios.com | `/blog/lgbtq-couples-photographer-cancun-riviera-maya` | 26 | Meta-ExternalAgent,Googlebot | 28-11 23:08 |
+| bodasmx.com.mx | `/tradiciones/null` | 23 | Meta-WebIndexer | 30-11 16:11 |
+| ivaestudios.com | `/es/comparativa/null` | 23 | Meta-WebIndexer | 30-11 15:00 |
+| ivaestudios.com | `/category/body-products` | 23 | Meta-ExternalAgent | 30-11 14:09 |
+| ivaestudios.com | `/post/what-to-wear-for-your-cancun-beach-photoshoot-the-complete-outfit-guide-2026` | 23 | Meta-ExternalAgent | 30-11 06:06 |
+| ivaestudios.com | `/category/hair-products` | 23 | Meta-ExternalAgent | 30-11 03:29 |
 | ivaestudios.com | `/post/the-complete-guide-to-planning-a-photoshoot-in-cancun-2026` | 23 | Meta-ExternalAgent | 29-11 13:09 |
-| ivaestudios.com | `/category/body-products` | 23 | Meta-ExternalAgent | 28-11 22:34 |
-| ivaestudios.com | `/blog/same-sex-wedding-photographer-cancun-lgbtq-inclusive` | 22 | ChatGPT-User,Meta-ExternalAgent | 29-11 00:36 |
-| ivaestudios.com | `/es/blog/fotografo-bodas-mismo-sexo-cancun-lgbtq` | 22 | Googlebot,Meta-ExternalAgent | 27-11 23:38 |
-| ivaestudios.com | `/category/face-products` | 21 | Meta-ExternalAgent | 29-11 00:14 |
-| ivaestudios.com | `/post/what-to-wear-for-your-cancun-beach-photoshoot-the-complete-outfit-guide-2026` | 21 | Meta-ExternalAgent | 28-11 22:45 |
-| ivaestudios.com | `/terms-and-conditions` | 21 | Meta-ExternalAgent | 28-11 18:47 |
-| ivaestudios.com | `/category/all-products` | 21 | Meta-ExternalAgent | 28-11 17:47 |
-| ivaestudios.com | `/category/hair-products` | 21 | Meta-ExternalAgent | 28-11 15:12 |
-| ivaestudios.com | `/post/golden-hour-photography-in-cancun-the-best-time-of-day-for-your-photoshoot-2026` | 21 | Meta-ExternalAgent | 28-11 02:38 |
-| bodasmx.com.mx | `/tradiciones/null` | 20 | Meta-WebIndexer | 29-11 07:11 |
-| ivaestudios.com | `/category/best-sellers` | 20 | Meta-ExternalAgent | 28-11 12:29 |
-| ivaestudios.com | `/es/comparativa/null` | 19 | Meta-WebIndexer | 29-11 05:35 |
-| ivaestudios.com | `/post/couples-photographer-cancun-romantic-getaway` | 19 | Meta-ExternalAgent | 28-11 04:36 |
-| bodasmx.com.mx | `/permisos/null` | 18 | Meta-WebIndexer | 29-11 04:04 |
-| ivaestudios.com | `/meta.json` | 18 | FacebookExternalHit | 27-11 14:43 |
-| ivaestudios.com | `/post/trash-the-dress-photoshoot-in-cancun-riviera-maya-2026` | 15 | Meta-ExternalAgent | 29-11 14:00 |
-| ivaestudios.com | `/post/sesion-familiar-playa-cancun` | 15 | Meta-ExternalAgent | 29-11 13:29 |
-| ivaestudios.com | `/sitemap-ai.xml` | 15 | GPTBot | 28-11 20:11 |
-| ivaestudios.com | `/post/proposal-photography-in-cancun-how-to-plan-the-perfect-surprise-2026` | 12 | Meta-ExternalAgent | 28-11 23:03 |
-| ivaestudios.com | `/category/new-arrivals` | 12 | Meta-ExternalAgent | 28-11 12:31 |
-| ivaestudios.com | `/post/cenote-photoshoot-in-cancun-riviera-maya-the-complete-guide-2026` | 11 | Meta-ExternalAgent | 28-11 18:31 |
-| ivaestudios.com | `/post/c%C3%B3mo-prepararte-para-tu-sesi%C3%B3n-familiar-en-la-playa` | 10 | Meta-ExternalAgent | 28-11 21:49 |
-| bodasmx.com.mx | `/fotografia/null` | 9 | Meta-WebIndexer | 29-11 04:24 |
-| ivaestudios.com | `/post/engagement-session-cancun` | 9 | Meta-ExternalAgent | 29-11 00:44 |
-| bodasmx.com.mx | `/imagenes/permisos/permiso-club-de-playa-playa-del-carmen.webp` | 8 | Googlebot | 29-11 09:31 |
+| bodasmx.com.mx | `/permisos/null` | 22 | Meta-WebIndexer | 30-11 14:10 |
+| ivaestudios.com | `/terms-and-conditions` | 21 | Meta-ExternalAgent | 29-11 22:18 |
+| ivaestudios.com | `/post/golden-hour-photography-in-cancun-the-best-time-of-day-for-your-photoshoot-2026` | 21 | Meta-ExternalAgent | 29-11 20:16 |
+| ivaestudios.com | `/es/blog/fotografo-bodas-mismo-sexo-cancun-lgbtq` | 21 | Googlebot,Meta-ExternalAgent | 29-11 18:00 |
+| ivaestudios.com | `/category/all-products` | 21 | Meta-ExternalAgent | 29-11 14:12 |
+| ivaestudios.com | `/meta.json` | 20 | FacebookExternalHit | 30-11 09:44 |
+| ivaestudios.com | `/category/best-sellers` | 20 | Meta-ExternalAgent | 30-11 01:52 |
+| ivaestudios.com | `/category/face-products` | 19 | Meta-ExternalAgent | 30-11 01:39 |
+| ivaestudios.com | `/post/couples-photographer-cancun-romantic-getaway` | 19 | Meta-ExternalAgent | 29-11 15:47 |
+| ivaestudios.com | `/blog/same-sex-wedding-photographer-cancun-lgbtq-inclusive` | 19 | Meta-ExternalAgent | 29-11 00:36 |
+| ivaestudios.com | `/post/trash-the-dress-photoshoot-in-cancun-riviera-maya-2026` | 16 | Meta-ExternalAgent | 30-11 14:58 |
+| ivaestudios.com | `/sitemap-ai.xml` | 15 | GPTBot | 29-11 20:13 |
+| ivaestudios.com | `/category/new-arrivals` | 14 | Meta-ExternalAgent | 30-11 15:28 |
+| ivaestudios.com | `/post/sesion-familiar-playa-cancun` | 14 | Meta-ExternalAgent | 29-11 13:29 |
+| ivaestudios.com | `/post/proposal-photography-in-cancun-how-to-plan-the-perfect-surprise-2026` | 13 | Meta-ExternalAgent | 30-11 02:32 |
+| bodasmx.com.mx | `/fotografia/null` | 11 | Meta-WebIndexer | 30-11 14:25 |
+| ivaestudios.com | `/post/cenote-photoshoot-in-cancun-riviera-maya-the-complete-guide-2026` | 11 | Meta-ExternalAgent | 30-11 01:35 |
+| ivaestudios.com | `/post/engagement-session-cancun` | 10 | Meta-ExternalAgent | 30-11 17:43 |
+| bodasmx.com.mx | `/imagenes/autores/vianey-diaz.webp` | 10 | Meta-WebIndexer | 30-11 14:10 |
+| ivaestudios.com | `/post/c%C3%B3mo-prepararte-para-tu-sesi%C3%B3n-familiar-en-la-playa` | 10 | Meta-ExternalAgent | 30-11 02:44 |
+| bodasmx.com.mx | `/imagenes/permisos/zofemat-multa-boda-sin-permiso.webp` | 8 | Googlebot | 30-11 14:04 |
+| bodasmx.com.mx | `/imagenes/permisos/permiso-club-de-playa-playa-del-carmen.webp` | 7 | Googlebot | 29-11 09:31 |
 | bodasmx.com.mx | `/imagenes/permisos/musica-en-playa-hasta-que-hora-quintana-roo.webp` | 7 | Googlebot | 29-11 05:59 |
-| bodasmx.com.mx | `/imagenes/autores/vianey-diaz.webp` | 7 | Meta-WebIndexer | 29-11 04:04 |
 | bodasmx.com.mx | `/imagenes/permisos/boda-catolica-en-playa-se-puede.webp` | 7 | Googlebot | 28-11 15:49 |
-| bodasmx.com.mx | `/imagenes/permisos/zofemat-multa-boda-sin-permiso.webp` | 7 | Googlebot | 28-11 12:04 |
 | ivaestudios.com | `/blog-feed.xml` | 5 | Meta-WebIndexer | 26-11 18:35 |
 
 ## Por dia (UTC)
 
-- 2026-11-29: Meta-WebIndexer 1901, Meta-ExternalAgent 594, FacebookExternalHit 439, OAI-SearchBot 413, Applebot 283, GoogleOther 153, Amazonbot 154, Bingbot 147, Bytespider 1, Googlebot 92, ChatGPT-User 77, Claude-User 44
+- 2026-11-30: Meta-WebIndexer 2585, Meta-ExternalAgent 703, FacebookExternalHit 535, OAI-SearchBot 542, Applebot 327, Amazonbot 253, Bingbot 156, Bytespider 1, ChatGPT-User 89, Googlebot 85, Meta-ExternalAds 49, Claude-User 30
+- 2026-11-29: Meta-WebIndexer 2345, Meta-ExternalAgent 732, OAI-SearchBot 532, FacebookExternalHit 516, Applebot 500, Amazonbot 203, Bingbot 192, GoogleOther 175, Bytespider 4, Googlebot 106, ChatGPT-User 103, Claude-User 58
 - 2026-11-28: Meta-WebIndexer 1941, Meta-ExternalAgent 773, OAI-SearchBot 547, FacebookExternalHit 391, Amazonbot 232, Bingbot 141, YandexBot 123, Bytespider 2, ChatGPT-User 86, Applebot 92, Googlebot 60, GoogleOther 63
 - 2026-11-27: Meta-WebIndexer 1964, FacebookExternalHit 1086, Meta-ExternalAgent 902, OAI-SearchBot 541, Bingbot 229, YandexBot 211, Amazonbot 205, Applebot 199, ChatGPT-User 96, Bytespider 1, Googlebot 94, Claude-User 78
 - 2026-11-26: Meta-WebIndexer 1887, Meta-ExternalAgent 832, FacebookExternalHit 696, OAI-SearchBot 577, Applebot 254, YandexBot 239, Amazonbot 190, Bingbot 156, Bytespider 2, Googlebot 104, Meta-ExternalAds 100, ChatGPT-User 79
@@ -266,6 +267,5 @@ Son enlaces viejos que siguen vivos en algun lado. Las que tengan pagina equival
 - 2026-11-19: Meta-WebIndexer 1183, Meta-ExternalAgent 831, FacebookExternalHit 841, OAI-SearchBot 479, Amazonbot 290, YandexBot 267, Bytespider 3, Bingbot 217, Googlebot 124, Meta-WebIndexer (en vivo) 133, ChatGPT-User 99, Claude-User 50
 - 2026-11-18: Meta-ExternalAgent 1101, OAI-SearchBot 627, Meta-WebIndexer 391, Googlebot 334, Amazonbot 350, FacebookExternalHit 317, Bingbot 301, YandexBot 174, GPTBot 115, ChatGPT-User 105, GoogleOther 97, Claude-User 58
 - 2026-11-17: Meta-ExternalAgent 1435, OAI-SearchBot 1349, Meta-WebIndexer 392, Bytespider 2, FacebookExternalHit 343, Googlebot 276, Amazonbot 259, GPTBot 214, Bingbot 167, YandexBot 153, ChatGPT-User 90, ClaudeBot 48
-- 2026-11-16: Meta-ExternalAgent 806, OAI-SearchBot 615, FacebookExternalHit 352, Bytespider 20, Amazonbot 276, Meta-WebIndexer 269, Bingbot 178, Googlebot 122, YandexBot 123, ChatGPT-User 81, GPTBot 73, Claude-User 26
 
-Visitas con nombre de robot que NO venian de su red: 9858 (no se cuentan arriba).
+Visitas con nombre de robot que NO venian de su red: 8792 (no se cuentan arriba).

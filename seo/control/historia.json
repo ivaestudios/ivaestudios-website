@@ -128,6 +128,13 @@
    "indexada": 203,
    "rastreada": 434,
    "total": 909
+  },
+  "2026-11-30": {
+   "desconocida": 249,
+   "descubierta": 23,
+   "indexada": 203,
+   "rastreada": 434,
+   "total": 909
   }
  },
  "ivaestudios.com": {
@@ -273,6 +280,14 @@
    "indexada": 1324,
    "problema": 1,
    "rastreada": 117,
+   "total": 1485
+  },
+  "2026-11-30": {
+   "desconocida": 5,
+   "descubierta": 38,
+   "indexada": 1325,
+   "problema": 1,
+   "rastreada": 116,
    "total": 1485
   }
  }
