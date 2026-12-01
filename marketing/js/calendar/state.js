@@ -9,8 +9,8 @@
 // calFilters; calBacklog usa el mismo namespace del modulo prefs).
 // ============================================================================
 
-import * as prefs from '../shell/prefs.js?v=202612011202';
-import { fmtYMD, parseYMD, startOfMonth } from './data.js?v=202612011202';
+import * as prefs from '../shell/prefs.js?v=202612011203';
+import { fmtYMD, parseYMD, startOfMonth } from './data.js?v=202612011203';
 
 const st = {
   mode: 'mes',                        // 'mes' | 'semana' (en <768px siempre agenda)
