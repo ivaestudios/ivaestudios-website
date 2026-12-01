@@ -6595,6 +6595,7 @@ async function route(request, env, authCtx) {
     if (parts[1] === 'analizar' && method === 'POST') return handleSincronizarAnalizar(request, env, session);
     if (parts[1] === 'nueva' && method === 'POST') return handleSincronizarNueva(request, env, session);
     if (parts[1] === 'vincular' && method === 'POST') return handleSincronizarVincular(request, env, session);
+    if (parts[1] === 'texto' && method === 'POST') return handleSincronizarTexto(request, env, session);
     return json({ error: 'Not found' }, 404);
   }
   // "Escribir con IA" de la versión de creadores: 3 respuestas → descripción + 5 hashtags.
@@ -8106,7 +8107,7 @@ function resumenPiezaSync(p, score) {
 async function cupoIaSync(env, clientId) {
   try {
     const r = await env.DB.prepare(
-      "SELECT COUNT(*) AS n FROM mkt_activity WHERE client_id = ? AND action IN ('sincronizar.ia', 'sincronizar.nueva') AND created_at > datetime('now', '-1 hour')"
+      "SELECT COUNT(*) AS n FROM mkt_activity WHERE client_id = ? AND action IN ('sincronizar.ia', 'sincronizar.nueva', 'sincronizar.texto') AND created_at > datetime('now', '-1 hour')"
     ).bind(clientId).first();
     return !(r && Number(r.n) >= SYNC_IA_POR_HORA);
   } catch { return true; }
@@ -8291,6 +8292,132 @@ async function handleSincronizarVincular(request, env, session) {
   return json({ ok: true, entregable_id: d.id, post_id: p.id });
 }
 
+// Lo que la IA leyó (transcripción, texto en pantalla, escenas…), limpio y con topes.
+function lecturaLimpia(b) {
+  const txt = (v, n) => String(v == null ? '' : v).slice(0, n);
+  const l = (b && typeof b.lectura === 'object' && b.lectura) || {};
+  return {
+    transcripcion: txt(l.transcripcion || (b && b.transcripcion), 4000).trim(),
+    texto_en_pantalla: txt(l.texto_en_pantalla, 1500),
+    escenas: Array.isArray(l.escenas) ? l.escenas.slice(0, 6).map((e) => ({ segundo: Number(e && e.segundo) || 0, que_pasa: txt(e && e.que_pasa, 400) })) : [],
+    tema: txt(l.tema, 300),
+    idioma: txt(l.idioma, 10),
+    personas: txt(l.personas, 200),
+  };
+}
+const lecturaVacia = (l) => !l.transcripcion && !l.texto_en_pantalla && !l.tema && !(l.escenas && l.escenas.length);
+
+// Corta en la última palabra completa (antes quedaban títulos como "…energí").
+function cortarEnPalabra(s, n) {
+  const t = String(s || '').trim();
+  if (t.length <= n) return t;
+  const c = t.slice(0, n);
+  const i = c.lastIndexOf(' ');
+  return (i > n * 0.6 ? c.slice(0, i) : c).replace(/[\s,.;:·-]+$/, '');
+}
+
+// La voz real de la marca: sus últimas piezas con caption.
+async function ejemplosDeVoz(env, clientId, exceptoId) {
+  const voz = await env.DB.prepare(
+    `SELECT content_type, title, hook, caption FROM mkt_posts
+     WHERE client_id = ? AND id != ? AND COALESCE(caption, '') != '' ORDER BY publish_date DESC LIMIT 12`
+  ).bind(clientId, exceptoId || '').all();
+  return (voz.results || []).map((p) =>
+    `· ${p.content_type || 'reel'} | ${(p.title || '').slice(0, 60)} | ${(p.hook || '').slice(0, 90)} | ${(p.caption || '').replace(/\s+/g, ' ').slice(0, 220)}`
+  ).join('\n') || '(marca nueva: sin piezas previas, usa un tono profesional cálido, cercano y local)';
+}
+
+// DÓNDE VA LA PIEZA NUEVA (1-dic-2026). Israel: "el calendario está desordenado:
+// primero un reel y un carrusel y así en orden". Antes caía en el primer día
+// libre y las nuevas se amontonaban (en PRODUCTIONS: reels el 4, 6 y 7 y
+// carruseles del 9 al 12). Ahora, entre los días LIBRES, va donde menos rompe
+// la alternancia: primero, sin piezas de su mismo tipo pegadas antes o después;
+// luego, lo más lejos posible de las de su tipo; y a igualdad, la más temprana.
+// La hora es la que la marca usa ese mes para ese tipo (sin hora no se publica).
+async function lugarEnElMes(env, clientId, mes, esCarr) {
+  if (mes === 'sin') return { fecha: null, hora: null };
+  const hoy = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+  if (hoy.slice(0, 7) > mes) return { fecha: null, hora: null };   // mes que ya pasó: que la agencia decida
+  const [y, m] = mes.split('-').map(Number);
+  const diasMes = new Date(y, m, 0).getDate();
+  const r = await env.DB.prepare('SELECT publish_date, publish_time, content_type FROM mkt_posts WHERE client_id = ? AND publish_date LIKE ?')
+    .bind(clientId, `${mes}-%`).all();
+  const deImagen = (t) => ['carrusel', 'post', 'foto'].includes(String(t || ''));
+  const piezas = (r.results || [])
+    .filter((p) => String(p.content_type || '') !== 'historia')   // las historias no van en la cuadrícula
+    .map((p) => ({ dia: Number(String(p.publish_date).slice(8, 10)), img: deImagen(p.content_type), hora: p.publish_time || null }))
+    .filter((p) => p.dia >= 1 && p.dia <= diasMes);
+  const usados = new Set(piezas.map((p) => p.dia));
+  const desde = hoy.slice(0, 7) === mes ? Math.min(diasMes, Number(hoy.slice(8, 10)) + 1) : 1;
+  const mias = piezas.filter((p) => p.img === esCarr);
+  // El inicio y el fin del mes cuentan como límites: sin esto, "lo más lejos de
+  // su tipo" la mandaba al último día del mes cuando la cola estaba vacía.
+  const limites = mias.length ? [desde - 1, diasMes + 1] : [];
+  let mejor = null;
+  for (let d = desde; d <= diasMes; d++) {
+    if (usados.has(d)) continue;
+    let antes = null, despues = null;
+    for (const p of piezas) {
+      if (p.dia < d && (!antes || p.dia > antes.dia)) antes = p;
+      if (p.dia > d && (!despues || p.dia < despues.dia)) despues = p;
+    }
+    const choques = (antes && antes.img === esCarr ? 1 : 0) + (despues && despues.img === esCarr ? 1 : 0);
+    const lejania = mias.length ? Math.min(...mias.map((p) => Math.abs(p.dia - d)), ...limites.map((x) => Math.abs(x - d))) : 99;
+    if (!mejor || choques < mejor.choques || (choques === mejor.choques && lejania > mejor.lejania)) mejor = { d, choques, lejania };
+  }
+  const dia = mejor ? mejor.d : diasMes;
+  // La hora más usada en el mes por las piezas de su tipo.
+  const cuenta = new Map();
+  for (const p of mias) if (p.hora && /^\d{2}:\d{2}$/.test(p.hora)) cuenta.set(p.hora, (cuenta.get(p.hora) || 0) + 1);
+  const hora = [...cuenta.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  return { fecha: `${mes}-${String(dia).padStart(2, '0')}`, hora: hora ? hora[0] : null };
+}
+
+// REINTENTO DEL TEXTO (1-dic-2026). Seis piezas nuevas de PRODUCTIONS, subidas
+// juntas, quedaron sin guion ni copy: Claude falló dos veces seguidas y no había
+// otra oportunidad. Si al crear la pieza la IA no alcanzó, el navegador lo vuelve
+// a pedir aquí con lo que la IA ya había leído. Solo llena lo que sigue vacío:
+// lo que alguien ya escribió a mano no se pisa.
+async function handleSincronizarTexto(request, env, session) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'JSON invalido' }, 400); }
+  const post = await env.DB.prepare(
+    `SELECT p.*, c.name AS client_name, c.brief AS client_brief FROM mkt_posts p JOIN mkt_clients c ON c.id = p.client_id
+     WHERE p.id = ? AND COALESCE(c.workspace_id, 'ivae') = ?`
+  ).bind(String((b && b.post_id) || ''), wsDeSesion(session)).first();
+  if (!post) return json({ error: 'Pieza no encontrada' }, 404);
+  const lectura = lecturaLimpia(b);
+  if (lecturaVacia(lectura)) return json({ error: 'No hay lo que la IA leyó del archivo: escribe el texto a mano.' }, 400);
+  if (!(await cupoIaSync(env, post.client_id))) return json({ error: 'Se alcanzó el tope de IA de la hora. Intenta en un rato.' }, 429);
+  await logActivity(env, { client_id: post.client_id, post_id: post.id, session, action: 'sincronizar.texto', detail: post.title });
+  const esCarr = post.content_type === 'carrusel';
+  const nombre = nombreLegible((b && b.nombre) || '').slice(0, 90);
+  let copy;
+  try {
+    const ejemplos = await ejemplosDeVoz(env, post.client_id, post.id);
+    copy = await escribirCopy(env, { marca: post.client_name, brief: String(post.client_brief || '').slice(0, 600), ejemplos, tipo: esCarr ? 'carrusel' : 'reel', titulo: nombre || post.title, lectura });
+  } catch (e) {
+    const msg = ((e && e.message) || 'La IA no pudo escribir.').slice(0, 300);
+    try { await logActivity(env, { client_id: post.client_id, post_id: post.id, session, action: 'sincronizar.ia_error', detail: msg.slice(0, 200) }); } catch { /* noop */ }
+    return json({ error: msg }, 502);
+  }
+  const vacio = (v) => !String(v == null ? '' : v).trim();
+  const sets = [], vals = [];
+  for (const k of ['hook', 'cta', 'caption', 'hashtags', 'alt_text']) {
+    if (vacio(post[k]) && !vacio(copy[k])) { sets.push(`${k} = ?`); vals.push(copy[k]); }
+  }
+  // El body de respaldo es la transcripción tal cual: eso también cuenta como vacío.
+  if ((vacio(post.body) || String(post.body).trim() === lectura.transcripcion) && !vacio(copy.body)) { sets.push('body = ?'); vals.push(copy.body); }
+  // El título que puso la IA al crearla (su "tema" o el nombre del archivo) se cambia por el bueno.
+  const autoTitulo = new Set([cortarEnPalabra((lectura.tema || '').replace(/\s+/g, ' '), 90), (lectura.tema || '').replace(/\s+/g, ' ').slice(0, 90), nombre].filter(Boolean));
+  if (copy.title && autoTitulo.has(String(post.title || '').trim())) { sets.push('title = ?'); vals.push(copy.title); }
+  if (sets.length) {
+    await env.DB.prepare(`UPDATE mkt_posts SET ${sets.join(', ')}, updated_at = datetime('now') WHERE id = ?`).bind(...vals, post.id).run();
+  }
+  const actual = await env.DB.prepare('SELECT * FROM mkt_posts WHERE id = ?').bind(post.id).first();
+  return json({ ok: true, post: shapePostFor(session, actual), llenados: sets.length });
+}
+
 // Un video que no es de ninguna pieza: se crea su pieza en el mes, con guion,
 // descripción y hashtags escritos por la IA a partir de lo que se dice y se ve.
 // Para la agencia nace en "Revisión" y SIN pedir aprobación (client_visible 0):
@@ -8304,42 +8431,18 @@ async function handleSincronizarNueva(request, env, session) {
   if (!c) return json({ error: 'Marca no encontrada' }, 404);
   const esCarr = (b && b.tipo) === 'carrusel';
   const nombre = nombreLegible(b.nombre).slice(0, 90) || (esCarr ? 'Carrusel nuevo' : 'Video nuevo');
-  const txt = (v, n) => String(v == null ? '' : v).slice(0, n);
-  const l = (b && typeof b.lectura === 'object' && b.lectura) || {};
-  const transcripcion = txt(l.transcripcion || b.transcripcion, 4000).trim();
-  const lectura = {
-    transcripcion,
-    texto_en_pantalla: txt(l.texto_en_pantalla, 1500),
-    escenas: Array.isArray(l.escenas) ? l.escenas.slice(0, 6).map((e) => ({ segundo: Number(e && e.segundo) || 0, que_pasa: txt(e && e.que_pasa, 400) })) : [],
-    tema: txt(l.tema, 300),
-    idioma: txt(l.idioma, 10),
-    personas: txt(l.personas, 200),
-  };
-  // Fecha sugerida: el primer día del mes sin piezas (desde mañana si es el mes en curso).
-  let publishDate = null;
-  if (mes !== 'sin') {
-    const hoy = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
-    const [y, m] = mes.split('-').map(Number);
-    const diasMes = new Date(y, m, 0).getDate();
-    const ocup = await env.DB.prepare('SELECT publish_date FROM mkt_posts WHERE client_id = ? AND publish_date LIKE ?').bind(c.id, `${mes}-%`).all();
-    const usados = new Set((ocup.results || []).map((r) => Number(String(r.publish_date).slice(8, 10))));
-    if (hoy.slice(0, 7) > mes) {
-      publishDate = null;   // mes que ya pasó: sin fecha, que la agencia decida
-    } else {
-      let dia = hoy.slice(0, 7) === mes ? Math.min(diasMes, Number(hoy.slice(8, 10)) + 1) : 1;
-      while (usados.has(dia) && dia < diasMes) dia++;
-      publishDate = `${mes}-${String(dia).padStart(2, '0')}`;
-    }
-  }
+  const lectura = lecturaLimpia(b);
+  const transcripcion = lectura.transcripcion;
+  const { fecha: publishDate, hora: publishTime } = await lugarEnElMes(env, c.id, mes, esCarr);
   const esCreador = c.ws_type === 'creador';
   const id = randomId();
-  const titulo = (lectura.tema || nombre).replace(/\s+/g, ' ').slice(0, 90);
+  const titulo = cortarEnPalabra((lectura.tema || nombre).replace(/\s+/g, ' '), 90);
   const nota = `Creada sola al subir ${esCarr ? 'el carrusel' : 'el video'} "${nombre}" (Subir). Revisa el guion antes de mostrarla al cliente.`
     + (transcripcion ? `\n\nTranscripción (IA): ${transcripcion}` : '');
   await env.DB.prepare(
-    `INSERT INTO mkt_posts (id, client_id, created_by, title, status, approval_state, client_visible, publish_date, content_type, notes_team, tags)
-     VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)`
-  ).bind(id, c.id, session.user_id, titulo || nombre, esCreador ? 'aprobado' : 'revision', esCreador ? 1 : 0, publishDate, esCarr ? 'carrusel' : 'reel',
+    `INSERT INTO mkt_posts (id, client_id, created_by, title, status, approval_state, client_visible, publish_date, publish_time, content_type, notes_team, tags)
+     VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`
+  ).bind(id, c.id, session.user_id, titulo || nombre, esCreador ? 'aprobado' : 'revision', esCreador ? 1 : 0, publishDate, publishTime, esCarr ? 'carrusel' : 'reel',
     nota.slice(0, 6000), JSON.stringify(['Nueva (IA)'])).run();
   await logActivity(env, { client_id: c.id, post_id: id, session, action: 'post.create', detail: `${titulo} (desde Subir videos)` });
 
@@ -8347,13 +8450,7 @@ async function handleSincronizarNueva(request, env, session) {
   if (await cupoIaSync(env, c.id)) {
     try {
       await logActivity(env, { client_id: c.id, post_id: id, session, action: 'sincronizar.nueva', detail: nombre });
-      const voz = await env.DB.prepare(
-        `SELECT content_type, title, hook, caption FROM mkt_posts
-         WHERE client_id = ? AND id != ? AND COALESCE(caption, '') != '' ORDER BY publish_date DESC LIMIT 12`
-      ).bind(c.id, id).all();
-      const ejemplos = (voz.results || []).map((p) =>
-        `· ${p.content_type || 'reel'} | ${(p.title || '').slice(0, 60)} | ${(p.hook || '').slice(0, 90)} | ${(p.caption || '').replace(/\s+/g, ' ').slice(0, 220)}`
-      ).join('\n') || '(marca nueva: sin piezas previas, usa un tono profesional cálido, cercano y local)';
+      const ejemplos = await ejemplosDeVoz(env, c.id, id);
       const copy = await escribirCopy(env, { marca: c.name, brief: String(c.brief || '').slice(0, 600), ejemplos, tipo: esCarr ? 'carrusel' : 'reel', titulo: nombre, lectura });
       await env.DB.prepare(
         `UPDATE mkt_posts SET title = ?, hook = ?, body = ?, cta = ?, caption = ?, hashtags = ?, alt_text = ?, updated_at = datetime('now') WHERE id = ?`
@@ -8361,6 +8458,8 @@ async function handleSincronizarNueva(request, env, session) {
       ia.ok = true;
     } catch (e) {
       ia.error = ((e && e.message) || 'La IA no pudo escribir.').slice(0, 300);
+      // Rastro para saber qué pasó (1-dic-2026: seis piezas quedaron sin texto y no había cómo verlo).
+      try { await logActivity(env, { client_id: c.id, post_id: id, session, action: 'sincronizar.ia_error', detail: ia.error.slice(0, 200) }); } catch { /* noop */ }
     }
   } else {
     ia.error = 'Se alcanzó el tope de IA de la hora: la pieza quedó con la transcripción.';

@@ -57,10 +57,16 @@ export async function fotosDeImagenes(files, max = 4) {
 }
 
 /** Fotos de un carrusel guardado como tira (todos los slides en una imagen). */
-export async function fotosDeTira(url, numSlides, max = 4) {
-  const res = await fetch(url, { credentials: 'same-origin' });
-  if (!res.ok) throw new Error('No se pudo leer el carrusel.');
-  const bmp = await createImageBitmap(await res.blob());
+// `fuente`: la URL de la tira o la tira misma (Blob). El carrusel de VIDEO pasa
+// el Blob: un fetch a blob: lo bloquea la CSP de la app (connect-src 'self').
+export async function fotosDeTira(fuente, numSlides, max = 4) {
+  let blob = fuente;
+  if (typeof fuente === 'string') {
+    const res = await fetch(fuente, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('No se pudo leer el carrusel.');
+    blob = await res.blob();
+  }
+  const bmp = await createImageBitmap(blob);
   const n = Math.max(1, numSlides(bmp.width, bmp.height));
   const ancho = bmp.width / n;
   const out = [];

@@ -20,6 +20,11 @@
 //   · CARRUSELES: las páginas exportadas de Canva ("Diseño-1.png, Diseño-2.png…")
 //     se unen en su tira con el mismo motor de siempre (views/entregables.js) y
 //     se reconocen por sus fotos.
+//   · CARRUSELES DE VIDEO (1-dic-2026, Israel: "tiene que funcionar como
+//     Entregables pero mejor"): la tira de Canva (las láminas pegadas en un
+//     video ancho, a veces con una parte después de otra) se reconoce por su
+//     forma, se mide y se CORTA en un MP4 de 1080×1350 por lámina con el motor
+//     de siempre (lib/cortador-video.js), sin copia ligera: nada se ve borroso.
 //   · LO SUELTO del antiguo Entregables (sin pieza): "Ordenar" los reconoce y
 //     los une a su pieza sin volver a subir nada.
 // Resultado de cada uno: "auto" → se une solo · "nuevo" → se crea su pieza con
@@ -37,6 +42,8 @@ import { leerVideo, leerVideoUrl, fotosDeImagenes, fotosDeTira } from '../lib/si
 // El motor de carruseles (unir páginas en su tira, contar slides) es el de
 // Entregables: se carga solo cuando hace falta.
 const motorCarrusel = () => import('./entregables.js?v=202612011203');
+// El cortador de tiras de VIDEO (mide láminas, partes y huecos; corta con WebCodecs).
+const motorVideo = () => import('../lib/cortador-video.js?v=202612011203');
 const EXT_IMAGEN = ['png', 'jpg', 'jpeg', 'webp', 'heic', 'heif'];
 const esImagen = (f) => (f && typeof f.type === 'string' && f.type.startsWith('image/')) || EXT_IMAGEN.includes(fileExt(f && f.name));
 
@@ -108,7 +115,36 @@ async function agregarArchivos(t, lista, ganchos) {
   if (revision.hevc.length && !(await confirmar({ title: msgHevc(revision.hevc), accion: T('Subir de todos modos', 'Upload anyway') }))) {
     ok = ok.filter((f) => !revision.hevc.includes(f));
   }
+  // ¿Alguno es un CARRUSEL DE VIDEO? Se reconoce como en Entregables: por la
+  // forma (varias láminas de ancho) y, en la zona dudosa del 16:9, por las
+  // costuras; si aun así hay duda, se pregunta.
+  const tirasVideo = [];
+  if (ok.length) {
+    const motor = await motorCarrusel();
+    const formas = await Promise.all(ok.map((f) => motor.medirVideo(f)));
+    const cuantos = await Promise.all(ok.map((f, i) => motor.esTiraDeVideo(f, formas[i]).catch(() => 0)));
+    for (let i = 0; i < ok.length; i++) {
+      const m = formas[i];
+      if (cuantos[i] < 2 || !m || m.w / m.h >= motor.SIN_DUDA) continue;
+      // eslint-disable-next-line no-await-in-loop
+      const esTira = await confirmar({
+        title: T(`"${ok[i].name}" parece un carrusel de video de ${cuantos[i]} láminas. ¿Cómo lo subo?`, `"${ok[i].name}" looks like a ${cuantos[i]}-slide video carousel. How should I upload it?`),
+        accion: T(`Como carrusel de ${cuantos[i]} láminas`, `As a ${cuantos[i]}-slide carousel`),
+        cancelar: T('Como un video', 'As a single video'),
+      });
+      if (!esTira) cuantos[i] = 0;
+    }
+    tirasVideo.push(...ok.filter((f, i) => cuantos[i] >= 2));
+    ok = ok.filter((f, i) => cuantos[i] < 2);
+  }
   for (const f of ok) t.items.push(nuevoItem({ tipo: 'video', origen: 'archivo', file: f, nombre: f.name }));
+  if (tirasVideo.length) {
+    // "X.mp4" + "X (2).mp4" son partes de UN carrusel (misma regla que las imágenes).
+    const { grupoDePaginasVideo } = await motorVideo();
+    for (const grupo of grupoDePaginasVideo(tirasVideo)) {
+      t.items.push(nuevoItem({ tipo: 'carrusel', origen: 'archivo', video: true, archivos: grupo, nombre: nombreDeDiseno(grupo[0]) }));
+    }
+  }
   if (imagenes.length) {
     // Las páginas de un mismo diseño ("Diseño-1.png, Diseño-2.png…") son UN carrusel.
     const { grupoDePaginas } = await motorCarrusel();
@@ -145,7 +181,77 @@ async function procesar(t, ganchos) {
   } finally { t.leyendo = false; }
 }
 
+// Los <video> que se miden y se cortan viven AQUÍ, fuera de la hoja: la hoja se
+// repinta seguido (y se puede cerrar) y un video que sale del documento se
+// pausa, lo que dejaría la medida o el corte a medias. Y tiene que VERSE:
+// Safari casi detiene un video diminuto o transparente (medido el 1-dic: 5 min
+// en vez de 29 s, y la medida salía mal). Es una vista previa arriba de la hoja
+// que de paso enseña qué se está cortando.
+function hostMotor() {
+  let h = document.getElementById('sa-motor');
+  if (!h) {
+    h = el('div', { id: 'sa-motor', class: 'sa-motor', role: 'status', 'aria-live': 'polite' }, [
+      el('span', { class: 'sa-motor__t' }, [el('span', { class: 'spinner', 'aria-hidden': 'true' }), T('Carrusel de video: midiendo y cortando las láminas…', 'Video carousel: measuring and cutting the slides…')]),
+      el('div', { class: 'sa-motor__vids', 'aria-hidden': 'true' }),
+    ]);
+    document.body.appendChild(h);
+  }
+  return h.querySelector('.sa-motor__vids');
+}
+function soltarVideos(it) {
+  const paginas = it.paginas;
+  it.paginas = null;
+  if (!paginas) return;
+  motorVideo().then((cv) => {
+    for (const pg of paginas) { cv.soltarPagina(pg); try { pg.video.remove(); } catch { /* noop */ } }
+    const h = document.getElementById('sa-motor');
+    if (h && !h.querySelector('video')) h.remove();
+  }).catch(() => { /* noop */ });
+}
+
+// Carrusel de VIDEO: se abre, se mide (láminas, partes una tras otra y huecos)
+// y se saca la tira de cuadros de las láminas REALES. Con eso Claude reconoce de
+// qué pieza es; el corte en MP4 se hace al subir, con las mismas páginas.
+async function leerCarruselVideo(it) {
+  const cv = await motorVideo();
+  const motor = await motorCarrusel();
+  soltarVideos(it);
+  it.sinCorte = !cv.tieneWebCodecs();
+  if (it.sinCorte) {
+    // Navegador sin WebCodecs: no se puede cortar aquí. Sube la tira entera
+    // (sin copia ligera) y el visor la parte en láminas, como antes.
+    it.tiraVideo = await motor.cuadroDeTira(it.archivos[0], 900, 0.85);
+    if (!it.tiraVideo) throw new Error(T('No se pudo leer el video.', 'Could not read the video.'));
+  } else {
+    const paginas = [];
+    it.paginas = paginas;
+    try {
+      for (const f of it.archivos) {
+        // eslint-disable-next-line no-await-in-loop
+        const { video, url, dur } = await cv.cargarVideo(f);
+        hostMotor().appendChild(video);
+        paginas.push({ file: f, video, url, dur, cols: motor.numSlidesDeTira(video.videoWidth, video.videoHeight), rows: 1, durations: [], blancos: [] });
+      }
+      for (const pg of paginas) {
+        // eslint-disable-next-line no-await-in-loop
+        await cv.analizarPagina(pg, () => it.estado !== 'deshecho');
+      }
+      // Todas las láminas cambian a la vez sin dejar huecos: ¿otra parte o una sola animación?
+      await motor.preguntarPartesDudosas(paginas);
+      const reales = cv.slidesRealesDe(paginas);
+      if (!reales.length) throw new Error(T('Ese video viene en blanco: no hay láminas que cortar.', 'That video is blank: there are no slides to cut.'));
+      it.laminas = Math.min(reales.length, cv.MAX_SLIDES);
+      it.tiraVideo = await cv.cuadroDeSlides(paginas, 0.85, 900);
+      if (!it.tiraVideo) throw new Error(T('No se pudo sacar la tira del video.', 'Could not extract the strip from the video.'));
+    } catch (e) { soltarVideos(it); throw e; }
+  }
+  const r = await fotosDeTira(it.tiraVideo, motor.numSlidesDeTira, 4);
+  if (!it.laminas) it.laminas = r.slides;
+  return { fotos: r.fotos, duracion: 0, ancho: 0, alto: 0, audio: null };
+}
+
 async function leerItem(it) {
+  if (it.tipo === 'carrusel' && it.video) return leerCarruselVideo(it);
   if (it.tipo === 'carrusel') {
     if (it.origen === 'archivo') {
       const { componerTiras } = await motorCarrusel();
@@ -232,11 +338,110 @@ async function crearYSubir(t, it, ganchos) {
     if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: p.post.id });
     elegir(t, it, { id: p.post.id, titulo: p.post.title, tipo: p.post.content_type, fecha: p.post.publish_date, destino: { tipo: 'pieza', id: p.post.id }, tiene_video: false }, ganchos);
     cargarPiezas(t);
+    if (it.iaError && hayLectura(r)) reintentarTexto(t, it);
   } catch (e) {
     it.estado = 'error';
     it.error = (e && e.message) || T('No se pudo crear la pieza.', 'Could not create the piece.');
     avisar(t);
   }
+}
+
+// SIN TEXTO (1-dic-2026): seis piezas de PRODUCTIONS subidas juntas quedaron sin
+// guion, copy ni hashtags porque la IA falló justo al crearlas. Ahora se vuelve
+// a pedir sola (a los 10, 30 y 60 s) con lo que la IA ya había leído; si aun
+// así no sale, queda el botón "Escribir el texto".
+const hayLectura = (r) => !!(r && ((r.lectura && (r.lectura.tema || r.lectura.texto_en_pantalla || r.lectura.transcripcion || (r.lectura.escenas || []).length)) || r.transcripcion));
+async function reintentarTexto(t, it, manual = false) {
+  if (it.texto === 'escribiendo') return;
+  const postId = (it.postNuevo && it.postNuevo.id) || it.postId;
+  if (!postId) return;
+  it.texto = 'escribiendo';
+  avisar(t);
+  const r = it.resultado || {};
+  const lectura = r.lectura || { transcripcion: r.transcripcion || '' };
+  let ultimo = null;
+  for (const ms of (manual ? [0] : [10000, 30000, 60000])) {
+    // eslint-disable-next-line no-await-in-loop
+    if (ms) await new Promise((ok) => setTimeout(ok, ms));
+    if (it.estado === 'deshecho') { it.texto = null; return; }
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      const res = await api.post('/sincronizar/texto', { post_id: postId, nombre: it.nombre, lectura }, { timeout: 130000 });
+      if (res && res.post) { store.upsertPost(res.post); it.postNuevo = res.post; }
+      it.texto = 'listo';
+      it.iaError = null;
+      avisar(t);
+      if (it.estado === 'listo') cargarPiezas(t);
+      return;
+    } catch (e) {
+      ultimo = e;
+      if (e && (e.status === 400 || e.status === 404)) break;   // no se arregla esperando
+    }
+  }
+  it.texto = 'fallo';
+  it.iaError = (ultimo && ultimo.message) || T('La IA no respondió.', 'The AI did not respond.');
+  avisar(t);
+}
+
+// Cierra la subida de las láminas. R2 a veces tarda un instante en ver la
+// última que se subió (pasó el 1-dic con el karaoke): se reintenta antes de rendirse.
+async function cerrarLaminas(id, count) {
+  for (let i = 0; ; i++) {
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      return await api.post(`/deliverables/${encodeURIComponent(id)}/slides`, { count });
+    } catch (e) {
+      if (!(e && e.status === 409) || i >= 3) throw e;
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((ok) => setTimeout(ok, 1500 * (i + 1)));
+    }
+  }
+}
+
+// Carrusel de VIDEO → su entregable: un MP4 de 1080×1350 por lámina (H.264 + AAC,
+// 30 fps, con SU tramo del audio), la tira de cuadros de poster y unido a su
+// pieza. Sin WebCodecs sube la tira entera SIN copia ligera (nítida).
+async function subirCarruselVideo(t, it) {
+  const fecha = (it.pieza && it.pieza.fecha) || (it.postNuevo && it.postNuevo.publish_date) || '';
+  const mes = fecha ? String(fecha).slice(0, 7) : (t.mes !== 'sin' ? t.mes : mesDeHoy());
+  const motor = await motorCarrusel();
+  let laminas = null;
+  if (!it.sinCorte) {
+    if (!it.paginas) throw new Error(T('Vuelve a elegir el video: se soltó antes de cortarlo.', 'Pick the video again: it was released before cutting.'));
+    const cv = await motorVideo();
+    laminas = await cv.cortarWebCodecs({ paginas: it.paginas, zoom: 100, sigueVivo: () => it.estado === 'subiendo', onProgress: (p) => progreso(t, it, p * 60) });
+    if (!laminas || !laminas.length) throw new Error(T('No se pudieron cortar las láminas.', 'The slides could not be cut.'));
+  }
+  const creado = await api.post('/deliverables', { client_id: t.marcaId, month: mes, type: 'carrusel', title: it.nombre });
+  if (!creado || !creado.id) throw new Error(T('No se pudo crear el carrusel.', 'Could not create the carousel.'));
+  it.entregableCreado = creado.id;
+  try {
+    if (laminas) {
+      for (let i = 0; i < laminas.length; i++) {
+        // eslint-disable-next-line no-await-in-loop
+        await motor.subirSlide(creado.id, i + 1, laminas[i].blob, (p) => progreso(t, it, 60 + ((i + p / 100) / laminas.length) * 35));
+      }
+      await cerrarLaminas(creado.id, laminas.length);
+    } else {
+      await multipartUpload(api, `/deliverables/${encodeURIComponent(creado.id)}/video`, it.archivos[0], (pct) => progreso(t, it, pct * 0.95), { ligero: false });
+    }
+  } catch (e) {
+    try { await api.del(`/deliverables/${encodeURIComponent(creado.id)}`); } catch { /* quedó vacío */ }
+    it.entregableCreado = null;
+    throw e;
+  }
+  // La tira de cuadros (la ven el calendario, el PDF y la IA). Si falla, las
+  // láminas ya son el entregable: solo se avisa.
+  try {
+    const fd = new FormData();
+    fd.append('poster', it.tiraVideo, 'tira.jpg');
+    const r = await fetch(`/api/marketing/deliverables/${encodeURIComponent(creado.id)}/poster`, { method: 'POST', credentials: 'same-origin', body: fd });
+    if (!r.ok) throw new Error('poster');
+  } catch {
+    toast(T('Las láminas quedaron, pero la tira de cuadros no se pudo guardar.', 'The slides are in, but the frame strip could not be saved.'), 'info', 8000);
+  }
+  await api.post('/sincronizar/vincular', { entregable_id: creado.id, post_id: it.postId });
+  soltarVideos(it);
 }
 
 // La tira de un carrusel viaja como JPEG (≤ 8000 px de ancho) al poster de su entregable.
@@ -281,6 +486,9 @@ async function subir(t, it, ganchos) {
       await api.post('/sincronizar/vincular', { entregable_id: it.entregableId, post_id: it.postId });
       if (t.sueltos) t.sueltos = t.sueltos.filter((s) => s.id !== it.entregableId);
       if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: true });
+    } else if (it.tipo === 'carrusel' && it.video) {
+      await subirCarruselVideo(t, it);
+      if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: true });
     } else if (it.tipo === 'carrusel') {
       await subirCarrusel(t, it);
       if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: true });
@@ -307,7 +515,8 @@ async function subir(t, it, ganchos) {
 
 function progreso(t, it, pct) {
   it.pct = Math.max(0, Math.min(99, Math.round(pct)));
-  for (const n of document.querySelectorAll(`[data-sa-pct="${it.id}"]`)) n.textContent = T(`Subiendo · ${it.pct} %`, `Uploading · ${it.pct}%`);
+  const txt = it.video ? T(`Cortando y subiendo las láminas · ${it.pct} %`, `Cutting and uploading the slides · ${it.pct}%`) : T(`Subiendo · ${it.pct} %`, `Uploading · ${it.pct}%`);
+  for (const n of document.querySelectorAll(`[data-sa-pct="${it.id}"]`)) n.textContent = txt;
   for (const n of document.querySelectorAll(`[data-sa-barra="${it.id}"]`)) n.style.width = `${it.pct}%`;
 }
 
@@ -336,6 +545,7 @@ async function deshacer(t, it, ganchos, boton) {
     if (nueva) await store.removePost(it.postId);
     if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: it.origen === 'suelto' || it.tipo === 'carrusel' });
     it.estado = 'deshecho';
+    soltarVideos(it);
     avisar(t);
     cargarPiezas(t);
     return true;
@@ -484,12 +694,15 @@ function aviso(t) {
   if (nuevos.length) {
     const ocultos = nuevos.filter((x) => !x.visible).length;
     const uno = nuevos.length === 1;
+    const faltaTexto = nuevos.some((x) => x.texto === 'fallo' || x.texto === 'escribiendo' || (x.iaError && x.texto !== 'listo'));
     renglones.push(linea('nuevo', T(
-      `${nuevos.length} ${uno ? 'es nuevo: ya está' : 'son nuevos: ya están'} en el calendario con guion y descripción.`
+      `${nuevos.length} ${uno ? 'es nuevo: ya está' : 'son nuevos: ya están'} en el calendario${faltaTexto ? '' : ' con guion y descripción'}.`
         + (ocultos ? (ocultos === 1 ? ' Revísalo: el cliente todavía no lo ve.' : ` Revísalos: el cliente todavía no ve ${ocultos === nuevos.length ? 'ninguno' : ocultos}.`) : ''),
       `${nuevos.length} new: already in the calendar with script and caption.${ocultos ? ' Review: the client cannot see them yet.' : ''}`,
     )));
   }
+  const sinTexto = nuevos.filter((x) => x.texto === 'fallo').length;
+  if (sinTexto) renglones.push(linea('error', T(`${sinTexto} ${sinTexto === 1 ? 'pieza nueva quedó' : 'piezas nuevas quedaron'} sin texto: toca "Escribir el texto".`, `${sinTexto} new piece(s) have no text yet: tap "Write the text".`)));
   if (preguntas.length) renglones.push(linea('duda', T(`${preguntas.length} por confirmar: dime de qué pieza ${preguntas.length === 1 ? 'es' : 'son'}`, `${preguntas.length} to confirm: tell me which piece`)));
   if (errores.length) renglones.push(linea('error', T(`${errores.length} no se ${errores.length === 1 ? 'pudo' : 'pudieron'} subir`, `${errores.length} could not be uploaded`)));
   const caja = el('section', { class: `sa-aviso${trabajando ? ' is-trabajando' : ''}`, role: 'status', 'aria-live': 'polite' }, [
@@ -526,12 +739,15 @@ function textoEstado(it, r) {
   const nueva = it.accion === 'nuevo';
   switch (it.estado) {
     case 'en-fila': return T('En fila…', 'Queued…');
-    case 'leyendo': return carr ? T('Leyendo el carrusel…', 'Reading the carousel…') : T('Leyendo el video…', 'Reading the video…');
+    case 'leyendo':
+      if (carr && it.video) return T('Midiendo las láminas del video…', 'Measuring the video slides…');
+      return carr ? T('Leyendo el carrusel…', 'Reading the carousel…') : T('Leyendo el video…', 'Reading the video…');
     case 'reconociendo': return carr ? T('Viendo de qué trata…', 'Looking at what it is about…') : T('Escuchando de qué trata…', 'Listening to what it is about…');
     case 'creando': return T('Es nuevo: escribiendo su guion y descripción…', 'New: writing its script and caption…');
     case 'en-cola': return T('Esperando su turno…', 'Waiting its turn…');
     case 'subiendo':
       if (it.origen === 'suelto') return T('Uniendo a su pieza…', 'Joining its piece…');
+      if (carr && it.video) return T(`Cortando y subiendo las láminas · ${it.pct} %`, `Cutting and uploading the slides · ${it.pct}%`);
       return carr ? T('Subiendo el carrusel…', 'Uploading the carousel…') : T(`Subiendo · ${it.pct} %`, `Uploading · ${it.pct}%`);
     case 'listo':
       if (nueva) return T('Nuevo: se creó su pieza', 'New: its piece was created');
@@ -551,12 +767,17 @@ function fila(t, it, ganchos) {
   const destino = nueva && it.postNuevo
     ? `${T('Nueva', 'New')}: ${it.postNuevo.title || ''} · ${fechaCorta(it.postNuevo.publish_date)}`
     : (cand ? nombrePieza(cand) : '');
-  const etiqueta = it.origen === 'suelto' ? T(' · de Entregables', ' · from Deliverables') : (it.tipo === 'carrusel' ? T(` · carrusel de ${it.archivos ? it.archivos.length : '?'} imágenes`, ` · carousel of ${it.archivos ? it.archivos.length : '?'} images`) : '');
+  const etiqueta = it.origen === 'suelto' ? T(' · de Entregables', ' · from Deliverables')
+    : (it.tipo === 'carrusel' && it.video ? T(` · carrusel de video${it.laminas ? ` de ${it.laminas} láminas` : ''}`, ` · video carousel${it.laminas ? ` of ${it.laminas} slides` : ''}`)
+      : (it.tipo === 'carrusel' ? T(` · carrusel de ${it.archivos ? it.archivos.length : '?'} imágenes`, ` · carousel of ${it.archivos ? it.archivos.length : '?'} images`) : ''));
+  const conBarra = it.estado === 'subiendo' && it.origen === 'archivo' && (it.tipo === 'video' || it.video);
   kids.push(el('b', { class: 'sa-nombre', text: `${it.nombre}${etiqueta}` }));
   if (destino && it.estado !== 'pregunta') kids.push(el('span', { class: 'sa-destino' }, [icon('right', 14), el('span', { text: destino })]));
-  kids.push(el('span', { class: `sa-estado is-${it.estado}`, dataset: it.estado === 'subiendo' && it.origen === 'archivo' && it.tipo === 'video' ? { saPct: String(it.id) } : {}, text: textoEstado(it, r) }));
-  if (it.estado === 'subiendo' && it.origen === 'archivo' && it.tipo === 'video') kids.push(el('span', { class: 'sa-barra', 'aria-hidden': 'true' }, [el('span', { class: 'sa-barra__v', dataset: { saBarra: String(it.id) }, style: { width: `${it.pct}%` } })]));
-  if (it.estado === 'listo' && nueva && it.iaError) kids.push(el('span', { class: 'sa-nota', text: T(`La IA no alcanzó a escribir el guion: quedó con lo que se dice o se lee. (${it.iaError})`, `AI could not write the script: it kept what is said or read. (${it.iaError})`) }));
+  kids.push(el('span', { class: `sa-estado is-${it.estado}`, dataset: conBarra ? { saPct: String(it.id) } : {}, text: textoEstado(it, r) }));
+  if (conBarra) kids.push(el('span', { class: 'sa-barra', 'aria-hidden': 'true' }, [el('span', { class: 'sa-barra__v', dataset: { saBarra: String(it.id) }, style: { width: `${it.pct}%` } })]));
+  if (nueva && it.texto === 'escribiendo') kids.push(el('span', { class: 'sa-nota', text: T('La IA no alcanzó a la primera: escribiendo su guion, copy y hashtags otra vez…', 'The AI missed the first time: writing its script, caption and hashtags again…') }));
+  else if (nueva && it.texto === 'fallo') kids.push(el('span', { class: 'sa-nota', text: T(`La IA no pudo escribir el texto (${it.iaError || 'sin respuesta'}).`, `The AI could not write the text (${it.iaError || 'no answer'}).`) }));
+  else if (it.estado === 'listo' && nueva && it.iaError && it.texto !== 'listo') kids.push(el('span', { class: 'sa-nota', text: T(`La IA no alcanzó a escribir el guion: quedó con lo que se dice o se lee. (${it.iaError})`, `AI could not write the script: it kept what is said or read. (${it.iaError})`) }));
 
   // Preguntar: las piezas parecidas, "Es nuevo" y cualquier otra del mes.
   if (it.estado === 'pregunta') {
@@ -600,10 +821,13 @@ function fila(t, it, ganchos) {
       type: 'button', class: 'sa-btn', text: T('Reintentar', 'Retry'),
       onclick: () => {
         it.error = null;
-        if (it.postId) { it.estado = 'en-cola'; t.cola = t.cola.then(() => subir(t, it, ganchos)); } else { it.estado = 'en-fila'; procesar(t, ganchos); }
+        if (it.postId && !(it.video && !it.sinCorte && !it.paginas)) { it.estado = 'en-cola'; t.cola = t.cola.then(() => subir(t, it, ganchos)); } else { it.estado = 'en-fila'; procesar(t, ganchos); }
         avisar(t);
       },
     }));
+  }
+  if (nueva && it.texto === 'fallo') {
+    acciones.push(el('button', { type: 'button', class: 'sa-btn', text: T('Escribir el texto', 'Write the text'), onclick: () => reintentarTexto(t, it, true) }));
   }
   if (it.estado === 'listo' && nueva) {
     acciones.push(el('a', { class: 'sa-btn', href: `#/post/${encodeURIComponent(it.postId)}`, text: T('Revisar', 'Review') }));

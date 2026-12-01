@@ -17,6 +17,8 @@
 import { saJson, tokenGoogle } from './_imagen.js';
 
 const MODELO_CLAUDE = 'claude-sonnet-5';
+// Respaldo si Sonnet no responde (saturado, caído o retirado): mismo pedido, otro modelo.
+const MODELO_CLAUDE_RESPALDO = 'claude-opus-5-5';
 const MODELO_GEMINI = 'gemini-2.5-flash';
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com';
 const TOPE_INLINE = 19 * 1024 * 1024;
@@ -191,26 +193,59 @@ export async function escribirCopy(env, { marca, brief, ejemplos, tipo, titulo, 
   if (!env.ANTHROPIC_API_KEY) throw new Error('Falta la llave de Claude (ANTHROPIC_API_KEY) en este proyecto.');
   const cuerpo = {
     model: MODELO_CLAUDE,
-    max_tokens: 3000,
+    // El carrusel trae el guion lámina por lámina y el texto alternativo de cada una.
+    max_tokens: tipo === 'carrusel' ? 4000 : 3000,
     system: sistemaCopy(marca),
     messages: [{ role: 'user', content: usuarioCopy({ tipo, titulo, lectura, ejemplos, brief }) }],
     tools: [{ name: 'entregar_copy', description: 'Entrega los textos de la pieza.', input_schema: ESQUEMA_COPY }],
     tool_choice: { type: 'tool', name: 'entregar_copy' },
   };
+  // REINTENTOS CON ESPERA (1-dic-2026). Antes eran 2 intentos con 1.5 s entre
+  // ellos: seis piezas de PRODUCTIONS subidas juntas se quedaron sin texto
+  // porque Claude falló dos veces seguidas. Ahora: tres intentos con Sonnet con
+  // esperas crecientes (y la que pida Claude si viene saturado) y el último con
+  // Opus. Un error del pedido (400, 401, 403) no se arregla repitiendo: va
+  // directo al respaldo y, si también falla, se rinde. Tope total ~100 s para
+  // que la página no se quede esperando.
+  const PLAN = [
+    { model: MODELO_CLAUDE, espera: 0 },
+    { model: MODELO_CLAUDE, espera: 2500 },
+    { model: MODELO_CLAUDE, espera: 6000 },
+    { model: MODELO_CLAUDE_RESPALDO, espera: 2000 },
+  ];
+  const inicio = Date.now();
+  const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
   let ultimo = null;
-  for (let intento = 0; intento < 2; intento++) {
-    if (intento) await new Promise((r) => setTimeout(r, 1500));
+  let saltarAlRespaldo = false;
+  for (let i = 0; i < PLAN.length; i++) {
+    const paso = PLAN[i];
+    if (saltarAlRespaldo && paso.model !== MODELO_CLAUDE_RESPALDO) continue;
+    if (Date.now() - inicio > 100000) break;
+    if (paso.espera && i) await dormir(paso.espera);
     let res, data;
     try {
       res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify(cuerpo),
-        signal: AbortSignal.timeout(90000),
+        body: JSON.stringify({ ...cuerpo, model: paso.model }),
+        signal: AbortSignal.timeout(60000),
       });
       data = await res.json().catch(() => ({}));
     } catch (e) { ultimo = new Error('No se pudo hablar con Claude: ' + (e && e.message)); continue; }
-    if (!res.ok) { ultimo = new Error('Claude respondió ' + res.status + ': ' + ((data.error && data.error.message) || '')); continue; }
+    if (!res.ok) {
+      ultimo = new Error('Claude respondió ' + res.status + ': ' + ((data.error && data.error.message) || ''));
+      if (res.status === 429) {
+        // Claude dice cuánto esperar: se respeta si es razonable.
+        const ra = Number(res.headers.get('retry-after'));
+        if (ra > 0 && ra <= 20) await dormir(ra * 1000);
+        continue;
+      }
+      if (res.status >= 500) continue;
+      // 400/401/403/404: repetir lo mismo no sirve; se intenta una vez con el respaldo.
+      if (paso.model === MODELO_CLAUDE_RESPALDO) break;
+      saltarAlRespaldo = true;
+      continue;
+    }
     const tool = (data.content || []).find((c) => c.type === 'tool_use' && c.name === 'entregar_copy');
     if (!tool || !tool.input) { ultimo = new Error('Claude no entregó los textos.'); continue; }
     const t = tool.input;

@@ -303,7 +303,7 @@ function generatePoster(file) {
 // Vianey: "tiene que detectar si es un carrusel de video y ponerlo como
 // carrusel". Se reconoce por la FORMA, con el MISMO juez que las imágenes
 // (numSlidesDeTira): si el ancho da 2 o más slides, no es un reel.
-function medirVideo(file) {
+export function medirVideo(file) {
   return new Promise((resolve) => {
     let listo = false; let url;
     const fin = (v) => { if (listo) return; listo = true; try { URL.revokeObjectURL(url); } catch { /* noop */ } resolve(v); };
@@ -362,9 +362,9 @@ const COSTURA_MIN = 3.5;
 // Más ancho que 2.6:1 nadie graba: ahí no hay duda y entra solo. Entre 1.5 y
 // 2.6 (donde vive el 16:9, que mide IGUAL que una tira de 3 verticales) se
 // pregunta, porque equivocarse en automático es peor que un toque de más.
-const SIN_DUDA = 2.6;
+export const SIN_DUDA = 2.6;
 
-async function esTiraDeVideo(file, m) {
+export async function esTiraDeVideo(file, m) {
   if (!m || !m.w || !m.h) return 0;
   const prop = m.w / m.h;
   if (prop < 1.5) return 0;                      // ni de lejos una tira
@@ -400,7 +400,7 @@ async function esTiraDeVideo(file, m) {
 // generatePoster topa el lado largo en 720 px, que en una tira de 7 slides deja
 // cuadros de 100 px, ilegibles. Aquí manda el ALTO para que cada slide salga con
 // ancho de sobra, y el ancho se topa en 8000 como en subirTira.
-function cuadroDeTira(file, alto = 900, punto = null) {
+export function cuadroDeTira(file, alto = 900, punto = null) {
   return new Promise((resolve) => {
     let listo = false; let url;
     const fin = (v) => { if (listo) return; listo = true; try { URL.revokeObjectURL(url); } catch { /* noop */ } resolve(v); };
@@ -997,6 +997,8 @@ function costuraAjena(bmp, sx, sw, desdeIzq) {
 // ilegible (HEIC de iPhone, archivo corrupto) se SALTA con aviso por nombre
 // en vez de tirar el diseño entero o subir el archivo crudo.
 // Exportadas (1-dic-2026): las usa también "Subir" del Calendario (views/subir-agencia.js),
+// igual que medirVideo, esTiraDeVideo, SIN_DUDA, cuadroDeTira, preguntarPartesDudosas y
+// subirSlide (el carrusel de VIDEO, que Subir corta en sus láminas como lo hacía Entregables),
 // el área única que reemplaza a Entregables para subir carruseles.
 export async function componerTiras(files) {
   const paginas = [];
@@ -1371,7 +1373,7 @@ function slidesDeTira(it) {
 // otra parte del carrusel (Canva exporta las partes una tras otra) o una sola
 // animación (un video panorámico que cambia de escena). Se pregunta archivo por
 // archivo, con el segundo exacto y cuántos slides saldrían.
-async function preguntarPartesDudosas(paginas) {
+export async function preguntarPartesDudosas(paginas) {
   for (const pg of paginas) {
     const r = resumenDudoso(pg);
     if (!r) continue;
@@ -1478,7 +1480,7 @@ async function subirCarruselDeVideo(grupo, qinfo, existente = null) {
 }
 
 // Sube UN slide (MP4 chico) con progreso y un reintento ante un corte de red.
-function subirSlide(id, n, blob, onProgress) {
+export function subirSlide(id, n, blob, onProgress) {
   const intento = () => new Promise((resolve, reject) => {
     const fd = new FormData(); fd.append('video', blob, `slide-${String(n).padStart(2, '0')}.mp4`);
     const xhr = new XMLHttpRequest();

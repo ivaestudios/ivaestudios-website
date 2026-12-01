@@ -167,6 +167,13 @@ export function analizarPagina(pg, sigueVivo = () => true, onProg = null) {
   const fg = fc.getContext('2d');
   const prev = new Array(n).fill(null);
   const tiempos = [], difs = [], bords = [];
+  // Safari se salta cuadros al reproducir (1-dic-2026: 795 de 866 en la tira
+  // del karaoke) y el cambio de DOS cuadros juntos parecía un "salto de parte":
+  // preguntaba "¿son 5 partes?" en una tira de 6 láminas. Se anota cuántos
+  // cuadros pasaron desde la muestra anterior (gaps) para no preguntar por un
+  // salto que solo es eso (ver buscarCortes).
+  const gaps = [];
+  let tAnterior = null;
   // Se muestrea el INTERIOR del slide (10 % / 6 % de orilla fuera): el vecino
   // sangra unos px al cortar y ese filo no es contenido.
   const mx = FW * 0.10, my = FH * 0.06;
@@ -176,6 +183,8 @@ export function analizarPagina(pg, sigueVivo = () => true, onProg = null) {
     // El tiempo REAL del cuadro (no el del reloj): el corte busca el arranque
     // de cada tramo con este mismo número.
     const t = (meta && typeof meta.mediaTime === 'number') ? meta.mediaTime : v.currentTime;
+    gaps.push(tAnterior === null ? 1 : Math.max(1, Math.round((t - tAnterior) * 30)));
+    tAnterior = t;
     fg.drawImage(v, 0, 0, cols2 * sw, rows2 * sh, 0, 0, fc.width, fc.height);
     const fd = new Float32Array(n), fb = new Float32Array(n);
     for (let idx = 0; idx < n; idx++) {
@@ -205,7 +214,7 @@ export function analizarPagina(pg, sigueVivo = () => true, onProg = null) {
 
   return playThrough(v, sample, sigueVivo).then(() => {
     if (!sigueVivo()) return;
-    pg.medida = { tiempos, difs, bords, n };
+    pg.medida = { tiempos, difs, bords, n, gaps };
     const { seguros, dudosos } = buscarCortes(pg.medida);
     pg.cortesSeguros = seguros;
     pg.cortesDudosos = dudosos;
@@ -227,7 +236,7 @@ export function analizarPagina(pg, sigueVivo = () => true, onProg = null) {
 //    completa (10 = 5 + 5) o un video panorámico que cruza toda la tira y
 //    cambia de escena: eso solo lo sabe quien lo diseñó, así que se PREGUNTA.
 // Devuelve índices de cuadro (el primero de cada parte nueva).
-function buscarCortes({ tiempos, difs, bords, n }) {
+function buscarCortes({ tiempos, difs, bords, n, gaps = null }) {
   const F = tiempos.length;
   if (n < 2 || F < 3) return { seguros: [], dudosos: [] };
   const cand = [];
@@ -242,7 +251,24 @@ function buscarCortes({ tiempos, difs, bords, n }) {
       const vecino = Math.max(f > 1 ? difs[f - 1][s] : 0, f + 1 < F ? difs[f + 1][s] : 0);
       if (d > CORTE && d > 2.5 * vecino) saltaron++;
     }
-    if (conAntes >= 2 && semovieron === conAntes && saltaron >= Math.max(2, Math.ceil(0.6 * conAntes)) && conDespues >= 1) cand.push(f);
+    if (conAntes >= 2 && semovieron === conAntes && saltaron >= Math.max(2, Math.ceil(0.6 * conAntes)) && conDespues >= 1) { cand.push(f); continue; }
+    // LA FIRMA DE CANVA aunque el navegador se haya saltado cuadros en el corte
+    // (Safari, 1-dic-2026: una de cada tres veces no veía la 6.ª lámina del
+    // karaoke): la mayoría de las láminas cambia FUERTE en el mismo cuadro y
+    // alguna que tenía contenido queda EN BLANCO desde ahí, por lo menos
+    // TRAMO_MIN. No pide el "salto contra sus vecinos", que es justo lo que los
+    // cuadros salteados deforman; el hueco sostenido es la prueba.
+    let fuertes = 0, seVaciaYsigue = false;
+    for (let s = 0; s < n; s++) {
+      if (bords[f - 1][s] < BLANCO) continue;
+      if (difs[f][s] > CORTE) fuertes++;
+      if (!seVaciaYsigue && bords[f][s] < BLANCO) {
+        let k = f;
+        while (k < F && bords[k][s] < BLANCO && tiempos[k] - tiempos[f] < TRAMO_MIN) k++;
+        seVaciaYsigue = k >= F || bords[k][s] < BLANCO;
+      }
+    }
+    if (conAntes >= 2 && seVaciaYsigue && fuertes >= Math.max(2, Math.ceil(0.6 * conAntes)) && conDespues >= 1) cand.push(f);
   }
   const fin = tiempos[F - 1] + 1 / 30;
   const cortes = [];
@@ -262,7 +288,11 @@ function buscarCortes({ tiempos, difs, bords, n }) {
       for (let k = f; k < b1; k++) despues = Math.max(despues, bords[k][s]);
       if (antes >= BLANCO && despues < BLANCO) seVacia = true;
     }
-    (seVacia ? seguros : dudosos).push(f);
+    if (seVacia) seguros.push(f);
+    // Un DUDOSO que cae justo después de que el navegador se saltó cuadros es
+    // casi siempre eso, un salto (Safari): no se pregunta. Los SEGUROS (dejan
+    // huecos en blanco) valen siempre.
+    else if (!gaps || (gaps[f] || 1) < 2) dudosos.push(f);
   });
   return { seguros, dudosos };
 }
@@ -347,6 +377,49 @@ export const huecosDe = (paginas) => paginas.reduce((a, pg) => a + (pg.blancos |
 export const partesExtraDe = (paginas) => paginas.reduce((a, pg) => a + Math.max(0, ((pg.tramos && pg.tramos.length) || 1) - 1), 0);
 
 // ── Audio ────────────────────────────────────────────────────────────────────
+// SAFARI (1-dic-2026): su AudioEncoder entrega en decoderConfig.description el
+// descriptor ESDS COMPLETO (empieza con 0x03) y mp4-muxer espera solo la
+// AudioSpecificConfig (2 bytes) para envolverla él. La envolvía dos veces y el
+// audio de cada lámina cortada en Safari salía dañado ("AAC tipo 0, 0 canales":
+// ffmpeg no lo abre, y así no se comparte ni se publica). Aquí se desenvuelve;
+// si no viene nada, se arma la de AAC-LC.
+function leerLargoEsds(u8, i) {
+  let len = 0;
+  for (let k = 0; k < 4 && i < u8.length; k++) { const b = u8[i++]; len = (len << 7) | (b & 0x7f); if (!(b & 0x80)) break; }
+  return [len, i];
+}
+function ascDeEsds(u8) {
+  let i = 0, len = 0;
+  if (u8[i++] !== 0x03) return null;
+  [len, i] = leerLargoEsds(u8, i);
+  i += 2;                                   // ES_ID
+  const flags = u8[i++];
+  if (flags & 0x80) i += 2;                 // streamDependenceFlag
+  if (flags & 0x40) i += 1 + (u8[i] || 0);  // URL_Flag
+  if (flags & 0x20) i += 2;                 // OCRstreamFlag
+  if (u8[i++] !== 0x04) return null;        // DecoderConfigDescriptor
+  [len, i] = leerLargoEsds(u8, i);
+  i += 13;                                  // tipo, stream, buffer, bitrates
+  if (u8[i++] !== 0x05) return null;        // DecoderSpecificInfo = la ASC
+  [len, i] = leerLargoEsds(u8, i);
+  return len > 0 && i + len <= u8.length ? u8.slice(i, i + len) : null;
+}
+function ascAacLc(sampleRate, canales) {
+  const tabla = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+  const i = tabla.indexOf(sampleRate);
+  const f = i < 0 ? 4 : i;   // 4 = 44.1 kHz si viene una frecuencia rara
+  return new Uint8Array([(2 << 3) | (f >> 1), ((f & 1) << 7) | ((canales & 0xf) << 3)]);
+}
+function metaAac(meta, sr, ch) {
+  if (!meta || !meta.decoderConfig) return meta;
+  const d = meta.decoderConfig.description;
+  let u8 = null;
+  if (d) u8 = d instanceof ArrayBuffer ? new Uint8Array(d) : new Uint8Array(d.buffer, d.byteOffset || 0, d.byteLength);
+  if (u8 && u8.length && u8[0] !== 0x03) return meta;   // ya es la AudioSpecificConfig (Chrome)
+  const asc = (u8 && u8.length && ascDeEsds(u8)) || ascAacLc(meta.decoderConfig.sampleRate || sr, meta.decoderConfig.numberOfChannels || ch);
+  return { ...meta, decoderConfig: { ...meta.decoderConfig, description: asc } };
+}
+
 // Decodifica el audio de la tira UNA vez (rápido, no en tiempo real). Devuelve
 // un AudioBuffer, o null si el video no tiene audio o el navegador no puede.
 async function decodeAudioSafe(file) {
@@ -363,17 +436,21 @@ async function decodeAudioSafe(file) {
   finally { if (ctx) { try { ctx.close(); } catch { /* noop */ } } }
 }
 
-// Codifica en AAC el tramo [0, dur] del audio y lo mete al muxer del slide. Si
-// el audio es más corto que el slide (cola sostenida), se rellena con silencio.
-async function encodeAudioForSlide(audioBuf, dur, muxer) {
+// Codifica en AAC el tramo [desde, desde + dur] del audio y lo mete al muxer
+// del slide. Si el audio es más corto que el slide (cola sostenida), se rellena
+// con silencio. `desde` (1-dic-2026): los slides de una parte POSTERIOR del
+// export de Canva (la 6.ª lámina que aparece a los 14 s) suenan con SU tramo de
+// la canción; antes todos sonaban con el arranque.
+async function encodeAudioForSlide(audioBuf, dur, muxer, desde = 0) {
   const sr = audioBuf.sampleRate, ch = Math.max(1, audioBuf.numberOfChannels);
   const total = Math.max(1, Math.floor(dur * sr));
-  const conAudio = Math.min(audioBuf.length, total);
+  const ini = Math.max(0, Math.min(audioBuf.length, Math.floor((desde || 0) * sr)));
+  const conAudio = Math.min(audioBuf.length - ini, total);
   const chans = [];
   for (let c = 0; c < ch; c++) chans.push(audioBuf.getChannelData(c));
   let aerr = null;
   const aenc = new window.AudioEncoder({
-    output: (chunk, meta) => { try { muxer.addAudioChunk(chunk, meta); } catch (e) { aerr = e; } },
+    output: (chunk, meta) => { try { muxer.addAudioChunk(chunk, metaAac(meta, sr, ch)); } catch (e) { aerr = e; } },
     error: (e) => { aerr = e; },
   });
   aenc.configure({ codec: 'mp4a.40.2', sampleRate: sr, numberOfChannels: ch, bitrate: 128_000 });
@@ -383,7 +460,7 @@ async function encodeAudioForSlide(audioBuf, dur, muxer) {
     const data = new Float32Array(nf * ch); // planar: [ch0…, ch1…]; lo que sobre queda en 0 = silencio
     for (let c = 0; c < ch; c++) {
       const fin = Math.min(off + nf, conAudio);
-      if (fin > off) data.set(chans[c].subarray(off, fin), c * nf);
+      if (fin > off) data.set(chans[c].subarray(ini + off, ini + fin), c * nf);
     }
     const ad = new window.AudioData({ format: 'f32-planar', sampleRate: sr, numberOfFrames: nf, numberOfChannels: ch, timestamp: Math.round(off / sr * 1e6), data });
     aenc.encode(ad); ad.close();
@@ -400,7 +477,7 @@ async function encodeSilentAudio(dur, muxer, sr, ch) {
   const total = Math.max(1, Math.floor(dur * sr));
   let aerr = null;
   const aenc = new window.AudioEncoder({
-    output: (chunk, meta) => { try { muxer.addAudioChunk(chunk, meta); } catch (e) { aerr = e; } },
+    output: (chunk, meta) => { try { muxer.addAudioChunk(chunk, metaAac(meta, sr, ch)); } catch (e) { aerr = e; } },
     error: (e) => { aerr = e; },
   });
   aenc.configure({ codec: 'mp4a.40.2', sampleRate: sr, numberOfChannels: ch, bitrate: 96_000 });
@@ -499,6 +576,10 @@ export async function cortarWebCodecs({ paginas, zoom = 100, sigueVivo = () => t
       if (t0 === null) t0 = mt;
       const fidx = Math.round((mt - t0) * FPS);
       if (fidx <= lastIdx) { if (onProgress) onProgress((kk + Math.min(1, (mt - desde) / dur)) / reales.length); return; }
+      // Safari se salta cuadros (1-dic-2026: la lámina salía a 23.8 fps con
+      // huecos): se repite el cuadro anterior, que sigue en el lienzo, para que
+      // el video quede a 30 fps CONSTANTES como pide WhatsApp/iPhone.
+      try { while (lastIdx >= 0 && lastIdx + 1 < fidx) { lastIdx += 1; meter(lastIdx); } } catch (e) { encErr = e; }
       lastIdx = fidx;
       const z = zoomSrc(c * sw, r * sh, sw, sh, zoom);
       cx.drawImage(v, z.sx, z.sy, z.sw, z.sh, 0, 0, sw2, sh2);
@@ -521,7 +602,7 @@ export async function cortarWebCodecs({ paginas, zoom = 100, sigueVivo = () => t
     if (canAudio) {
       try {
         // eslint-disable-next-line no-await-in-loop
-        if (hasAudio) await encodeAudioForSlide(audioBuf, dur, muxer);
+        if (hasAudio) await encodeAudioForSlide(audioBuf, dur, muxer, desde);
         // eslint-disable-next-line no-await-in-loop
         else await encodeSilentAudio(dur, muxer, aSr, aCh);
       } catch (e) { console.error('[cortador] audio slide', e && e.message); }
