@@ -16,15 +16,15 @@
 // vez y en segundo plano: armar varias a la vez ahoga la compu y la red, y la
 // subida del original nunca espera por esto.
 // ============================================================================
-import { toast } from '../api.js?v=202612011820';
-import { T } from '../shell/i18n.js?v=202612011820';
+import { toast } from '../api.js?v=202612011825';
+import { T } from '../shell/i18n.js?v=202612011825';
 
 const LADO_LARGO = 1920;              // 1080×1920 en vertical, 1920×1080 en horizontal
 const BITRATE = 3_500_000;            // ~3.5 Mbps: lo que un celular baja sin pausas
 const AUDIO = 128_000;
 const YA_LIGERO_BPS = 6_000_000;      // a partir de aquí no vale la pena recomprimir
 const TOPE = 90 * 1024 * 1024;        // el servidor acepta hasta 95 MB en un solo envío
-const LIB = '../vendor/mediabunny-1.66.0.min.js?v=202612011820';
+const LIB = '../vendor/mediabunny-1.66.0.min.js?v=202612011825';
 
 let libP = null;
 const cola = [];

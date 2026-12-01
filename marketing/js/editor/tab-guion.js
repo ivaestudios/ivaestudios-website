@@ -12,12 +12,12 @@
 // mount(host, ed) -> dispose()
 // ============================================================================
 
-import { el, copyText, clearClipboard, api } from '../api.js?v=202612011820';
-import { icon } from '../shell/icons.js?v=202612011820';
-import { makeTextarea } from './fields.js?v=202612011820';
-import { slidesFromPost, fieldsFromSlides, slideLabel, slideHint, slidePlaceholder, slidesToText, altsFromText, altsToText } from './slides.js?v=202612011820';
-import { pickFrom } from '../shell/sheet.js?v=202612011820';
-import { T } from '../shell/i18n.js?v=202612011820';
+import { el, copyText, clearClipboard, api } from '../api.js?v=202612011825';
+import { icon } from '../shell/icons.js?v=202612011825';
+import { makeTextarea } from './fields.js?v=202612011825';
+import { slidesFromPost, fieldsFromSlides, slideLabel, slideHint, slidePlaceholder, slidesToText, altsFromText, altsToText } from './slides.js?v=202612011825';
+import { pickFrom } from '../shell/sheet.js?v=202612011825';
+import { T } from '../shell/i18n.js?v=202612011825';
 
 // Copiar "nada" deja el portapapeles VACÍO: si se deja intacto, el siguiente
 // pegado suelta el caption de OTRA pieza y eso acaba publicado en el Instagram

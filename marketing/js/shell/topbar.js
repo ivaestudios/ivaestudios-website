@@ -10,21 +10,21 @@
 // total: jamas se pierde el foco.
 // ============================================================================
 
-import { startTour } from './tour.js?v=202612011820';
-import { api, el, clear, avatar, timeAgo, initials, copyText, esCreador } from '../api.js?v=202612011820';
-import * as store from './store.js?v=202612011820';
-import { openSheet, pickFrom, closeAll } from './sheet.js?v=202612011820';
-import { toast } from './toast.js?v=202612011820';
-import { icon } from './icons.js?v=202612011820';
-import { openClientSwitcher } from './clientswitcher.js?v=202612011820';
-import { T, isEN, setLang } from './i18n.js?v=202612011820';
+import { startTour } from './tour.js?v=202612011825';
+import { api, el, clear, avatar, timeAgo, initials, copyText, esCreador } from '../api.js?v=202612011825';
+import * as store from './store.js?v=202612011825';
+import { openSheet, pickFrom, closeAll } from './sheet.js?v=202612011825';
+import { toast } from './toast.js?v=202612011825';
+import { icon } from './icons.js?v=202612011825';
+import { openClientSwitcher } from './clientswitcher.js?v=202612011825';
+import { T, isEN, setLang } from './i18n.js?v=202612011825';
 // Apple 1.2: lista de personas bloqueadas desde el menú de cuenta.
-import { abrirBloqueados } from './moderacion.js?v=202612011820';
-import { getTheme, setTheme } from './theme.js?v=202612011820';
-import * as version from './version.js?v=202612011820';
-import * as tienda from './tienda.js?v=202612011820';
-import { abrirAjustesAvisos } from './avisos-ajustes.js?v=202612011820';
-import * as prefs from './prefs.js?v=202612011820';
+import { abrirBloqueados } from './moderacion.js?v=202612011825';
+import { getTheme, setTheme } from './theme.js?v=202612011825';
+import * as version from './version.js?v=202612011825';
+import * as tienda from './tienda.js?v=202612011825';
+import { abrirAjustesAvisos } from './avisos-ajustes.js?v=202612011825';
+import * as prefs from './prefs.js?v=202612011825';
 
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const safeColor = (c) => (HEX_RE.test(String(c || '')) ? c : 'var(--brand)');

@@ -29,10 +29,10 @@
 // Eventos store: 'checklist:changed' {postId} y 'checklist:counts' {clientId}.
 // ============================================================================
 
-import { api } from '../api.js?v=202612011820';
-import { toast } from '../shell/toast.js?v=202612011820';
-import * as store from '../shell/store.js?v=202612011820';
-import { T } from '../shell/i18n.js?v=202612011820';
+import { api } from '../api.js?v=202612011825';
+import { toast } from '../shell/toast.js?v=202612011825';
+import * as store from '../shell/store.js?v=202612011825';
+import { T } from '../shell/i18n.js?v=202612011825';
 
 const ITEMS_TTL = 30000;
 const COUNTS_TTL = 60000;

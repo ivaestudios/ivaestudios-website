@@ -16,12 +16,12 @@
 //       prefilled + checklist + abrir editor.
 // ============================================================================
 
-import { el, api, CONTENT_TYPES, contentTypeLabel } from '../api.js?v=202612011820';
-import { T } from '../shell/i18n.js?v=202612011820';
-import { icon } from '../shell/icons.js?v=202612011820';
-import { openSheet } from '../shell/sheet.js?v=202612011820';
-import * as store from '../shell/store.js?v=202612011820';
-import * as checklistService from '../services/checklist.js?v=202612011820';
+import { el, api, CONTENT_TYPES, contentTypeLabel } from '../api.js?v=202612011825';
+import { T } from '../shell/i18n.js?v=202612011825';
+import { icon } from '../shell/icons.js?v=202612011825';
+import { openSheet } from '../shell/sheet.js?v=202612011825';
+import * as store from '../shell/store.js?v=202612011825';
+import * as checklistService from '../services/checklist.js?v=202612011825';
 
 // ── Checklists sugeridas por tipo (todas los 9 tipos tienen una) ─────────────
 const DEFAULT_CHECKLISTS = {

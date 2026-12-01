@@ -25,9 +25,9 @@
 //   - Focus trap + devolucion de foco al disparador + Esc cierra la superior.
 // ============================================================================
 
-import { el, clear } from '../api.js?v=202612011820';
-import { pushLayer } from './router.js?v=202612011820';
-import { T } from './i18n.js?v=202612011820';
+import { el, clear } from '../api.js?v=202612011825';
+import { pushLayer } from './router.js?v=202612011825';
+import { T } from './i18n.js?v=202612011825';
 
 const stack = []; // instancias abiertas (max 2)
 

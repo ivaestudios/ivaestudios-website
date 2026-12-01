@@ -28,12 +28,12 @@
 // filters} (evento de dominio canonico del store).
 // ============================================================================
 
-import { api } from '../api.js?v=202612011820';
-import { toast } from '../shell/toast.js?v=202612011820';
-import * as store from '../shell/store.js?v=202612011820';
-import * as prefs from '../shell/prefs.js?v=202612011820';
-import { navigate, current } from '../shell/router.js?v=202612011820';
-import { T } from '../shell/i18n.js?v=202612011820';
+import { api } from '../api.js?v=202612011825';
+import { toast } from '../shell/toast.js?v=202612011825';
+import * as store from '../shell/store.js?v=202612011825';
+import * as prefs from '../shell/prefs.js?v=202612011825';
+import { navigate, current } from '../shell/router.js?v=202612011825';
+import { T } from '../shell/i18n.js?v=202612011825';
 
 const TTL = 60000;
 const ERR_SAVE = T('No se pudo guardar, intenta de nuevo.', "Couldn't save, try again.");
