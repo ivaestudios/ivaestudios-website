@@ -13,12 +13,12 @@
 // - Inbox-zero calido cuando ya no hay nada que revisar.
 // ============================================================================
 
-import { el, clear } from '../api.js?v=202612011203';
-import { toast } from '../shell/toast.js?v=202612011203';
-import { openSheet } from '../shell/sheet.js?v=202612011203';
-import * as store from './store.js?v=202612011203';
-import { igCard, ICONS } from './igcard.js?v=202612011203';
-import { openThreadSheet } from './thread.js?v=202612011203';
+import { el, clear } from '../api.js?v=202612011324';
+import { toast } from '../shell/toast.js?v=202612011324';
+import { openSheet } from '../shell/sheet.js?v=202612011324';
+import * as store from './store.js?v=202612011324';
+import { igCard, ICONS } from './igcard.js?v=202612011324';
+import { openThreadSheet } from './thread.js?v=202612011324';
 
 let hostEl = null;
 let openDetailFn = null;

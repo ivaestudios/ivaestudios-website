@@ -7,11 +7,11 @@
 // - Sin estado propio: funciones puras + builders pequenos sin side effects.
 // ============================================================================
 
-import { el, statusBadge, chip, STATUSES, CONTENT_TYPES } from '../api.js?v=202612011203';
-import { T } from '../shell/i18n.js?v=202612011203';
+import { el, statusBadge, chip, STATUSES, CONTENT_TYPES } from '../api.js?v=202612011324';
+import { T } from '../shell/i18n.js?v=202612011324';
 // La tarjeta de contenido (agenda, backlog, semana y la Cuadricula en telefono)
 // abre el PANEL DEL GUION, igual que el Calendario. Ver guion-drawer.js.
-import { abrirGuion } from '../lib/guion-drawer.js?v=202612011203';
+import { abrirGuion } from '../lib/guion-drawer.js?v=202612011324';
 
 // ── Fechas ───────────────────────────────────────────────────────────────────
 
