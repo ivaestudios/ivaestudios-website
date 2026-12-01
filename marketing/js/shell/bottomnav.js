@@ -12,12 +12,12 @@
 // - FAB: setFab({label, onTap}) | null. Gradiente 56px sobre la nav.
 // ============================================================================
 
-import { el, clear } from '../api.js?v=202611301425';
-import * as store from './store.js?v=202611301425';
-import * as prefs from './prefs.js?v=202611301425';
-import { icon } from './icons.js?v=202611301425';
-import { T } from './i18n.js?v=202611301425';
-import { openSheet } from './sheet.js?v=202611301425';
+import { el, clear, esCreador } from '../api.js?v=202612010104';
+import * as store from './store.js?v=202612010104';
+import * as prefs from './prefs.js?v=202612010104';
+import { icon } from './icons.js?v=202612010104';
+import { T } from './i18n.js?v=202612010104';
+import { openSheet } from './sheet.js?v=202612010104';
 
 // Lista canonica (prefs.js): calendario/tablero/tabla/timeline/carga.
 const CONTENT_VIEWS = prefs.CONTENT_VIEWS;
@@ -111,14 +111,35 @@ export function createBottomNav({ root, fabHost, scrollEl, router, openNotificat
     ['feed', T('Simulador de Instagram', 'Instagram preview'), 'camera'],
   ].concat(esAdminBn ? [['administracion', T('Administración', 'Administration'), 'gauge'], ['pauta', T('Pauta', 'Ads'), 'zap']] : [])
     .concat(openAccount ? [['_cuenta', T('Tu cuenta', 'Your account'), 'user']] : []);
-  const MAS_VIEWS = MAS.map(([id]) => id).filter((id) => !id.startsWith('_'));
+  // CREADOR (1-dic-2026, diseño por secciones aprobado por la dueña): abajo
+  // van Subir · Programado · Publicado · Redes · Más. El calendario de siempre,
+  // el Feed, la Bandeja y Resultados siguen a un toque, dentro de Más.
+  const creadorBn = esCreador();
+  const MAS_CREADOR = [
+    ...(openSearch ? [['_buscar', T('Buscar', 'Search'), 'search']] : []),
+    ['plan', T('Calendario', 'Calendar'), 'calendar'],
+    ['meses', T('Hoja del mes', 'Month sheet'), 'table'],
+    ['agencia', 'Feed', 'home'],
+    ['bandeja', T('Bandeja', 'Inbox'), 'inbox'],
+    ['metricas', T('Resultados', 'Results'), 'activity'],
+    ['entregables', T('Entregables', 'Deliverables'), 'archive'],
+    ['marca', T('Marca', 'Brand'), 'book'],
+    ['carrusel', T('Carrusel', 'Carousel'), 'copy'],
+    ['video-ia', T('Video IA', 'AI video'), 'play'],
+    ['descargar', T('Descargar', 'Download'), 'download'],
+    ['conexiones', T('Conexiones', 'Connections'), 'link'],
+    ['asistente', T('Asistente', 'Assistant'), 'sparkles'],
+    ['feed', T('Simulador de Instagram', 'Instagram preview'), 'camera'],
+  ].concat(openAccount ? [['_cuenta', T('Tu cuenta', 'Your account'), 'user']] : []);
+  const LISTA_MAS = creadorBn ? MAS_CREADOR : MAS;
+  const MAS_VIEWS = LISTA_MAS.map(([id]) => id).filter((id) => !id.startsWith('_'));
   const tabMas = makeTab({
     id: 'mas', label: T('Más', 'More'), ic: 'dots',
     onTap: () => openSheet({
       title: T('Más', 'More'), mode: 'menu',
       build(body, close) {
         const { view } = store.getState();
-        body.appendChild(el('div', { class: 'bn-mas' }, MAS.map(([id, label, ic]) => el('button', {
+        body.appendChild(el('div', { class: 'bn-mas' }, LISTA_MAS.map(([id, label, ic]) => el('button', {
           type: 'button', class: id === view ? 'is-on' : '',
           onclick: () => { close({ source: 'mas' }); if (ACCIONES_MAS[id]) ACCIONES_MAS[id](); else goOrTop(id); },
         }, [icon(ic, 20), el('span', { text: label })]))));
@@ -132,6 +153,10 @@ export function createBottomNav({ root, fabHost, scrollEl, router, openNotificat
     id: 'bandeja', label: T('Bandeja', 'Inbox'), ic: 'inbox',
     onTap: () => goOrTop('bandeja'),
   });
+  const tabSubir = makeTab({ id: 'subir', label: T('Subir', 'Upload'), ic: 'upload', onTap: () => goOrTop('subir') });
+  const tabProgramado = makeTab({ id: 'programado', label: T('Programado', 'Scheduled'), ic: 'calendar', onTap: () => goOrTop('programado') });
+  const tabPublicado = makeTab({ id: 'publicado', label: T('Publicado', 'Published'), ic: 'grid', onTap: () => goOrTop('publicado') });
+  const tabRedes = makeTab({ id: 'redes', label: T('Redes', 'Networks'), ic: 'link', onTap: () => goOrTop('redes') });
   const meBn = store.getState().me || {};
   // El cliente solo ve Contenido (su calendario) + Avisos. Sin Inicio ni Mi trabajo.
   if (meBn.role === 'client' && (meBn.bandeja_rol === 'agente' || (meBn.bandeja_rol && meBn.solo_crm))) {
@@ -140,6 +165,8 @@ export function createBottomNav({ root, fabHost, scrollEl, router, openNotificat
     clear(root).append(tabContenido, tabBandeja, tabAvisos);
   } else if (meBn.role === 'client') {
     clear(root).append(tabFeedCli, tabListaCli, tabAvisos);
+  } else if (creadorBn) {
+    clear(root).append(tabSubir, tabProgramado, tabPublicado, tabRedes, tabMas);
   } else {
     // EQUIPO (22-nov-2026, rediseño de agencias aprobado por Vianey): igual que
     // en la compu, Bandeja · Feed · Calendario · Resultados · Más. Los avisos
@@ -152,7 +179,10 @@ export function createBottomNav({ root, fabHost, scrollEl, router, openNotificat
     const { view } = store.getState();
     const cli = (store.getState().me || {}).role === 'client' && root.querySelector('[data-tab="feed-cli"]');
     const equipo = (store.getState().me || {}).role !== 'client';
-    const activeTab = equipo ? (
+    const activeTab = (equipo && creadorBn) ? (
+      ['subir', 'programado', 'publicado', 'redes'].includes(view) ? view :
+      (MAS_VIEWS.includes(view) || CONTENT_VIEWS.includes(view)) ? 'mas' : null
+    ) : equipo ? (
       view === 'agencia' ? 'agencia' :
       view === 'bandeja' ? 'bandeja' :
       view === 'metricas' ? 'metricas' :

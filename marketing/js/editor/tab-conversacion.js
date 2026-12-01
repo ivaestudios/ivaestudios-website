@@ -13,12 +13,12 @@
 // mount(host, ed) -> dispose()
 // ============================================================================
 
-import { el, api, timeAgo, avatar } from '../api.js?v=202611301425';
-import { icon } from '../shell/icons.js?v=202611301425';
-import { T } from '../shell/i18n.js?v=202611301425';
+import { el, api, timeAgo, avatar } from '../api.js?v=202612010104';
+import { icon } from '../shell/icons.js?v=202612010104';
+import { T } from '../shell/i18n.js?v=202612010104';
 // Reportar / bloquear (Apple guideline 1.2): TODO comentario debe poder
 // reportarse y todo autor poder bloquearse, desde cualquier rol.
-import { moderarComentario } from '../shell/moderacion.js?v=202611301425';
+import { moderarComentario } from '../shell/moderacion.js?v=202612010104';
 
 let tmpSeq = 0;
 

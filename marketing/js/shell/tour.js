@@ -17,8 +17,8 @@
 // Tu cuenta → Visita guiada. router/store/prefs/closeAll llegan por
 // parámetro: shell.js importa este módulo y no puede haber ciclo.
 // ============================================================================
-import { el, esCreador } from '../api.js?v=202611301425';
-import { T } from './i18n.js?v=202611301425';
+import { el, esCreador } from '../api.js?v=202612010104';
+import { T } from './i18n.js?v=202612010104';
 
 export const TOUR_VERSION = 2;
 let activo = null;
@@ -109,6 +109,43 @@ function pasosEquipo() {
       texto: creador
         ? T('Siguiente paso real: conecta tu Instagram y genera tu primer mes. Si te pierdes, esta visita vive en Tu cuenta → Visita guiada, y Ayuda abre nuestro WhatsApp.', 'Next real step: connect your Instagram and generate your first month. If you get lost, this tour lives in Your account → Guided tour, and Help opens our WhatsApp.')
         : T('Siguiente paso real: conecta el Instagram de tu marca y genera tu primer mes. Si te pierdes, esta visita vive en Tu cuenta → Visita guiada, y Ayuda abre nuestro WhatsApp.', 'Next real step: connect your brand\'s Instagram and generate your first month. If you get lost, this tour lives in Your account → Guided tour, and Help opens our WhatsApp.'),
+    },
+  ];
+}
+
+// CREADOR (1-dic-2026): su app empieza en Subir, no en el calendario. La visita
+// recorre las cuatro secciones del diseño aprobado por la dueña.
+function pasosCreador() {
+  const tab = (id) => (esMovil() ? `.bn-tab[data-tab="${id}"]` : `.tb-tab[data-tab="${id}"]`);
+  return [
+    {
+      titulo: T('Bienvenida a IVAE Marketing', 'Welcome to IVAE Marketing'),
+      texto: T('Te enseño la app en un minuto: primero subes, después decides dónde y cuándo sale. Puedes saltarla y repetirla cuando quieras desde Tu cuenta → Visita guiada.', 'A one-minute tour: first you upload, then you decide where and when it goes out. You can skip it and replay it anytime from Your account → Guided tour.'),
+    },
+    {
+      view: 'subir', sel: '.cr-drop, .cr-mas',
+      titulo: T('Subir', 'Upload'),
+      texto: T('Aquí subes todo lo que ya grabaste, videos y fotos, aunque no tengas calendario. Se guardan en calidad original.', 'Upload everything you already shot here, videos and photos, even without a calendar. They are kept in original quality.'),
+    },
+    {
+      view: 'subir', sel: tab('programado'),
+      titulo: T('Programado', 'Scheduled'),
+      texto: T('A cada video le pones descripción (la IA te ayuda con 5 hashtags), sus redes y la hora. Al programarlo sale de Subir y aparece aquí con su día y hora.', 'Give each video a description (AI helps with 5 hashtags), its networks and a time. Once scheduled it leaves Upload and shows here with its day and time.'),
+    },
+    {
+      view: 'subir', sel: tab('publicado'),
+      titulo: T('Publicado', 'Published'),
+      texto: T('Lo que ya salió, en cuadrícula como tu perfil. La app publica sola a la hora que elegiste.', 'What already went out, in a grid like your profile. The app posts by itself at the time you chose.'),
+    },
+    {
+      view: 'redes', sel: '.cr-redes',
+      titulo: T('Tus redes', 'Your networks'),
+      texto: T('Conecta tus cuentas una sola vez: Instagram, Facebook, TikTok, YouTube y LinkedIn. Tu contraseña nunca pasa por aquí.', 'Connect your accounts once: Instagram, Facebook, TikTok, YouTube and LinkedIn. Your password never goes through here.'),
+    },
+    {
+      view: 'subir',
+      titulo: T('Listo', 'All set'),
+      texto: T('Siguiente paso real: conecta tu Instagram y sube tu primer video. ¿Prefieres planear primero? El calendario está en Más.', 'Next real step: connect your Instagram and upload your first video. Prefer to plan first? The calendar is under More.'),
     },
   ];
 }
@@ -410,7 +447,8 @@ export async function startTour({ router, store, prefs, closeAll, me, forzar = f
   // El cliente no puede salir de la visita del calendario hasta terminarla; la
   // del CRM (demo) sí se puede saltar.
   const obligatoria = cliente && !crm;
-  const pasos = crm ? pasosCRM(store) : (cliente ? pasosCliente(store) : pasosEquipo());
+  const creador = !cliente && !crm && esCreador();
+  const pasos = crm ? pasosCRM(store) : (cliente ? pasosCliente(store) : (creador ? pasosCreador() : pasosEquipo()));
   const st = store.getState();
   const clienteId = st.activeClientId && st.activeClientId !== 'todos' ? st.activeClientId : null;
   const params = clienteId ? { cliente: clienteId } : {};
@@ -633,7 +671,9 @@ export async function startTour({ router, store, prefs, closeAll, me, forzar = f
     // Obligatoria: solo cuenta como vista cuando se TERMINA.
     if (terminada || !obligatoria) prefs.set('tourDone', TOUR_VERSION);
     if (terminada) prefs.set('tourPaso', undefined);
-    if (terminada && !crm && store.getState().view !== 'meses') router.navigate('meses', params);
+    // El creador termina en Subir (su pantalla); los demás, en el calendario.
+    const destino = creador ? 'subir' : 'meses';
+    if (terminada && !crm && store.getState().view !== destino) router.navigate(destino, params);
   }
   function teclas(e) {
     if (e.key !== 'Escape' || obligatoria || libreActual) return;

@@ -10,21 +10,21 @@
 // total: jamas se pierde el foco.
 // ============================================================================
 
-import { startTour } from './tour.js?v=202611301425';
-import { api, el, clear, avatar, timeAgo, initials, copyText, esCreador } from '../api.js?v=202611301425';
-import * as store from './store.js?v=202611301425';
-import { openSheet, pickFrom, closeAll } from './sheet.js?v=202611301425';
-import { toast } from './toast.js?v=202611301425';
-import { icon } from './icons.js?v=202611301425';
-import { openClientSwitcher } from './clientswitcher.js?v=202611301425';
-import { T, isEN, setLang } from './i18n.js?v=202611301425';
+import { startTour } from './tour.js?v=202612010104';
+import { api, el, clear, avatar, timeAgo, initials, copyText, esCreador } from '../api.js?v=202612010104';
+import * as store from './store.js?v=202612010104';
+import { openSheet, pickFrom, closeAll } from './sheet.js?v=202612010104';
+import { toast } from './toast.js?v=202612010104';
+import { icon } from './icons.js?v=202612010104';
+import { openClientSwitcher } from './clientswitcher.js?v=202612010104';
+import { T, isEN, setLang } from './i18n.js?v=202612010104';
 // Apple 1.2: lista de personas bloqueadas desde el menú de cuenta.
-import { abrirBloqueados } from './moderacion.js?v=202611301425';
-import { getTheme, setTheme } from './theme.js?v=202611301425';
-import * as version from './version.js?v=202611301425';
-import * as tienda from './tienda.js?v=202611301425';
-import { abrirAjustesAvisos } from './avisos-ajustes.js?v=202611301425';
-import * as prefs from './prefs.js?v=202611301425';
+import { abrirBloqueados } from './moderacion.js?v=202612010104';
+import { getTheme, setTheme } from './theme.js?v=202612010104';
+import * as version from './version.js?v=202612010104';
+import * as tienda from './tienda.js?v=202612010104';
+import { abrirAjustesAvisos } from './avisos-ajustes.js?v=202612010104';
+import * as prefs from './prefs.js?v=202612010104';
 
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const safeColor = (c) => (HEX_RE.test(String(c || '')) ? c : 'var(--brand)');
@@ -67,6 +67,11 @@ const DESKTOP_TABS = [
   // Administración (5-nov-2026): costo por lead y por sesión, ticket promedio.
   // Solo admin, igual que Pauta: son los números del negocio.
   { id: 'administracion', label: T('Administración', 'Administration') },
+  // Versión de CREADORES por secciones (1-dic-2026): solo cuentas de creador.
+  { id: 'subir', label: T('Subir', 'Upload') },
+  { id: 'programado', label: T('Programado', 'Scheduled') },
+  { id: 'publicado', label: T('Publicado', 'Published') },
+  { id: 'redes', label: T('Redes', 'Networks') },
   // "Estudios" (el padrón de la galería) YA NO sale en el menú: Vianey el
   // 12-sep-2026, "esto de estudios no tiene nada que ver con nosotros". Es el
   // negocio de IVAE Gallery, no del marketing. La vista y su API siguen vivas:
@@ -95,6 +100,17 @@ const DESKTOP_GRUPOS_AGENCIA = [
   { id: 'g-resultados', label: T('Resultados', 'Results'), items: ['metricas', 'administracion', 'pauta'] },
   // "Hoja del mes" = el calendario de siempre (Generar mes con IA, PDF, agregar piezas).
   { id: 'g-mas', label: T('Más', 'More'), items: ['contenido', 'inicio', 'meses', 'calendario', 'entregables', 'marca', 'carrusel', 'video-ia', 'descargar', 'conexiones', 'asistente', 'feed'] },
+];
+
+// El CREADOR (1-dic-2026, diseño por secciones aprobado por la dueña):
+// Subir · Programado · Publicado · Redes · Más. Lo de siempre (calendario,
+// Feed, Bandeja, Resultados) sigue en Más.
+const DESKTOP_GRUPOS_CREADOR = [
+  { id: 'g-subir', label: T('Subir', 'Upload'), items: ['subir'] },
+  { id: 'g-programado', label: T('Programado', 'Scheduled'), items: ['programado'] },
+  { id: 'g-publicado', label: T('Publicado', 'Published'), items: ['publicado'] },
+  { id: 'g-redes', label: T('Redes', 'Networks'), items: ['redes'] },
+  { id: 'g-mas', label: T('Más', 'More'), items: ['plan', 'meses', 'agencia', 'bandeja', 'metricas', 'entregables', 'marca', 'carrusel', 'video-ia', 'descargar', 'conexiones', 'asistente', 'feed'] },
 ];
 
 export function createTopbar({ root, router, selectClient, openSearch, openNotifications }) {
@@ -149,20 +165,25 @@ export function createTopbar({ root, router, selectClient, openSearch, openNotif
     ? (rolBj === 'agente' || (rolBj && (store.getState().me || {}).solo_crm)
       ? DESKTOP_TABS.filter((t) => t.id === 'bandeja')
       : DESKTOP_TABS.filter((t) => (t.id === 'contenido' && clientSeesContenido) || (t.id === 'asistente' && clientSeesAsistente) || (t.id === 'bandeja' && rolBj === 'supervisor')))
-    : DESKTOP_TABS.filter((t) => (t.id !== 'pauta' && t.id !== 'administracion') || esAdmin);
+    : esCreador()
+      ? DESKTOP_TABS.filter((t) => t.id !== 'pauta' && t.id !== 'administracion')
+      : DESKTOP_TABS.filter((t) => ((t.id !== 'pauta' && t.id !== 'administracion') || esAdmin) && !['subir', 'programado', 'publicado', 'redes'].includes(t.id));
   const irA = (id) => {
     const { activeClientId } = store.getState();
     router.navigate(id, activeClientId ? { cliente: activeClientId } : {});
   };
   const visibleIds = new Set(visibleTabs.map((t) => t.id));
-  const etiqueta = (id) => (id === 'contenido' && !isClient ? T('Vista cliente', 'Client view')
+  const etiqueta = (id) => (id === 'plan' && esCreador() ? T('Calendario', 'Calendar')
+    : id === 'agencia' && esCreador() ? 'Feed'
+    : id === 'metricas' && esCreador() ? T('Resultados', 'Results')
+    : id === 'contenido' && !isClient ? T('Vista cliente', 'Client view')
     : id === 'meses' && !isClient ? T('Hoja del mes', 'Month sheet')
     : (DESKTOP_TABS.find((t) => t.id === id) || {}).label || id);
   // Cada grupo abierto se apunta aquí para poder cerrarlo desde fuera.
   const menus = [];
   const cerrarMenus = (menos) => menus.forEach((m) => { if (m !== menos) m.cerrar(); });
 
-  for (const g of (isClient ? DESKTOP_GRUPOS : DESKTOP_GRUPOS_AGENCIA)) {
+  for (const g of (isClient ? DESKTOP_GRUPOS : esCreador() ? DESKTOP_GRUPOS_CREADOR : DESKTOP_GRUPOS_AGENCIA)) {
     const dentro = g.items.filter((id) => visibleIds.has(id));
     if (!dentro.length) continue;
 

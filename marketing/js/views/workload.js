@@ -30,14 +30,14 @@
 import {
   api, el, clear,
   chip, statusBadge, avatar,
-} from '../api.js?v=202611301425';
-import { icon } from '../shell/icons.js?v=202611301425';
+} from '../api.js?v=202612010104';
+import { icon } from '../shell/icons.js?v=202612010104';
 import {
   toISO, parseISO, todayISO, addDays, addDaysISO, startOfWeek,
   fmtShort, MESES_CORTOS,
-} from '../lib/dates.js?v=202611301425';
-import { effortOf, DEFAULT_EFFORT } from '../lib/effort.js?v=202611301425';
-import { T } from '../shell/i18n.js?v=202611301425';
+} from '../lib/dates.js?v=202612010104';
+import { effortOf, DEFAULT_EFFORT } from '../lib/effort.js?v=202612010104';
+import { T } from '../shell/i18n.js?v=202612010104';
 
 const WEEKS_VISIBLE = 4;
 const SIN_KEY = '__sin_asignar__';

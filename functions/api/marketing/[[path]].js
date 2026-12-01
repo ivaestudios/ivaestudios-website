@@ -54,7 +54,7 @@ import { handleEstudios } from './_estudios.js';
 import { handleMonthlyReport } from './_enterprise.js';
 import { detectPlatform, resolveVideo, isAllowedMediaHost, suggestName, mediaHeadersFor, buscarPinterest, fotosDePin } from './_downloader.js';
 import { pedirMes } from './_mes-ia.js';
-import { leerEntregable, escribirCopy } from './_entregable-ia.js';
+import { leerEntregable, escribirCopy, escribirDescripcion } from './_entregable-ia.js';
 import { publicarEnInstagram, ahoraCancun, estadoContenedor, publicarContenedorExistente } from './_publicador.js';
 import { handleFbLogin, handleFbCallback, handleFbPick, handleFbMetrics, handleFbDisconnect, publicarEnFacebook } from './_facebook.js';
 import { handleAdsLogin, handleAdsCallback, handleAdsPick, handleAdsEstado, handleAdsCampanas, handleAdsRevisar, handleAdsBitacora, handleAdsAjustes, handleAdsOpciones, handleAdsCrear, handleAdsEncender, handleAdsApagar, handleAdsBorrar, handleAdsCreativo, handleAdsPost, guardarDiaAds, revisarPauta, revisarMarcasConAuto, handleAdsMarcas, handleAdsDesconectar } from './_ads.js';
@@ -6578,6 +6578,11 @@ async function route(request, env, authCtx) {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
     return handleUploadPortada(request, env, parts[1]);
   }
+  // "Escribir con IA" de la versión de creadores: 3 respuestas → descripción + 5 hashtags.
+  if (parts[0] === 'posts' && parts.length === 3 && parts[2] === 'ia-descripcion' && method === 'POST') {
+    if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    return handlePostIaDescripcion(request, env, session, parts[1]);
+  }
   // La IA lee el video de una pieza que ya existe y reescribe sus textos.
   if (parts[0] === 'posts' && parts.length === 3 && parts[2] === 'ia-desde-video' && method === 'POST') {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
@@ -7979,6 +7984,51 @@ async function iaEscribirPieza(env, session, { postId, clientId, clientName, bri
     ia.error = ((e && e.message) || 'La IA no pudo leer el video.').slice(0, 300);
   }
   return ia;
+}
+
+// ESCRIBIR CON IA (versión de creadores, 1-dic-2026). El creador contesta tres
+// preguntas y la IA propone la descripción y 5 hashtags con la voz de sus
+// publicaciones. NO guarda nada: la persona decide si la usa (la hoja Publicar
+// la pone en su caja y se guarda al programar). Tope de 40 por hora por marca
+// para que un error o un abuso no se vuelva un gasto.
+async function handlePostIaDescripcion(request, env, session, postId) {
+  let b; try { b = await request.json(); } catch { return json({ error: 'JSON invalido' }, 400); }
+  const tema = String((b && b.tema) || '').replace(/\s+/g, ' ').trim().slice(0, 600);
+  const tono = ['cercano', 'profesional', 'divertido'].includes(b && b.tono) ? b.tono : 'cercano';
+  const meta = ['guardar', 'escribir', 'comprar', 'seguir'].includes(b && b.meta) ? b.meta : 'guardar';
+  if (tema.length < 3) return json({ error: 'Cuéntame en una frase de qué trata.' }, 400);
+  const veto = await vetarSiOfensivo(env, session, tema, 'ia_descripcion');
+  if (veto) return veto;
+  const p = await env.DB.prepare(
+    `SELECT p.id, p.client_id, p.title, p.content_type, c.name AS client_name, c.brief AS client_brief
+     FROM mkt_posts p JOIN mkt_clients c ON c.id = p.client_id
+     WHERE p.id = ? AND COALESCE(c.workspace_id, 'ivae') = ?`
+  ).bind(postId, wsDeSesion(session)).first();
+  if (!p) return json({ error: 'Pieza no encontrada' }, 404);
+  try {
+    const usadas = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM mkt_activity WHERE client_id = ? AND action = 'post.ia_descripcion' AND created_at > datetime('now', '-1 hour')"
+    ).bind(p.client_id).first();
+    if (usadas && Number(usadas.n) >= 40) return json({ error: 'Llegaste al tope de 40 descripciones con IA por hora. Intenta en un rato.' }, 429);
+  } catch { /* sin conteo: se sigue */ }
+  const voz = await env.DB.prepare(
+    `SELECT title, caption FROM mkt_posts
+     WHERE client_id = ? AND id != ? AND COALESCE(caption, '') != '' ORDER BY COALESCE(publish_date, created_at) DESC LIMIT 10`
+  ).bind(p.client_id, postId).all();
+  const ejemplos = (voz.results || []).map((x) =>
+    `· ${(x.title || '').slice(0, 60)} | ${(x.caption || '').replace(/\s+/g, ' ').slice(0, 260)}`
+  ).join('\n');
+  await logActivity(env, { client_id: p.client_id, post_id: postId, session, action: 'post.ia_descripcion', detail: `${tono} · ${meta}` });
+  try {
+    const r = await escribirDescripcion(env, {
+      marca: p.client_name, brief: String(p.client_brief || '').slice(0, 600), ejemplos,
+      titulo: p.title || '', tema, tono, meta, tipo: (p.content_type === 'foto' || p.content_type === 'post') ? 'foto' : 'video',
+    });
+    return json({ ok: true, caption: r.caption, hashtags: r.hashtags });
+  } catch (e) {
+    // 422 y no 5xx: Cloudflare pisa los 5xx con su propia página.
+    return json({ error: (e && e.message) || 'La IA no respondió. Intenta otra vez.' }, 422);
+  }
 }
 
 // PIEZA YA EN EL CALENDARIO → la IA lee su video (entregable vinculado, video

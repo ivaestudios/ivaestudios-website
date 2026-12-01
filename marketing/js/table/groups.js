@@ -15,10 +15,10 @@
 // Modulo sin estado propio: recibe prefs/posts del orquestador (table.js).
 // ============================================================================
 
-import { el, STATUSES, STATUS_ORDER, statusLabel } from '../api.js?v=202611301425';
-import { T } from '../shell/i18n.js?v=202611301425';
-import { fmtMonthYear, todayISO } from '../lib/dates.js?v=202611301425';
-import { sortValueOf } from './columns.js?v=202611301425';
+import { el, STATUSES, STATUS_ORDER, statusLabel } from '../api.js?v=202612010104';
+import { T } from '../shell/i18n.js?v=202612010104';
+import { fmtMonthYear, todayISO } from '../lib/dates.js?v=202612010104';
+import { sortValueOf } from './columns.js?v=202612010104';
 
 export const SIN_FECHA_KEY = 'sin-fecha';
 export const OTHERS_KEY = 'otros';

@@ -230,3 +230,129 @@ export async function escribirCopy(env, { marca, brief, ejemplos, tipo, titulo, 
   }
   throw ultimo || new Error('La IA no respondió.');
 }
+
+// ── ESCRIBIR CON IA (versión de creadores, 1-dic-2026) ───────────────────────
+// Tres respuestas del creador (de qué trata, qué tono, qué quiere que haga
+// quien lo vea) → la descripción lista para publicar y EXACTAMENTE 5 hashtags.
+// No lee el video: quien lo grabó ya sabe de qué trata y lo dice en una frase.
+// Modelo vigente con salida en JSON fijo (structured outputs) y respaldo
+// automático del servidor si el modelo declina ("fallbacks": "default").
+const MODELO_DESCRIPCION = 'claude-opus-5-5';
+const ESQUEMA_DESCRIPCION = {
+  type: 'object',
+  properties: {
+    caption: { type: 'string', description: 'La descripción final, SIN hashtags dentro.' },
+    hashtags: { type: 'array', items: { type: 'string' }, description: 'Exactamente 5 hashtags, cada uno empieza con # y no lleva espacios.' },
+  },
+  required: ['caption', 'hashtags'],
+  additionalProperties: false,
+};
+const TONO_DESCRIPCION = {
+  cercano: 'cercano y cálido, como si le hablaras a una amiga',
+  profesional: 'profesional y claro, con autoridad pero sin sonar rígido',
+  divertido: 'divertido y ligero, con humor natural, sin forzar chistes',
+};
+const META_DESCRIPCION = {
+  guardar: 'que lo GUARDEN para después: el cierre invita a guardarlo',
+  escribir: 'que le ESCRIBAN por mensaje directo: la invitación al DM va después de plantear el valor ("y si quieres X, escríbeme")',
+  comprar: 'que COMPREN o agenden: cierre claro hacia la compra, sin presión ni urgencia falsa',
+  seguir: 'que lo SIGAN para ver más contenido así',
+};
+
+function sistemaDescripcion(marca) {
+  return `Escribes la descripción (caption) de una publicación de redes para "${marca}", un creador de contenido. El creador ya grabó la pieza y te cuenta en una frase de qué trata. Tu trabajo: la descripción final y 5 hashtags, con SU voz (si te paso sus publicaciones, imita su tono, vocabulario y forma; no la de una agencia).
+
+REGLAS DURAS:
+- Español mexicano natural (o el idioma de sus publicaciones, si son de otro idioma). PROHIBIDOS los clichés de IA: "desbloquea", "eleva tu", "sumérgete", "descubre el poder", "no te pierdas", "en el mundo de", cohetes en exceso.
+- PROHIBIDO el guion largo (—) y el punto y coma: usa punto, coma o dos puntos.
+- No inventes datos que el creador no dio: cifras, nombres, precios, resultados, testimonios, lugares.
+- La PRIMERA línea dice de qué trata con las palabras que la gente busca (Instagram y Google leen la descripción). Nada de "mira esto" ni adivinanzas.
+- Corta: de 2 a 5 líneas breves, máximo unos 500 caracteres. 1 a 3 emojis en total, bien puestos, o ninguno si el tono es profesional.
+- El cierre cumple lo que el creador quiere que haga quien lo vea. JAMÁS pidas comentarios ni "comenta la palabra".
+- La descripción NO lleva hashtags dentro.
+- Hashtags: EXACTAMENTE 5, los que la gente de verdad busca para ESTE tema: 2 del tema, 2 del nicho o del público, 1 más específico (local o de la marca si aplica). Sin acentos ni espacios.`;
+}
+
+function usuarioDescripcion({ brief, ejemplos, titulo, tema, tono, meta, tipo }) {
+  const partes = [];
+  partes.push(`ES UN ${tipo === 'foto' ? 'POST DE FOTO' : 'VIDEO (reel)'}${titulo ? ` · título interno: "${titulo}"` : ''}.`);
+  partes.push(`DE QUÉ TRATA (palabras del creador): ${tema}`);
+  partes.push(`TONO: ${TONO_DESCRIPCION[tono] || TONO_DESCRIPCION.cercano}.`);
+  partes.push(`QUÉ QUIERE QUE HAGA QUIEN LO VEA: ${META_DESCRIPCION[meta] || META_DESCRIPCION.guardar}.`);
+  if (brief) partes.push(`SOBRE LA MARCA: ${brief}`);
+  partes.push(`SUS PUBLICACIONES RECIENTES (título | descripción), para imitar su voz:\n${ejemplos || '(creador nuevo, sin publicaciones previas: usa un tono natural y cercano)'}`);
+  return partes.join('\n\n');
+}
+
+function limpiarHashtags(lista) {
+  const vistos = new Set();
+  const out = [];
+  for (const h of (Array.isArray(lista) ? lista : [])) {
+    const limpio = String(h || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/^#+/, '').replace(/[^\p{L}\p{N}_]/gu, '');
+    if (limpio.length < 2) continue;
+    const k = limpio.toLowerCase();
+    if (vistos.has(k)) continue;
+    vistos.add(k);
+    out.push('#' + limpio);
+    if (out.length === 5) break;
+  }
+  return out;
+}
+
+/**
+ * Escribe la descripción y 5 hashtags. Devuelve { caption, hashtags: [..] }.
+ * Lanza Error con un mensaje para la persona si algo sale mal.
+ */
+export async function escribirDescripcion(env, { marca, brief, ejemplos, titulo, tema, tono, meta, tipo }) {
+  if (!env.ANTHROPIC_API_KEY) throw new Error('Falta la llave de Claude (ANTHROPIC_API_KEY) en este proyecto.');
+  const cuerpo = {
+    model: MODELO_DESCRIPCION,
+    max_tokens: 8000,
+    system: sistemaDescripcion(marca),
+    messages: [{ role: 'user', content: usuarioDescripcion({ brief, ejemplos, titulo, tema, tono, meta, tipo }) }],
+    // Tarea corta: esfuerzo bajo = respuesta rápida. El JSON sale validado.
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: ESQUEMA_DESCRIPCION } },
+    fallbacks: 'default',
+  };
+  let ultimo = null;
+  for (let intento = 0; intento < 2; intento++) {
+    if (intento) await new Promise((r) => setTimeout(r, 1200));
+    let res, data;
+    try {
+      res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'x-api-key': env.ANTHROPIC_API_KEY,
+          'anthropic-version': '2023-06-01',
+          'anthropic-beta': 'server-side-fallback-2026-07-01',
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify(cuerpo),
+        signal: AbortSignal.timeout(90000),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (e) { ultimo = new Error('No se pudo hablar con la IA: ' + ((e && e.message) || 'sin respuesta')); continue; }
+    if (!res.ok) {
+      ultimo = new Error('La IA respondió ' + res.status + ': ' + ((data.error && data.error.message) || ''));
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) break;   // no se arregla reintentando
+      continue;
+    }
+    if (data.stop_reason === 'refusal') throw new Error('La IA no pudo escribir sobre ese tema. Cuéntalo con otras palabras e intenta otra vez.');
+    if (data.stop_reason === 'max_tokens') { ultimo = new Error('La IA se quedó a medias. Intenta otra vez.'); continue; }
+    const bloque = (data.content || []).find((c) => c.type === 'text' && c.text);
+    let t = null;
+    try { t = bloque ? JSON.parse(bloque.text) : null; } catch { t = null; }
+    if (!t || !t.caption) { ultimo = new Error('La IA no entregó la descripción.'); continue; }
+    const caption = String(t.caption)
+      .replace(/—/g, ',').replace(/;/g, ',')
+      .replace(/#[\p{L}\p{N}_]+/gu, '')          // los hashtags van aparte
+      .replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n')
+      .trim()
+      .slice(0, 2000);
+    const hashtags = limpiarHashtags(t.hashtags);
+    if (!caption) { ultimo = new Error('La IA no entregó la descripción.'); continue; }
+    return { caption, hashtags };
+  }
+  throw ultimo || new Error('La IA no respondió.');
+}
