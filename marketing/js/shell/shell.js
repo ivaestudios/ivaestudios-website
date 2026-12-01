@@ -457,6 +457,27 @@ function installVersionWatch() {
   window.addEventListener('focus', check);
 }
 
+// ── Volver a la app = estado fresco de las marcas (1-dic-2026) ──────────────
+// Israel: "cuando alguien se conecta y vuelve a la página no aparece conectado
+// desde la app, tengo que cerrar la app". En la app del teléfono, Conectar abre
+// Instagram o Facebook FUERA de la app (Safari o la app de la red) y al regresar
+// la app seguía con la lista de antes. Ahora, al volver (pestaña o app visible,
+// foco, o página restaurada con Atrás) se vuelve a pedir; como mucho cada 4 s.
+function installClientsRefresh() {
+  let ultimo = 0;
+  const refrescar = () => {
+    if (document.visibilityState !== 'visible') return;
+    if (!store.getState().me) return;
+    const ahora = Date.now();
+    if (ahora - ultimo < 4000) return;
+    ultimo = ahora;
+    store.refreshClientsIfChanged();
+  };
+  document.addEventListener('visibilitychange', refrescar);
+  window.addEventListener('focus', refrescar);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { ultimo = 0; refrescar(); } });
+}
+
 // ── "Actualiza la app de la tienda" ─────────────────────────────────────────
 // installVersionWatch (arriba) resuelve el codigo WEB: una recarga y listo.
 // Esto avisa de lo OTRO: el envoltorio nativo de la App Store, que solo cambia
@@ -827,6 +848,7 @@ export async function boot() {
   installAuthInterceptor();
   installOnlineOffline();
   installVersionWatch();
+  installClientsRefresh();
   installStoreUpdateWatch().catch(() => { /* el aviso es un extra: nunca tumba el arranque */ });
   installVerifyBanner(me);
   consumeVerifiedParam();

@@ -141,6 +141,25 @@ export async function refreshClientCounts() {
   } catch { /* best-effort */ }
 }
 
+// Al VOLVER a la app (1-dic-2026): la lista de marcas se pide otra vez y solo
+// se guarda si algo cambió, para no repintar las vistas por nada. Así una red
+// conectada FUERA de la app (Safari, la app de Instagram, otro teléfono) se ve
+// sin tener que cerrar la app. Una sola petición a la vez.
+let refrescoMarcas = null;
+export function refreshClientsIfChanged() {
+  if (refrescoMarcas) return refrescoMarcas;
+  refrescoMarcas = api.get('/clients')
+    .then((clients) => {
+      if (!Array.isArray(clients)) return false;
+      if (JSON.stringify(clients) === JSON.stringify(state.clients || [])) return false;
+      set({ clients });
+      return true;
+    })
+    .catch(() => false)
+    .finally(() => { refrescoMarcas = null; });
+  return refrescoMarcas;
+}
+
 // ── ACCIONES CANONICAS ───────────────────────────────────────────────────────
 
 /**

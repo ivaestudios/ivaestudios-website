@@ -20,6 +20,8 @@ const VIEW_ID = 'conexiones';
 let ctx = null;
 let rootEl = null;
 let unsubs = [];
+let reloj = 0;
+let redesAntes = null;   // id de marca -> redes conectadas (para avisar las nuevas)
 
 const INVITACION = () => T(
   'Te llegó una notificación de Facebook que dice "Vianey Dm solicitó acceso a tu página". Es de nuestra agencia, para publicarte también en Facebook en automático. Solo pícale Aprobar porfa 🙏 (La encuentras en la campanita de Facebook o en Business Suite → Configuración → Solicitudes.)',
@@ -501,6 +503,42 @@ function render() {
   rootEl.appendChild(grid);
 }
 
+// ── Ver la conexión en cuanto pasa (1-dic-2026) ──────────────────────────────
+// La red se conecta FUERA de esta pantalla (Safari, la app de la red o el
+// teléfono del cliente con su enlace). El shell vuelve a pedir las marcas al
+// regresar a la app; aquí además se revisa cada 20 s mientras la vista está a
+// la vista, y se avisa qué quedó conectado.
+const REDES_K = ['ig', 'fb', 'yt', 'tt', 'li', 'pin'];
+function redesDe(clients) {
+  const m = new Map();
+  for (const c of clients || []) {
+    m.set(c.id, {
+      nombre: c.name,
+      ig: !!c.ig_username, fb: !!c.fb_page_name, yt: !!c.yt_channel_title, tt: !!c.tt_username,
+      li: !!(c.li_org_name || c.li_person_name), pin: !!c.pin_username,
+    });
+  }
+  return m;
+}
+function avisarNuevas() {
+  if (!ctx) return;
+  const ahora = redesDe(ctx.store.getState().clients);
+  if (redesAntes) {
+    const nuevas = [];
+    for (const [id, r] of ahora) {
+      const a = redesAntes.get(id);
+      if (!a) continue;
+      for (const k of REDES_K) if (r[k] && !a[k]) nuevas.push(T(`${NOMBRE_RED[k]} de ${r.nombre}`, `${NOMBRE_RED[k]} for ${r.nombre}`));
+    }
+    if (nuevas.length) {
+      toast(nuevas.length === 1
+        ? T(`Listo: ${nuevas[0]} ya quedó conectado.`, `Done: ${nuevas[0]} is now connected.`)
+        : T(`Listo, ya quedaron conectados: ${nuevas.join(', ')}.`, `Done, now connected: ${nuevas.join(', ')}.`), 'success', 6000);
+    }
+  }
+  redesAntes = ahora;
+}
+
 function ensureCss() {
   const has = [...document.querySelectorAll('link[rel="stylesheet"]')]
     .some((l) => (l.getAttribute('href') || '').includes('/marketing/css/conexiones.css'));
@@ -518,13 +556,23 @@ export default {
     ensureCss();
     rootEl = el('div', { class: 'cx-root' });
     host.appendChild(rootEl);
-    unsubs.push(ctx.store.subscribe(['clients'], render));
+    redesAntes = redesDe(ctx.store.getState().clients);
+    unsubs.push(ctx.store.subscribe(['clients'], () => { avisarNuevas(); render(); }));
     render();
     if (esAdmin()) cargarIA();
+    // Al entrar se pide fresco (pudo conectarse mientras estaba en otra vista)
+    // y luego cada 20 s solo si la pantalla está a la vista.
+    if (ctx.store.refreshClientsIfChanged) {
+      ctx.store.refreshClientsIfChanged();
+      reloj = setInterval(() => {
+        if (ctx && document.visibilityState === 'visible') ctx.store.refreshClientsIfChanged();
+      }, 20000);
+    }
   },
   unmount() {
     for (const u of unsubs) { try { u(); } catch { /* noop */ } }
     unsubs = [];
+    clearInterval(reloj); reloj = 0; redesAntes = null;
     rootEl = null; ctx = null;
     iaEstado = null; iaVer = false;
   },
