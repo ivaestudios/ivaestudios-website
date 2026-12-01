@@ -104,6 +104,19 @@ section { padding: 60px 0; border-top: 1px solid var(--line); }
 .price-card li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border: 1px solid var(--gold); }
 .terms { margin-top: 34px; display: grid; gap: 24px; }
 .terms p { font-size: 15px; margin-top: 6px; }
+.sum { margin-top: 6px; }
+.sum div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0 11px; border-bottom: 1px solid var(--line); }
+.sum dt { font-size: 15px; }
+.sum dd { font-family: var(--serif); font-size: 23px; line-height: 1.2; color: var(--navy); white-space: nowrap; }
+.sum .save { border-bottom-color: var(--navy); }
+.sum .save dd { color: var(--gold-text); }
+.sum .grand { border-bottom: none; padding-top: 14px; flex-wrap: wrap; row-gap: 4px; }
+.sum .grand dt { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; font-weight: 400; color: var(--navy); white-space: nowrap; }
+.sum .grand dd { font-size: clamp(24px, 7.6vw, 30px); }
+@media (max-width: 389px) {
+  .price-card .dot { display: none; }
+  .price-card .days { display: block; margin-top: 8px; }
+}
 .note { margin-top: 30px; font-size: 14px; }
 .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 14px 18px; border: 1px solid var(--navy); color: var(--navy); background: transparent; text-decoration: none; font-weight: 400; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-align: center; transition: background .2s, color .2s; }
 .btn small { font-size: 10px; letter-spacing: .12em; color: var(--slate); text-transform: none; white-space: nowrap; }
@@ -175,7 +188,7 @@ footer p { margin-top: 18px; font-size: 13px; }
         <div><dt>Dates</dt><dd>March 8 and 9, 2027</dd></div>
         <div><dt>Coverage</dt><dd>4 events, 17 hours</dd></div>
         <div><dt>Team</dt><dd>2 photographers, 2 filmmakers and a content creator</dd></div>
-        <div><dt>Investment</dt><dd>$29,500 USD</dd></div>
+        <div><dt>Investment</dt><dd>$23,600 USD</dd></div>
       </dl>
     </div>
   </div>
@@ -239,9 +252,9 @@ footer p { margin-top: 18px; font-size: 13px; }
       <h2>Personalized proposal</h2>
       <div class="invest">
         <div class="price-card">
-          <span class="eyebrow">Kanika &amp; Akshay · two days</span>
-          <div class="price">$29,500</div>
-          <div class="price-note">USD · photo and video, both days</div>
+          <span class="eyebrow">Kanika &amp; Akshay<span class="dot"> · </span><span class="days">two days</span></span>
+          <div class="price">$23,600</div>
+          <div class="price-note">USD · photo and video, both&nbsp;days</div>
           <div class="rule"></div>
           <ul>
             <li>17 hours across the Haldi, the Welcome Party, the ceremony and the reception</li>
@@ -253,13 +266,20 @@ footer p { margin-top: 18px; font-size: 13px; }
           </ul>
         </div>
         <div class="terms">
-          <div><span class="eyebrow">Booking &amp; payment</span><p>A 30% retainer of $8,850 holds March 8 and 9 exclusively for you. The balance of $20,650 is due 30 days before the wedding. Payments by card, bank transfer or cash in USD or MXN.</p></div>
+          <div><span class="eyebrow">Investment summary</span>
+            <dl class="sum">
+              <div><dt>Photo and video, both days</dt><dd>$29,500</dd></div>
+              <div class="save"><dt>Eventrics partnership savings</dt><dd>&minus;$5,900</dd></div>
+              <div class="grand"><dt>Your investment</dt><dd>$23,600 USD</dd></div>
+            </dl>
+          </div>
+          <div><span class="eyebrow">Booking &amp; payment</span><p>A 30% retainer of $7,080 holds March 8 and 9 exclusively for you. The balance of $16,520 is due 30 days before the wedding. Payments by card, bank transfer or cash in USD or MXN.</p></div>
           <div><span class="eyebrow">Travel</span><p>We are based in Cancún, so there are no travel or lodging fees for our team.</p></div>
           <div><span class="eyebrow">Venue fees</span><p>If The St. Regis applies an outside vendor fee, it is set and billed by the resort. We confirm the policy with Eventrics before you book.</p></div>
         </div>
       </div>
       <p class="note">This proposal was prepared for Kanika and Akshay, and we will gladly adjust it with you on our call.</p>
-      <div class="pdf"><a class="btn stack" href="IVAE-Proposal-Kanika-and-Akshay.pdf" download>Download the proposal <small>PDF, 2 MB</small></a></div>
+      <div class="pdf"><a class="btn stack" href="IVAE-Proposal-Kanika-and-Akshay-Revised.pdf" download>Download the proposal <small>PDF, 2 MB</small></a></div>
     </div>
   </section>
 
