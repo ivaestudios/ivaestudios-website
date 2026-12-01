@@ -532,6 +532,13 @@ async function subir(t, it, ganchos) {
 // listas (lib/laminas.js). Si algo falla el carrusel YA quedó unido: solo se
 // avisa en su renglón, con "Preparar para publicar" para volver a intentarlo.
 async function prepararPublicable(t, it) {
+  // Nunca tumba la subida: el carrusel ya quedó unido pase lo que pase aquí.
+  try { await prepararPublicableYa(t, it); } catch (e) {
+    it.publicable = { estado: 'error', error: (e && e.message) || T('No se pudieron preparar.', 'They could not be prepared.') };
+    avisar(t);
+  }
+}
+async function prepararPublicableYa(t, it) {
   if (it.tipo !== 'carrusel' || !it.postId) return;
   const entregableId = it.origen === 'suelto' ? it.entregableId : it.entregableCreado;
   if (!entregableId) return;
