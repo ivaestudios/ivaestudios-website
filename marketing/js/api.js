@@ -13,7 +13,24 @@ const BASE = '/api/marketing';
 const TIMEOUT = 30000; // 30s
 const DLOC = isEN ? 'en-US' : 'es-MX'; // locale de fechas según idioma
 
-async function request(path, { method = 'GET', body, headers, timeout } = {}) {
+// Un GET que falla por el SERVIDOR (5xx) o por la RED se repite UNA vez antes
+// de rendirse (1-dic-2026). Cazado en la revisión en vivo: el Feed pide las
+// imágenes de muchas piezas a la vez y un 500 pasajero del servidor dejaba esa
+// celda vacía hasta recargar. Solo lecturas (repetirlas no cambia nada), nunca
+// un guardado, y nunca si el problema fue que tardó demasiado.
+async function request(path, opts = {}) {
+  const metodo = String((opts && opts.method) || 'GET').toUpperCase();
+  try {
+    return await requestUnaVez(path, opts);
+  } catch (err) {
+    const pasajero = metodo === 'GET' && err && !err.esTiempo && (err.esRed || err.status >= 500);
+    if (!pasajero) throw err;
+    await new Promise((r) => setTimeout(r, 600 + Math.floor(Math.random() * 400)));
+    return requestUnaVez(path, opts);
+  }
+}
+
+async function requestUnaVez(path, { method = 'GET', body, headers, timeout } = {}) {
   const controller = new AbortController();
   // `timeout` por llamada: ensamblar un video de varios GB (multipart/complete)
   // tarda MUCHO mas de 30s y abortarlo hacia que se resubiera entero aunque el
@@ -36,9 +53,13 @@ async function request(path, { method = 'GET', body, headers, timeout } = {}) {
   } catch (err) {
     clearTimeout(timer);
     if (err && err.name === 'AbortError') {
-      throw new Error(T('La solicitud tardó demasiado. Inténtalo de nuevo.', 'The request took too long. Try again.'));
+      const e = new Error(T('La solicitud tardó demasiado. Inténtalo de nuevo.', 'The request took too long. Try again.'));
+      e.esTiempo = true;
+      throw e;
     }
-    throw new Error(T('Error de conexión. Revisa tu internet.', 'Connection error. Check your internet.'));
+    const e = new Error(T('Error de conexión. Revisa tu internet.', 'Connection error. Check your internet.'));
+    e.esRed = true;
+    throw e;
   }
   clearTimeout(timer);
 
