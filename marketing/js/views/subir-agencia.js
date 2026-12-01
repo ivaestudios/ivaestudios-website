@@ -44,6 +44,8 @@ import { leerVideo, leerVideoUrl, fotosDeImagenes, fotosDeTira } from '../lib/si
 const motorCarrusel = () => import('./entregables.js?v=202612011820');
 // El cortador de tiras de VIDEO (mide láminas, partes y huecos; corta con WebCodecs).
 const motorVideo = () => import('../lib/cortador-video.js?v=202612011820');
+// Las láminas PUBLICABLES del carrusel unido (lo que el reloj sube a Instagram y Facebook).
+const motorLaminas = () => import('../lib/laminas.js?v=202612011820');
 const EXT_IMAGEN = ['png', 'jpg', 'jpeg', 'webp', 'heic', 'heif'];
 const esImagen = (f) => (f && typeof f.type === 'string' && f.type.startsWith('image/')) || EXT_IMAGEN.includes(fileExt(f && f.name));
 
@@ -162,7 +164,12 @@ function ordenarSueltos(t, ganchos, solo = null) {
   for (const s of (t.sueltos || [])) {
     if (yaEnFila.has(s.id) || (solo && s.id !== solo)) continue;
     if (s.tipo === 'video' && !s.tiene_video) continue;
-    t.items.push(nuevoItem({ tipo: s.tipo, origen: 'suelto', entregableId: s.id, nombre: s.titulo || (s.tipo === 'carrusel' ? T('Carrusel sin nombre', 'Untitled carousel') : T('Video sin nombre', 'Untitled video')) }));
+    t.items.push(nuevoItem({
+      tipo: s.tipo, origen: 'suelto', entregableId: s.id,
+      nombre: s.titulo || (s.tipo === 'carrusel' ? T('Carrusel sin nombre', 'Untitled carousel') : T('Video sin nombre', 'Untitled video')),
+      // Para dejar listas sus láminas al unirlo: MP4 por lámina, tira o video entero.
+      laminasMp4: Number(s.laminas) || 0, tieneTira: !!s.tiene_tira, sueltoConVideo: !!s.tiene_video,
+    }));
   }
   avisar(t);
   procesar(t, ganchos);
@@ -441,6 +448,9 @@ async function subirCarruselVideo(t, it) {
     toast(T('Las láminas quedaron, pero la tira de cuadros no se pudo guardar.', 'The slides are in, but the frame strip could not be saved.'), 'info', 8000);
   }
   await api.post('/sincronizar/vincular', { entregable_id: creado.id, post_id: it.postId });
+  // Los MP4 recién cortados se quedan a la mano para sacar el cuadro de cada
+  // lámina publicable sin volver a bajarlos (se sueltan al terminar).
+  it.mp4s = laminas ? laminas.map((l) => l.blob) : null;
   soltarVideos(it);
 }
 
@@ -485,12 +495,15 @@ async function subir(t, it, ganchos) {
     if (it.origen === 'suelto') {
       await api.post('/sincronizar/vincular', { entregable_id: it.entregableId, post_id: it.postId });
       if (t.sueltos) t.sueltos = t.sueltos.filter((s) => s.id !== it.entregableId);
+      if (it.tipo === 'carrusel') await prepararPublicable(t, it);
       if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: true });
     } else if (it.tipo === 'carrusel' && it.video) {
       await subirCarruselVideo(t, it);
+      await prepararPublicable(t, it);
       if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: true });
     } else if (it.tipo === 'carrusel') {
       await subirCarrusel(t, it);
+      await prepararPublicable(t, it);
       if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: true });
     } else {
       const base = it.destino.tipo === 'entregable'
@@ -511,6 +524,58 @@ async function subir(t, it, ganchos) {
   avisar(t);
   // Ya no queda nada trabajando: se refresca el mes (números y qué falta) desde el servidor.
   if (!t.items.some(ocupado)) cargarPiezas(t);
+}
+
+// LÁMINAS PARA PUBLICAR (1-dic-2026). El reloj solo publica las láminas que la
+// pieza tiene en su almacén (marketing/carrusel/<pieza>/N.jpg); el carrusel que
+// se sube aquí queda como entregable. Al unirlo se cortan sus láminas y se dejan
+// listas (lib/laminas.js). Si algo falla el carrusel YA quedó unido: solo se
+// avisa en su renglón, con "Preparar para publicar" para volver a intentarlo.
+async function prepararPublicable(t, it) {
+  if (it.tipo !== 'carrusel' || !it.postId) return;
+  const entregableId = it.origen === 'suelto' ? it.entregableId : it.entregableCreado;
+  if (!entregableId) return;
+  const motor = await motorCarrusel();
+  let fuente = null;
+  if (it.origen === 'suelto') {
+    if (it.laminasMp4 > 0) fuente = { videos: it.laminasMp4 };
+    else if (it.sueltoConVideo) {
+      it.publicable = { estado: 'no', razon: T('Este carrusel de video se subió entero, sin cortar en láminas: para publicarlo desde la app hay que subirlo de nuevo aquí.', 'This video carousel was uploaded whole, not cut into slides: upload it again here to publish it from the app.') };
+    } else if (it.tieneTira) fuente = { tira: `/api/marketing/deliverables/${encodeURIComponent(entregableId)}/poster`, numSlides: motor.numSlidesDeTira };
+    else it.publicable = { estado: 'no', razon: T('Este carrusel no tiene su tira (solo un enlace): para publicarlo desde la app hay que subirlo aquí.', 'This carousel has no strip (only a link): upload it here to publish it from the app.') };
+  } else if (it.video) {
+    if (it.sinCorte || !it.mp4s || !it.mp4s.length) {
+      it.publicable = { estado: 'no', razon: T('Este navegador no pudo cortar el video en láminas: para publicarlo desde la app, súbelo desde Chrome.', 'This browser could not cut the video into slides: upload it from Chrome to publish it from the app.') };
+    } else fuente = { videos: it.mp4s.length, blobs: it.mp4s };
+  } else if (it.tiras && it.tiras[0]) {
+    fuente = { tira: it.tiras[0], numSlides: motor.numSlidesDeTira };
+  }
+  if (!fuente) { avisar(t); return; }
+  it.publicable = { estado: 'preparando', pct: 0 };
+  avisar(t);
+  try {
+    const { prepararLaminas } = await motorLaminas();
+    const r = await prepararLaminas({
+      postId: it.postId, entregableId, ...fuente,
+      onProgress: (p) => { if (it.publicable && it.publicable.estado === 'preparando') { it.publicable.pct = p; avisar(t); } },
+    });
+    it.publicable = { estado: 'listo', ...r };
+    it.mp4s = null;
+  } catch (e) {
+    it.publicable = { estado: 'error', error: (e && e.message) || T('No se pudieron preparar.', 'They could not be prepared.') };
+  }
+  avisar(t);
+}
+function textoPublicable(p) {
+  if (p.estado === 'listo') {
+    let s = T(`Listo para publicar: ${p.laminas} ${p.laminas === 1 ? 'lámina' : 'láminas'}.`, `Ready to publish: ${p.laminas} slide${p.laminas === 1 ? '' : 's'}.`);
+    if (p.total > p.laminas) s += T(` Instagram publica hasta 10: van las primeras 10 de ${p.total}.`, ` Instagram publishes up to 10: the first 10 of ${p.total} go.`);
+    if (p.recorto) s += T(' Instagram no acepta láminas más altas que 4:5: se recortaron un poco arriba y abajo.', ' Instagram does not accept slides taller than 4:5: they were trimmed a little at the top and bottom.');
+    return s;
+  }
+  if (p.estado === 'error') return T(`Se unió, pero sus láminas para publicar no quedaron: ${p.error}`, `Joined, but its slides for publishing are not ready: ${p.error}`);
+  if (p.estado === 'no') return p.razon || '';
+  return '';
 }
 
 function progreso(t, it, pct) {
@@ -544,6 +609,9 @@ async function deshacer(t, it, ganchos, boton) {
     }
     if (nueva) await store.removePost(it.postId);
     if (ganchos && ganchos.alCambiar) ganchos.alCambiar({ postId: it.postId, entregable: it.origen === 'suelto' || it.tipo === 'carrusel' });
+    // Sus láminas publicables las quita el servidor al soltar o borrar el carrusel.
+    it.publicable = null;
+    it.mp4s = null;
     it.estado = 'deshecho';
     soltarVideos(it);
     avisar(t);
@@ -705,6 +773,8 @@ function aviso(t) {
   if (sinTexto) renglones.push(linea('error', T(`${sinTexto} ${sinTexto === 1 ? 'pieza nueva quedó' : 'piezas nuevas quedaron'} sin texto: toca "Escribir el texto".`, `${sinTexto} new piece(s) have no text yet: tap "Write the text".`)));
   if (preguntas.length) renglones.push(linea('duda', T(`${preguntas.length} por confirmar: dime de qué pieza ${preguntas.length === 1 ? 'es' : 'son'}`, `${preguntas.length} to confirm: tell me which piece`)));
   if (errores.length) renglones.push(linea('error', T(`${errores.length} no se ${errores.length === 1 ? 'pudo' : 'pudieron'} subir`, `${errores.length} could not be uploaded`)));
+  const sinLaminas = vivos.filter((x) => x.estado === 'listo' && x.publicable && x.publicable.estado === 'error').length;
+  if (sinLaminas) renglones.push(linea('error', T(`${sinLaminas} ${sinLaminas === 1 ? 'carrusel se unió pero no quedó listo' : 'carruseles se unieron pero no quedaron listos'} para publicar: toca "Preparar para publicar".`, `${sinLaminas} carousel(s) joined but are not ready to publish: tap "Prepare to publish".`)));
   const caja = el('section', { class: `sa-aviso${trabajando ? ' is-trabajando' : ''}`, role: 'status', 'aria-live': 'polite' }, [
     el('b', { class: 'sa-aviso__t' }, [trabajando ? el('span', { class: 'spinner', 'aria-hidden': 'true' }) : icon(preguntas.length ? 'info' : 'check', 18), titulo]),
     ...renglones,
@@ -746,6 +816,7 @@ function textoEstado(it, r) {
     case 'creando': return T('Es nuevo: escribiendo su guion y descripción…', 'New: writing its script and caption…');
     case 'en-cola': return T('Esperando su turno…', 'Waiting its turn…');
     case 'subiendo':
+      if (it.publicable && it.publicable.estado === 'preparando') return T(`Preparando las láminas para publicar · ${it.publicable.pct || 0} %`, `Preparing the slides to publish · ${it.publicable.pct || 0}%`);
       if (it.origen === 'suelto') return T('Uniendo a su pieza…', 'Joining its piece…');
       if (carr && it.video) return T(`Cortando y subiendo las láminas · ${it.pct} %`, `Cutting and uploading the slides · ${it.pct}%`);
       return carr ? T('Subiendo el carrusel…', 'Uploading the carousel…') : T(`Subiendo · ${it.pct} %`, `Uploading · ${it.pct}%`);
@@ -778,6 +849,10 @@ function fila(t, it, ganchos) {
   if (nueva && it.texto === 'escribiendo') kids.push(el('span', { class: 'sa-nota', text: T('La IA no alcanzó a la primera: escribiendo su guion, copy y hashtags otra vez…', 'The AI missed the first time: writing its script, caption and hashtags again…') }));
   else if (nueva && it.texto === 'fallo') kids.push(el('span', { class: 'sa-nota', text: T(`La IA no pudo escribir el texto (${it.iaError || 'sin respuesta'}).`, `The AI could not write the text (${it.iaError || 'no answer'}).`) }));
   else if (it.estado === 'listo' && nueva && it.iaError && it.texto !== 'listo') kids.push(el('span', { class: 'sa-nota', text: T(`La IA no alcanzó a escribir el guion: quedó con lo que se dice o se lee. (${it.iaError})`, `AI could not write the script: it kept what is said or read. (${it.iaError})`) }));
+  // Las láminas para publicar del carrusel (listas, o por qué no).
+  const pub = it.tipo === 'carrusel' && it.publicable;
+  if (pub && pub.estado === 'preparando' && it.estado === 'listo') kids.push(el('span', { class: 'sa-nota', text: T(`Preparando las láminas para publicar · ${pub.pct || 0} %`, `Preparing the slides to publish · ${pub.pct || 0}%`) }));
+  else if (pub && pub.estado !== 'preparando') kids.push(el('span', { class: `sa-nota sa-pub is-${pub.estado}`, text: textoPublicable(pub) }));
 
   // Preguntar: las piezas parecidas, "Es nuevo" y cualquier otra del mes.
   if (it.estado === 'pregunta') {
@@ -829,6 +904,9 @@ function fila(t, it, ganchos) {
   if (nueva && it.texto === 'fallo') {
     acciones.push(el('button', { type: 'button', class: 'sa-btn', text: T('Escribir el texto', 'Write the text'), onclick: () => reintentarTexto(t, it, true) }));
   }
+  if (it.estado === 'listo' && pub && pub.estado === 'error') {
+    acciones.push(el('button', { type: 'button', class: 'sa-btn', text: T('Preparar para publicar', 'Prepare to publish'), onclick: () => prepararPublicable(t, it) }));
+  }
   if (it.estado === 'listo' && nueva) {
     acciones.push(el('a', { class: 'sa-btn', href: `#/post/${encodeURIComponent(it.postId)}`, text: T('Revisar', 'Review') }));
     if (!it.visible) acciones.push(el('button', { type: 'button', class: 'sa-btn', text: T('Mostrar al cliente', 'Show to client'), onclick: () => mostrarAlCliente(t, it) }));
@@ -852,6 +930,7 @@ function asegurarCss() {
 // Avisar antes de cerrar la pestaña con algo a medias.
 window.addEventListener('beforeunload', (e) => {
   for (const t of tandas.values()) {
-    if (t.items.some((x) => ['leyendo', 'reconociendo', 'creando', 'en-cola', 'subiendo'].includes(x.estado))) { e.preventDefault(); e.returnValue = ''; return; }
+    if (t.items.some((x) => ['leyendo', 'reconociendo', 'creando', 'en-cola', 'subiendo'].includes(x.estado)
+      || (x.publicable && x.publicable.estado === 'preparando'))) { e.preventDefault(); e.returnValue = ''; return; }
   }
 });

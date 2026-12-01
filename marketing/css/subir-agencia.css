@@ -42,6 +42,10 @@
 .sa-pendientes.is-solo { border-top: 0; padding: 4px 2px; }
 .sa-faltan { margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4; color: var(--text-dim); }
 .sa-nota { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-dim); }
+/* Láminas para publicar del carrusel: listas, falló o no se puede */
+.sa-pub.is-listo { color: var(--ok); }
+.sa-pub.is-error { color: var(--danger); }
+.sa-pub.is-no { color: color-mix(in srgb, var(--warn) 80%, var(--text)); }
 
 /* Cada video */
 .sa-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
