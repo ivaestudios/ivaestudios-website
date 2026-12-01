@@ -49,15 +49,18 @@ async function bitmapDe(fuente) {
 }
 
 // Encaja el rectángulo (en pixeles enteros) en lo que Instagram acepta,
-// recortando al centro lo que sobre.
+// recortando al centro lo que sobre. Solo se AVISA si el recorte se nota (más
+// del 1 %): en una tira 4:5 de 8000 px el ajuste es de un pixel.
 function encajar({ x, y, w, h }) {
   let recorto = false;
   if (w / h < RATIO_MIN) {
     const nh = Math.floor(w / RATIO_MIN);
-    y += Math.floor((h - nh) / 2); h = nh; recorto = true;
+    recorto = h - nh > h * 0.01;
+    y += Math.floor((h - nh) / 2); h = nh;
   } else if (w / h > RATIO_MAX) {
     const nw = Math.floor(h * RATIO_MAX);
-    x += Math.floor((w - nw) / 2); w = nw; recorto = true;
+    recorto = w - nw > w * 0.01;
+    x += Math.floor((w - nw) / 2); w = nw;
   }
   return { x, y, w, h, recorto };
 }
@@ -71,6 +74,9 @@ function aLamina(src, { x, y, w, h }) {
   ci.fillRect(0, 0, w, h);
   ci.drawImage(src, x, y, w, h, 0, 0, w, h);
   let alto = Math.round((ANCHO * h) / w);
+  // A un pixel o dos de un tamaño estándar (4:5 o cuadrado), se queda en el
+  // estándar: 1080×1349 sale de bordes entre pixeles, no del diseño.
+  for (const std of [1350, 1080]) if (Math.abs(alto - std) <= 3) alto = std;
   if (ANCHO / alto < RATIO_MIN) alto = Math.floor(ANCHO / RATIO_MIN);
   if (ANCHO / alto > RATIO_MAX) alto = Math.ceil(ANCHO / RATIO_MAX);
   const out = lienzo(ANCHO, alto);

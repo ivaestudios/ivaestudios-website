@@ -6928,9 +6928,18 @@ async function handleCopiarVideoLamina(request, env, postId) {
   if (n > (Number(d.slides_n) || 0)) return json({ error: `El carrusel no tiene la lámina ${n}.` }, 404);
   const o = await env.R2_BUCKET.get(dlvSlideKey(d.id, n));
   if (!o) return json({ error: `Falta el video de la lámina ${n}.` }, 404);
-  await env.R2_BUCKET.put(`marketing/carrusel/${post.id}/${n}.mp4`, o.body, {
-    httpMetadata: { contentType: 'video/mp4' }, customMetadata: { origen: d.id },
-  });
+  const destino = `marketing/carrusel/${post.id}/${n}.mp4`;
+  const meta = { httpMetadata: { contentType: 'video/mp4' }, customMetadata: { origen: d.id } };
+  try {
+    await env.R2_BUCKET.put(destino, o.body, meta);
+  } catch (e) {
+    // Respaldo: si el almacén no acepta el flujo directo, se copia en memoria
+    // (cada lámina pesa pocos MB).
+    console.error('[laminas] copia directa falló, se copia en memoria', e && e.message);
+    const o2 = await env.R2_BUCKET.get(dlvSlideKey(d.id, n));
+    if (!o2) return json({ error: `Falta el video de la lámina ${n}.` }, 404);
+    await env.R2_BUCKET.put(destino, await o2.arrayBuffer(), meta);
+  }
   return json({ ok: true, n, tipo: 'video' });
 }
 
