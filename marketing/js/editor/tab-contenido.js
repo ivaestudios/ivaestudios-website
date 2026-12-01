@@ -19,15 +19,15 @@ import {
   el, api,
   statusBadge, approvalBadge, chip,
   fmtDate, avatar, isClientRole,
-} from '../api.js?v=202612011202';
-import { pickFrom } from '../shell/sheet.js?v=202612011202';
-import * as store from '../shell/store.js?v=202612011202';
-import * as checklistService from '../services/checklist.js?v=202612011202';
-import { rowButton, rowSwitch, rowUrl, rowTextExpand, emptyValue } from './fields.js?v=202612011202';
-import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube, openYouTubeVideoSheet } from './canales.js?v=202612011202';
-import { applyChecklistTemplate, contentTypeLabel } from './templates.js?v=202612011202';
-import { T } from '../shell/i18n.js?v=202612011202';
-import { abrirPortada, llevaPortada, textoPortada, cssPortada, mismoOrigen } from '../lib/portada.js?v=202612011202';
+} from '../api.js?v=202612011145';
+import { pickFrom } from '../shell/sheet.js?v=202612011145';
+import * as store from '../shell/store.js?v=202612011145';
+import * as checklistService from '../services/checklist.js?v=202612011145';
+import { rowButton, rowSwitch, rowUrl, rowTextExpand, emptyValue } from './fields.js?v=202612011145';
+import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube, openYouTubeVideoSheet } from './canales.js?v=202612011145';
+import { applyChecklistTemplate, contentTypeLabel } from './templates.js?v=202612011145';
+import { T } from '../shell/i18n.js?v=202612011145';
+import { abrirPortada, llevaPortada, textoPortada, cssPortada, mismoOrigen } from '../lib/portada.js?v=202612011145';
 
 export function mount(host, ed) {
   const { ctx } = ed;
@@ -282,8 +282,8 @@ export function mount(host, ed) {
 
   // ── Portada del reel en Instagram (1-dic-2026) ───────────────────────────
   // Israel: "necesito poner portadas cuando se publique en Instagram". El
-  // publicador ya la mandaba (cover_url); faltaba dónde elegirla: un cuadro
-  // del video o una imagen subida (lib/portada.js).
+  // publicador ya la mandaba (cover_url); faltaba dónde ponerla: la FOTO de
+  // portada aparte o un cuadro del video (lib/portada.js).
   const portada = { url: null, cargada: false, pidiendo: false };
   const igApagado = (p) => p.also_instagram != null && Number(p.also_instagram) === 0;
   function cargarPortada() {
