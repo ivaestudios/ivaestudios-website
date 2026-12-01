@@ -19,14 +19,14 @@ import {
   el,
   statusBadge, approvalBadge, chip,
   fmtDate, avatar, isClientRole,
-} from '../api.js?v=202612010217';
-import { pickFrom } from '../shell/sheet.js?v=202612010217';
-import * as store from '../shell/store.js?v=202612010217';
-import * as checklistService from '../services/checklist.js?v=202612010217';
-import { rowButton, rowSwitch, rowUrl, rowTextExpand, emptyValue } from './fields.js?v=202612010217';
-import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube, openYouTubeVideoSheet } from './canales.js?v=202612010217';
-import { applyChecklistTemplate, contentTypeLabel } from './templates.js?v=202612010217';
-import { T } from '../shell/i18n.js?v=202612010217';
+} from '../api.js?v=202612010220';
+import { pickFrom } from '../shell/sheet.js?v=202612010220';
+import * as store from '../shell/store.js?v=202612010220';
+import * as checklistService from '../services/checklist.js?v=202612010220';
+import { rowButton, rowSwitch, rowUrl, rowTextExpand, emptyValue } from './fields.js?v=202612010220';
+import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube, openYouTubeVideoSheet } from './canales.js?v=202612010220';
+import { applyChecklistTemplate, contentTypeLabel } from './templates.js?v=202612010220';
+import { T } from '../shell/i18n.js?v=202612010220';
 
 export function mount(host, ed) {
   const { ctx } = ed;

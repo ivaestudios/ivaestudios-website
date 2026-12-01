@@ -26,17 +26,17 @@
 // guion y descripción · "duda" o "reemplazo" → se PREGUNTA. Nunca se pisa ni se
 // coloca mal sin avisar. Arriba, el aviso de lo que pasó y de lo que falta.
 // ============================================================================
-import { el, toast, api, contentTypeLabel } from '../api.js?v=202612010217';
-import * as store from '../shell/store.js?v=202612010217';
-import { icon } from '../shell/icons.js?v=202612010217';
-import { T, isEN } from '../shell/i18n.js?v=202612010217';
-import { openSheet, confirmar } from '../shell/sheet.js?v=202612010217';
-import { multipartUpload, screenVideoFiles, msgUnplayable, msgHevc, fileExt } from '../lib/video-upload.js?v=202612010217';
-import { leerVideo, leerVideoUrl, fotosDeImagenes, fotosDeTira } from '../lib/sincronizar.js?v=202612010217';
+import { el, toast, api, contentTypeLabel } from '../api.js?v=202612010220';
+import * as store from '../shell/store.js?v=202612010220';
+import { icon } from '../shell/icons.js?v=202612010220';
+import { T, isEN } from '../shell/i18n.js?v=202612010220';
+import { openSheet, confirmar } from '../shell/sheet.js?v=202612010220';
+import { multipartUpload, screenVideoFiles, msgUnplayable, msgHevc, fileExt } from '../lib/video-upload.js?v=202612010220';
+import { leerVideo, leerVideoUrl, fotosDeImagenes, fotosDeTira } from '../lib/sincronizar.js?v=202612010220';
 
 // El motor de carruseles (unir páginas en su tira, contar slides) es el de
 // Entregables: se carga solo cuando hace falta.
-const motorCarrusel = () => import('./entregables.js?v=202612010217');
+const motorCarrusel = () => import('./entregables.js?v=202612010220');
 const EXT_IMAGEN = ['png', 'jpg', 'jpeg', 'webp', 'heic', 'heif'];
 const esImagen = (f) => (f && typeof f.type === 'string' && f.type.startsWith('image/')) || EXT_IMAGEN.includes(fileExt(f && f.name));
 
@@ -66,8 +66,10 @@ function fechaCorta(ymd) {
 }
 function nombrePieza(c) {
   if (!c) return '';
-  const tipo = contentTypeLabel(c.tipo || 'reel');
-  return `${tipo}${c.numero ? ` ${c.numero}` : ''} · ${String(c.titulo || T('Sin título', 'Untitled')).replace(/^(reel|pauta|historia|tiktok|carrusel)\s*[·:-]\s*/i, '')} · ${fechaCorta(c.fecha)}`;
+  const titulo = String(c.titulo || T('Sin título', 'Untitled')).trim();
+  // Si el título ya trae su tipo y número ("Carrusel 1 · …", "Reel 24 · …"), va tal cual.
+  if (/^(reel|pauta|historia|tiktok|carrusel|trend|video|testimonio|post|partner)\b/i.test(titulo)) return `${titulo} · ${fechaCorta(c.fecha)}`;
+  return `${contentTypeLabel(c.tipo || 'reel')}${c.numero ? ` ${c.numero}` : ''} · ${titulo} · ${fechaCorta(c.fecha)}`;
 }
 function mesDeHoy() {
   const d = new Date();
@@ -620,7 +622,7 @@ function fila(t, it, ganchos) {
 function asegurarCss() {
   const ya = [...document.querySelectorAll('link[rel="stylesheet"]')].some((l) => (l.getAttribute('href') || '').includes('/marketing/css/subir-agencia.css'));
   if (ya) return;
-  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/subir-agencia.css?v=202612010217' }));
+  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/subir-agencia.css?v=202612010220' }));
 }
 
 // Avisar antes de cerrar la pestaña con algo a medias.
