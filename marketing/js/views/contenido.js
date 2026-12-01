@@ -29,12 +29,12 @@
 //   · decidir     → POST /posts/:id/approve · /request-changes
 //   · guion       → PATCH /posts/:id { hook, body, cta }
 // ============================================================================
-import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202612010149';
-import { icon } from '../shell/icons.js?v=202612010149';
-import { T, isEN } from '../shell/i18n.js?v=202612010149';
-import { openSheet } from '../shell/sheet.js?v=202612010149';
-import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612010149';
-import { multipartUpload } from '../lib/video-upload.js?v=202612010149';
+import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202612010217';
+import { icon } from '../shell/icons.js?v=202612010217';
+import { T, isEN } from '../shell/i18n.js?v=202612010217';
+import { openSheet } from '../shell/sheet.js?v=202612010217';
+import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612010217';
+import { multipartUpload } from '../lib/video-upload.js?v=202612010217';
 
 const VIEW_ID = 'contenido';
 
@@ -889,7 +889,7 @@ function ladoAgencia() {
       el('p', { text: videos
         ? T(`${textoMes(mesFeed)}: ${videos} ${videos === 1 ? 'pieza' : 'piezas'} de video. Sube el de cada una.`, `${textoMes(mesFeed)}: ${videos} video ${videos === 1 ? 'piece' : 'pieces'}. Upload each one.`)
         : T('Este mes no tiene piezas de video.', 'No video pieces this month.') }),
-      videos ? el('button', { class: 'ig-btn is-primario', type: 'button', text: T('Subir videos', 'Upload videos'), onclick: abrirSubida }) : null,
+      videos ? el('button', { class: 'ig-btn is-primario', type: 'button', text: T('Subir', 'Upload'), onclick: abrirSubida }) : null,
     ].filter(Boolean)),
     el('section', { class: 'ig-lado__caja' }, [
       el('h3', { text: T('Estado del mes', 'This month') }),
@@ -975,7 +975,7 @@ function listaManualSubida() {
 function abrirSubida() {
   asegurarMesFeed();
   const mes = mesFeed || 'sin';
-  import('./subir-agencia.js?v=202612010149')
+  import('./subir-agencia.js?v=202612010217')
     .then((m) => m.abrirSubidaAgencia({
       marcaId, mes, mesTexto: textoMes(mes),
       manual: listaManualSubida,
@@ -1048,7 +1048,7 @@ function cabezaCalendario() {
         el('span', { class: 'solo-cel', text: T('Cliente', 'Client') }),
         el('span', { class: 'solo-compu', text: T('Ver como cliente', 'View as client') }),
       ]),
-      el('button', { class: 'ig-btn ig-btn--chico is-primario', type: 'button', text: T('Subir videos', 'Upload videos'), onclick: abrirSubida }),
+      el('button', { class: 'ig-btn ig-btn--chico is-primario', type: 'button', text: T('Subir', 'Upload'), onclick: abrirSubida }),
     ]),
   ]);
 }
@@ -1480,8 +1480,8 @@ async function montarSub(nombre) {
   cuerpoEl.appendChild(host);
   try {
     const mod = nombre === 'metricas'
-      ? await import('./metricas.js?v=202612010149')
-      : await import('./conexiones.js?v=202612010149');
+      ? await import('./metricas.js?v=202612010217')
+      : await import('./conexiones.js?v=202612010217');
     if (!rootEl || pestana !== nombre) return;
     const vista = mod.default;
     vista.mount(host, ctx);
@@ -1600,7 +1600,7 @@ function ensureCss() {
   if (has) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/marketing/css/contenido.css?v=202612010149';
+  link.href = '/marketing/css/contenido.css?v=202612010217';
   document.head.appendChild(link);
 }
 

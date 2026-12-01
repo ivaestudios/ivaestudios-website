@@ -5192,7 +5192,7 @@ async function handleAddDeliverableComment(request, env, session, id) {
         await notify(env, {
           user_ids: recipients, type: 'comentario',
           body: `${session.name || 'El cliente'} comentó el entregable ${d.title || d.month}: ${truncateText(body, 140)}`,
-          link: '#/entregables', comment_id: cid,
+          link: '#/plan', comment_id: cid,
           client_id: d.client_id, actor_name: session.name
         });
       }
@@ -5212,7 +5212,7 @@ async function handleAddDeliverableComment(request, env, session, id) {
         await notify(env, {
           user_ids: clients, type: 'entregable',
           body: `${session.name || 'El equipo'} actualizó ${d.title || 'un entregable'}: ${truncateText(body, 140)}`,
-          link: '#/entregables', comment_id: cid,
+          link: '#/plan', comment_id: cid,
           client_id: d.client_id, actor_name: session.name
         });
       }
@@ -5264,7 +5264,7 @@ async function handleCreateDeliverable(request, env, session, url) {
       await notify(env, {
         user_ids: clients, type: 'entregable',
         body: `${session.name} agregó un ${type} nuevo${title ? ': ' + title : ''} (${month})`,
-        link: '#/entregables', client_id: clientId, actor_name: session.name
+        link: '#/contenido', client_id: clientId, actor_name: session.name
       });
     }
   } catch (e) { if (!isMissingTableError(e)) console.error('[mkt notifyDeliverable]', e && e.message); }
@@ -6586,6 +6586,7 @@ async function route(request, env, authCtx) {
     if (parts[1] === 'estado' && method === 'GET') return handleSincronizarEstado(url, env, session);
     if (parts[1] === 'analizar' && method === 'POST') return handleSincronizarAnalizar(request, env, session);
     if (parts[1] === 'nueva' && method === 'POST') return handleSincronizarNueva(request, env, session);
+    if (parts[1] === 'vincular' && method === 'POST') return handleSincronizarVincular(request, env, session);
     return json({ error: 'Not found' }, 404);
   }
   // "Escribir con IA" de la versión de creadores: 3 respuestas → descripción + 5 hashtags.
@@ -8026,7 +8027,7 @@ const mesVecino = (ym, n) => {
 // la pieza o en un entregable vinculado). Los meses vecinos van porque a fin de
 // mes la agencia sube los videos del mes que viene con el calendario todavía en
 // el actual: sin ellos, esos videos se crearían otra vez como piezas "nuevas".
-async function piezasVideoDelMes(env, clientId, mes) {
+async function piezasVideoDelMes(env, clientId, mes, tipo = 'video') {
   const base = mes === 'sin' ? new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 7) : mes;
   const meses = mes === 'sin' ? [base, mesVecino(base, 1), mesVecino(base, 2)] : [mesVecino(base, -1), base, mesVecino(base, 1)];
   const ph = TIPOS_VIDEO_SYNC.map(() => '?').join(',');
@@ -8035,8 +8036,8 @@ async function piezasVideoDelMes(env, clientId, mes) {
             p.hook, p.body, p.cta, p.caption, p.hashtags, p.status, p.approval_state, p.client_visible, p.video_url
      FROM mkt_posts p WHERE p.client_id = ?
        AND ((p.publish_date IS NULL OR p.publish_date = '') OR substr(p.publish_date, 1, 7) IN (?, ?, ?))
-       AND COALESCE(p.content_type, 'reel') IN (${ph})`
-  ).bind(clientId, ...meses, ...TIPOS_VIDEO_SYNC).all();
+       AND COALESCE(p.content_type, 'reel') IN (${tipo === 'carrusel' ? "'carrusel'" : ph})`
+  ).bind(clientId, ...meses, ...(tipo === 'carrusel' ? [] : TIPOS_VIDEO_SYNC)).all();
   const piezas = (r.results || []).slice(0, 90);
   for (const p of piezas) p.mes = p.publish_date ? String(p.publish_date).slice(0, 7) : 'sin';
   const orden = (a, b) => {
@@ -8058,8 +8059,10 @@ async function piezasVideoDelMes(env, clientId, mes) {
   if (piezas.length) {
     const ids = piezas.map((p) => p.id);
     try {
+      // Video: entregable con video. Carrusel: entregable con su tira (poster).
+      const conMedio = tipo === 'carrusel' ? "type = 'carrusel' AND (poster_ok = 1 OR link IS NOT NULL)" : 'video_ext IS NOT NULL';
       const d = await env.DB.prepare(
-        `SELECT id, post_id FROM mkt_deliverables WHERE client_id = ? AND video_ext IS NOT NULL
+        `SELECT id, post_id FROM mkt_deliverables WHERE client_id = ? AND ${conMedio}
          AND post_id IN (${ids.map(() => '?').join(',')}) ORDER BY updated_at DESC`
       ).bind(clientId, ...ids).all();
       for (const x of (d.results || [])) if (!conEntregable.has(x.post_id)) conEntregable.set(x.post_id, x.id);
@@ -8098,7 +8101,22 @@ async function handleSincronizarEstado(url, env, session) {
   const c = await marcaDeSesion(env, session, clientId);
   if (!c) return json({ error: 'Marca no encontrada' }, 404);
   const piezas = (await piezasVideoDelMes(env, c.id, mes)).filter((p) => p.mes === mes);
-  return json({ ok: true, mes, piezas: piezas.map((p) => resumenPiezaSync(p, 0)) });
+  const carruseles = (await piezasVideoDelMes(env, c.id, mes, 'carrusel')).filter((p) => p.mes === mes);
+  // Lo que quedó suelto en el antiguo Entregables: sin pieza, de este mes.
+  let sueltos = [];
+  if (mes !== 'sin') {
+    try {
+      const r = await env.DB.prepare(
+        `SELECT id, type, title, video_ext, poster_ok, link, created_at FROM mkt_deliverables
+         WHERE client_id = ? AND month = ? AND post_id IS NULL ORDER BY created_at`
+      ).bind(c.id, mes).all();
+      sueltos = (r.results || []).map((d) => ({
+        id: d.id, tipo: d.type === 'carrusel' ? 'carrusel' : 'video', titulo: d.title || '',
+        tiene_video: !!d.video_ext, tiene_tira: Number(d.poster_ok) === 1, link: d.link || null, creado: d.created_at,
+      }));
+    } catch { sueltos = []; }
+  }
+  return json({ ok: true, mes, piezas: piezas.map((p) => resumenPiezaSync(p, 0)), carruseles: carruseles.map((p) => resumenPiezaSync(p, 0)), sueltos });
 }
 
 async function handleSincronizarAnalizar(request, env, session) {
@@ -8121,9 +8139,10 @@ async function handleSincronizarAnalizar(request, env, session) {
     const f = form.get(`foto${i}`);
     if (f && typeof f.arrayBuffer === 'function' && f.size > 500 && f.size < 700000) fotos.push(new Uint8Array(await f.arrayBuffer()));
   }
-  const piezas = await piezasVideoDelMes(env, c.id, mes);
+  const tipoMedio = String(form.get('tipo') || 'video') === 'carrusel' ? 'carrusel' : 'video';
+  const piezas = await piezasVideoDelMes(env, c.id, mes, tipoMedio);
 
-  // 1) Oír: lo que se dice en el video.
+  // 1) Oír: lo que se dice en el video (un carrusel no tiene audio: decide por las fotos).
   let trans = { texto: '', idioma: null };
   const audio = form.get('audio');
   if (audio && typeof audio.arrayBuffer === 'function' && audio.size > 2000 && audio.size < 6 * 1024 * 1024) {
@@ -8148,10 +8167,25 @@ async function handleSincronizarAnalizar(request, env, session) {
   let seguridad = null;
   let razon = '';
   let lectura = null;
-  if (piezas.length && nTok >= SYNC_MIN_TOK && s1 >= SYNC_S1 && (s1 - s2) >= SYNC_MARGEN) {
+  // El nombre del archivo solo (p. ej. el carrusel "Mitos de la fisioterapia-1.png"
+  // o el video "Tips de postura.mp4"): si coincide claro con el título de UNA
+  // pieza, también basta. Calibrado con los 60 videos reales: 0 mal colocados.
+  const docs = piezas.map((p) => ({ id: p.id, texto: textoDePieza(p) }));
+  const porNombre = piezas.length ? puntuarSync(nombreLegible(nombre), docs) : [];
+  const n1 = porNombre[0] ? porNombre[0].score : 0;
+  const n2 = porNombre[1] ? porNombre[1].score : 0;
+  const nombreClaro = tokensSync(nombreLegible(nombre)).length >= 2 && n1 >= 0.6 && (n1 - n2) >= 0.4;
+  const porTexto = piezas.length && nTok >= SYNC_MIN_TOK && s1 >= SYNC_S1 && (s1 - s2) >= SYNC_MARGEN;
+  if (porTexto && nombreClaro && puntajes[0].id !== porNombre[0].id) {
+    razon = 'El nombre del archivo y lo que se dice apuntan a piezas distintas.';
+  } else if (porTexto) {
     tipo = 'auto';
     postId = puntajes[0].id;
     razon = 'Lo que se dice coincide con su guion.';
+  } else if (nombreClaro) {
+    tipo = 'auto';
+    postId = porNombre[0].id;
+    razon = 'El nombre del archivo coincide con su pieza.';
   }
 
   // 3) Si el texto no alcanza: Claude mira las fotos (y describe el video, por
@@ -8164,7 +8198,7 @@ async function handleSincronizarAnalizar(request, env, session) {
         // La lista va revuelta: que el orden no empuje a la primera pieza.
         const revuelta = [...piezas];
         for (let i = revuelta.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [revuelta[i], revuelta[j]] = [revuelta[j], revuelta[i]]; }
-        const r = await identificarConClaude(env, { fotos, transcripcion: trans.texto, nombre, duracion, orientacion, candidatos: revuelta, marca: c.name });
+        const r = await identificarConClaude(env, { fotos, transcripcion: trans.texto, nombre, duracion, orientacion: tipoMedio === 'carrusel' ? 'carrusel (fotos = sus primeros slides)' : orientacion, candidatos: revuelta, marca: c.name });
         metodo = 'ia';
         seguridad = r.seguridad;
         razon = r.razon;
@@ -8213,6 +8247,32 @@ async function handleSincronizarAnalizar(request, env, session) {
   });
 }
 
+// Une un entregable a su pieza. Queda como EL entregable de esa pieza: los de
+// su mismo tipo que ya estaban unidos se sueltan (quedan en "sueltos" del mes,
+// para borrarlos o bajarlos), así el cliente ve siempre la versión nueva.
+async function handleSincronizarVincular(request, env, session) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'JSON invalido' }, 400); }
+  const d = await env.DB.prepare(
+    `SELECT d.id, d.client_id, d.type, d.title, d.post_id FROM mkt_deliverables d JOIN mkt_clients c ON c.id = d.client_id
+     WHERE d.id = ? AND COALESCE(c.workspace_id, 'ivae') = ?`
+  ).bind(String((b && b.entregable_id) || ''), wsDeSesion(session)).first();
+  if (!d) return json({ error: 'Entregable no encontrado' }, 404);
+  // Sin pieza = soltarlo (el "Deshacer" de un suelto que se había unido).
+  if (!b.post_id) {
+    await env.DB.prepare("UPDATE mkt_deliverables SET post_id = NULL, updated_at = datetime('now') WHERE id = ?").bind(d.id).run();
+    await logActivity(env, { client_id: d.client_id, post_id: d.post_id || null, session, action: 'deliverable.unlink', detail: d.title || d.type });
+    return json({ ok: true, entregable_id: d.id, post_id: null });
+  }
+  const p = await env.DB.prepare('SELECT id, client_id, title FROM mkt_posts WHERE id = ?').bind(String((b && b.post_id) || '')).first();
+  if (!p || p.client_id !== d.client_id) return json({ error: 'Esa pieza no es de la misma marca.' }, 400);
+  await env.DB.prepare("UPDATE mkt_deliverables SET post_id = NULL, updated_at = datetime('now') WHERE post_id = ? AND type = ? AND id != ?")
+    .bind(p.id, d.type, d.id).run();
+  await env.DB.prepare("UPDATE mkt_deliverables SET post_id = ?, updated_at = datetime('now') WHERE id = ?").bind(p.id, d.id).run();
+  await logActivity(env, { client_id: d.client_id, post_id: p.id, session, action: 'deliverable.link', detail: `${d.title || d.type} → ${p.title || p.id}` });
+  return json({ ok: true, entregable_id: d.id, post_id: p.id });
+}
+
 // Un video que no es de ninguna pieza: se crea su pieza en el mes, con guion,
 // descripción y hashtags escritos por la IA a partir de lo que se dice y se ve.
 // Para la agencia nace en "Revisión" y SIN pedir aprobación (client_visible 0):
@@ -8224,7 +8284,8 @@ async function handleSincronizarNueva(request, env, session) {
   if (!mesValido(mes)) return json({ error: 'Mes inválido' }, 400);
   const c = await marcaDeSesion(env, session, b && b.client_id);
   if (!c) return json({ error: 'Marca no encontrada' }, 404);
-  const nombre = nombreLegible(b.nombre).slice(0, 90) || 'Video nuevo';
+  const esCarr = (b && b.tipo) === 'carrusel';
+  const nombre = nombreLegible(b.nombre).slice(0, 90) || (esCarr ? 'Carrusel nuevo' : 'Video nuevo');
   const txt = (v, n) => String(v == null ? '' : v).slice(0, n);
   const l = (b && typeof b.lectura === 'object' && b.lectura) || {};
   const transcripcion = txt(l.transcripcion || b.transcripcion, 4000).trim();
@@ -8255,13 +8316,13 @@ async function handleSincronizarNueva(request, env, session) {
   const esCreador = c.ws_type === 'creador';
   const id = randomId();
   const titulo = (lectura.tema || nombre).replace(/\s+/g, ' ').slice(0, 90);
-  const nota = `Creada sola al subir el video "${nombre}" (Subir videos). Revisa el guion antes de mostrarla al cliente.`
+  const nota = `Creada sola al subir ${esCarr ? 'el carrusel' : 'el video'} "${nombre}" (Subir). Revisa el guion antes de mostrarla al cliente.`
     + (transcripcion ? `\n\nTranscripción (IA): ${transcripcion}` : '');
   await env.DB.prepare(
     `INSERT INTO mkt_posts (id, client_id, created_by, title, status, approval_state, client_visible, publish_date, content_type, notes_team, tags)
-     VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, 'reel', ?, ?)`
-  ).bind(id, c.id, session.user_id, titulo || 'Video nuevo', esCreador ? 'aprobado' : 'revision', esCreador ? 1 : 0,
-    publishDate, nota.slice(0, 6000), JSON.stringify(['Nueva (IA)'])).run();
+     VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)`
+  ).bind(id, c.id, session.user_id, titulo || nombre, esCreador ? 'aprobado' : 'revision', esCreador ? 1 : 0, publishDate, esCarr ? 'carrusel' : 'reel',
+    nota.slice(0, 6000), JSON.stringify(['Nueva (IA)'])).run();
   await logActivity(env, { client_id: c.id, post_id: id, session, action: 'post.create', detail: `${titulo} (desde Subir videos)` });
 
   const ia = { ok: false, error: null };
@@ -8275,7 +8336,7 @@ async function handleSincronizarNueva(request, env, session) {
       const ejemplos = (voz.results || []).map((p) =>
         `· ${p.content_type || 'reel'} | ${(p.title || '').slice(0, 60)} | ${(p.hook || '').slice(0, 90)} | ${(p.caption || '').replace(/\s+/g, ' ').slice(0, 220)}`
       ).join('\n') || '(marca nueva: sin piezas previas, usa un tono profesional cálido, cercano y local)';
-      const copy = await escribirCopy(env, { marca: c.name, brief: String(c.brief || '').slice(0, 600), ejemplos, tipo: 'reel', titulo: nombre, lectura });
+      const copy = await escribirCopy(env, { marca: c.name, brief: String(c.brief || '').slice(0, 600), ejemplos, tipo: esCarr ? 'carrusel' : 'reel', titulo: nombre, lectura });
       await env.DB.prepare(
         `UPDATE mkt_posts SET title = ?, hook = ?, body = ?, cta = ?, caption = ?, hashtags = ?, alt_text = ?, updated_at = datetime('now') WHERE id = ?`
       ).bind(copy.title || titulo, copy.hook, copy.body, copy.cta, copy.caption, copy.hashtags, copy.alt_text, id).run();

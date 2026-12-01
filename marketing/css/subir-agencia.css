@@ -99,3 +99,17 @@
   .sa-foto { width: 40px; height: 54px; }
   .sa-acc { grid-column: 2 / -1; flex-direction: row; flex-wrap: wrap; }
 }
+
+/* Lo que quedó suelto del antiguo Entregables (sin pieza) */
+.sa-sueltos {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px;
+  border: 1px dashed color-mix(in srgb, var(--warn) 55%, var(--border)); border-radius: 14px;
+  background: color-mix(in srgb, var(--warn) 5%, var(--surface));
+}
+.sa-sueltos__cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sa-ordenar { min-height: 40px; }
+.sa-sueltos__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow: auto; }
+.sa-suelto { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-dim); }
+.sa-suelto .ico { flex: none; }
+.sa-suelto__t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.sa-suelto .sa-btn { min-height: 30px; padding: 0 10px; font-size: 12px; }

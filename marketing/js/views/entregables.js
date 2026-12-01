@@ -6,24 +6,24 @@
 // (abre el link, nunca el link crudo). Todo agrupado por mes.
 // Backend: GET/POST /deliverables · POST/GET /deliverables/:id/video · DELETE.
 // ============================================================================
-import { api, el, clear, toast } from '../api.js?v=202612010149';
-import { icon } from '../shell/icons.js?v=202612010149';
-import { T } from '../shell/i18n.js?v=202612010149';
-import { openSheet, pickFrom, confirmar } from '../shell/sheet.js?v=202612010149';
+import { api, el, clear, toast } from '../api.js?v=202612010217';
+import { icon } from '../shell/icons.js?v=202612010217';
+import { T } from '../shell/i18n.js?v=202612010217';
+import { openSheet, pickFrom, confirmar } from '../shell/sheet.js?v=202612010217';
 // Apple 1.2: reportar contenido / bloquear autor desde cualquier comentario.
-import { moderarComentario } from '../shell/moderacion.js?v=202612010149';
+import { moderarComentario } from '../shell/moderacion.js?v=202612010217';
 // Tarjeta compartida "Error + Reintentar" (la misma de Inicio / Mi trabajo).
-import { errorCard } from '../ui/states.js?v=202612010149';
+import { errorCard } from '../ui/states.js?v=202612010217';
 import {
   tieneWebCodecs, cargarVideo, soltarPagina, analizarPagina, slidesRealesDe,
   cortarWebCodecs, cuadroDeSlides, armarZip, MAX_SLIDES,
   aceptarCortesDudosos, resumenDudoso,
-} from '../lib/cortador-video.js?v=202612010149';
+} from '../lib/cortador-video.js?v=202612010217';
 // Todo lo de subir video (revisión previa de formato/HEVC + subida por partes)
 // vive en UN solo módulo compartido con la columna "Video final" del calendario.
 import {
   MAX_VIDEO_MB, isVideoFile, screenVideoFiles, msgUnplayable, msgHevc, multipartUpload,
-} from '../lib/video-upload.js?v=202612010149';
+} from '../lib/video-upload.js?v=202612010217';
 
 const VIEW_ID = 'entregables';
 const MES = T(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
@@ -199,7 +199,7 @@ function ensureCss() {
   if (has) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/marketing/css/entregables.css?v=202612010149';
+  link.href = '/marketing/css/entregables.css?v=202612010217';
   document.head.appendChild(link);
 }
 
@@ -996,7 +996,9 @@ function costuraAjena(bmp, sx, sw, desdeIzq) {
 // devuelve VARIAS tiras completas en vez de una incortable. Una página
 // ilegible (HEIC de iPhone, archivo corrupto) se SALTA con aviso por nombre
 // en vez de tirar el diseño entero o subir el archivo crudo.
-async function componerTiras(files) {
+// Exportadas (1-dic-2026): las usa también "Subir" del Calendario (views/subir-agencia.js),
+// el área única que reemplaza a Entregables para subir carruseles.
+export async function componerTiras(files) {
   const paginas = [];
   const malas = [];
   for (const f of files) {
@@ -1094,7 +1096,7 @@ async function componerTira(files) {
 // Páginas de un MISMO diseño: el separador debe ser guion o guion bajo pegado
 // al número ("MI DISEÑO-1.png" + "MI DISEÑO-2.png" = un diseño). Con espacio
 // ("CARRUSEL 1.png" y "CARRUSEL 2.png") son diseños DISTINTOS y no se mezclan.
-function grupoDePaginas(files) {
+export function grupoDePaginas(files) {
   const grupos = new Map();
   for (const f of files) {
     // NFC: "DISEÑO" escrito desde Finder (NFD) y desde Chrome (NFC) deben
@@ -1229,7 +1231,7 @@ async function subirTira(id, file) {
 const RATIOS_IG = [
   { r: 4 / 5, p: 0 }, { r: 1, p: 1 }, { r: 3 / 4, p: 2 }, { r: 9 / 16, p: 3 },
 ];
-function numSlidesDeTira(w, h) {
+export function numSlidesDeTira(w, h) {
   let mejor = { d: Infinity, p: 9, n: 1 };
   for (let n = 1; n <= 20; n++) {
     const r = w / (n * h);
@@ -2783,10 +2785,10 @@ function buildPdfBtn(month, itemsDelMes) {
       const label = btn.querySelector('span');
       const antes = label ? label.textContent : '';
       try {
-        const mod = await import('../lib/pdf-entregables.js?v=202612010149');
+        const mod = await import('../lib/pdf-entregables.js?v=202612010217');
         // La voz de la marca vive en pdf-lienzo (compartida con el PDF de
         // Contenido); sin receta, cae al @instagram de la ficha del cliente.
-        const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612010149');
+        const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612010217');
         const { clients, activeClientId } = ctx.store.getState();
         const cliente = (clients || []).find((c) => c.id === activeClientId) || {};
         const voz = vozDeMarca(cliente);

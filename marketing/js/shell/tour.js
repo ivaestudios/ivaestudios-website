@@ -17,8 +17,8 @@
 // Tu cuenta → Visita guiada. router/store/prefs/closeAll llegan por
 // parámetro: shell.js importa este módulo y no puede haber ciclo.
 // ============================================================================
-import { el, esCreador } from '../api.js?v=202612010149';
-import { T } from './i18n.js?v=202612010149';
+import { el, esCreador } from '../api.js?v=202612010217';
+import { T } from './i18n.js?v=202612010217';
 
 export const TOUR_VERSION = 2;
 let activo = null;
@@ -97,11 +97,9 @@ function pasosEquipo() {
         : T('Conecta las redes de cada marca una sola vez. Verde quiere decir que publica en automático. Cuando tengas el Instagram de la marca a la mano, vuelve aquí y toca Conectar.', 'Connect each brand\'s networks once. Green means it posts automatically. When you have the brand\'s Instagram at hand, come back here and tap Connect.'),
     },
     {
-      view: 'entregables', sel: '.dlv-drop',
-      titulo: T('Entregables', 'Deliverables'),
-      texto: creador
-        ? T('Aquí guardas tus reels y carruseles terminados, por mes. Desde el teléfono los descargas con un toque, y con "Al calendario" la IA los convierte en una pieza con guion y caption.', 'Keep your finished reels and carousels here, by month. From your phone you download them with one tap, and "To calendar" lets the AI turn them into a piece with script and caption.')
-        : T('Aquí sueltas los reels y carruseles finales. Tu cliente los ve desde su propio acceso, comenta, pide cambios y los descarga listos para publicar.', 'Drop the final reels and carousels here. Your client sees them from their own access, comments, requests changes and downloads them ready to post.'),
+      view: 'plan', sel: '.ig-top--cal .ig-btn.is-primario',
+      titulo: T('Subir', 'Upload'),
+      texto: T('Aquí subes los videos y carruseles finales del mes, todos de una vez. Cada uno se une solo a su pieza; si alguno es nuevo, se crea su pieza con guion y descripción. Tu cliente los ve en su Feed.', 'Upload the month\'s final videos and carousels here, all at once. Each joins its piece by itself; a new one gets its own piece with script and caption. Your client sees them in their Feed.'),
     },
     {
       view: 'meses',
@@ -201,12 +199,6 @@ function pasosCliente(store) {
         : T('Sin abrir la pieza también puedes decidir: la columna Estado abre Aprobado o Modificar en cualquier pieza.', 'You can also decide without opening the piece: the Status column opens Approved or Modify on any piece.'),
       sinElemento: T('Cuando haya piezas pendientes de tu aprobación, cada una trae aquí mismo los botones Aprobar y Pedir cambios, sin abrirla.', 'Once there are pieces pending your approval, each one has Approve and Request changes right here, without opening it.'),
     }] : []),
-    {
-      view: 'entregables', sel: '.dlv-dl, .dlv-card', soloResaltar: true,
-      titulo: T('Tus entregables', 'Your deliverables'),
-      texto: T('Aquí viven tus reels y carruseles finales: míralos, comenta y descárgalos a tu teléfono con un toque.', 'Your final reels and carousels live here: watch them, comment and download them to your phone with one tap.'),
-      sinElemento: T('Cuando tu agencia suba tus videos finales aparecen aquí, listos para ver, comentar y descargar con un toque.', 'Once your agency uploads your final videos they appear here, ready to watch, comment and download with one tap.'),
-    },
     {
       view: 'meses',
       titulo: T('Listo', 'All set'),

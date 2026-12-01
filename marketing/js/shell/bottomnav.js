@@ -12,12 +12,12 @@
 // - FAB: setFab({label, onTap}) | null. Gradiente 56px sobre la nav.
 // ============================================================================
 
-import { el, clear, esCreador } from '../api.js?v=202612010149';
-import * as store from './store.js?v=202612010149';
-import * as prefs from './prefs.js?v=202612010149';
-import { icon } from './icons.js?v=202612010149';
-import { T } from './i18n.js?v=202612010149';
-import { openSheet } from './sheet.js?v=202612010149';
+import { el, clear, esCreador } from '../api.js?v=202612010217';
+import * as store from './store.js?v=202612010217';
+import * as prefs from './prefs.js?v=202612010217';
+import { icon } from './icons.js?v=202612010217';
+import { T } from './i18n.js?v=202612010217';
+import { openSheet } from './sheet.js?v=202612010217';
 
 // Lista canonica (prefs.js): calendario/tablero/tabla/timeline/carga.
 const CONTENT_VIEWS = prefs.CONTENT_VIEWS;
@@ -101,7 +101,6 @@ export function createBottomNav({ root, fabHost, scrollEl, router, openNotificat
     ['mi-trabajo', T('Mi trabajo', 'My work'), 'briefcase'],
     ['meses', T('Hoja del mes', 'Month sheet'), 'table'],
     ['calendario', T('Cuadrícula', 'Grid'), 'board'],
-    ['entregables', T('Entregables', 'Deliverables'), 'archive'],
     ['marca', T('Marca', 'Brand'), 'book'],
     ['carrusel', T('Carrusel', 'Carousel'), 'copy'],
     ['video-ia', T('Video IA', 'AI video'), 'play'],
@@ -122,7 +121,6 @@ export function createBottomNav({ root, fabHost, scrollEl, router, openNotificat
     ['agencia', 'Feed', 'home'],
     ['bandeja', T('Bandeja', 'Inbox'), 'inbox'],
     ['metricas', T('Resultados', 'Results'), 'activity'],
-    ['entregables', T('Entregables', 'Deliverables'), 'archive'],
     ['marca', T('Marca', 'Brand'), 'book'],
     ['carrusel', T('Carrusel', 'Carousel'), 'copy'],
     ['video-ia', T('Video IA', 'AI video'), 'play'],

@@ -11,7 +11,7 @@
 // completo en memoria. Si el navegador no puede decodificarlo (p. ej. HEVC en
 // un Chrome sin soporte), se cae a un <video> para sacar fotos y medidas.
 // ============================================================================
-const LIB = '../vendor/mediabunny-1.66.0.min.js?v=202612010149';
+const LIB = '../vendor/mediabunny-1.66.0.min.js?v=202612010217';
 const SEG_AUDIO = 75;
 const RATE = 16000;
 let libPromesa = null;
@@ -29,9 +29,67 @@ export async function leerVideo(file) {
   }
 }
 
-async function conMediabunny(file) {
+/**
+ * Lee un video que YA está en la app (un entregable suelto) sin bajarlo
+ * completo: mediabunny pide solo los pedazos que necesita (Range).
+ */
+export async function leerVideoUrl(url) {
+  try {
+    const r = await conMediabunny(null, url);
+    if (r && (r.audio || r.fotos.length)) return r;
+  } catch { /* plan B abajo */ }
+  return conEtiqueta(null, url);
+}
+
+/** Fotos para reconocer un carrusel: sus primeras páginas, chiquitas. */
+export async function fotosDeImagenes(files, max = 4) {
+  const out = [];
+  for (const f of [...files].slice(0, max)) {
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      const bmp = await createImageBitmap(f);
+      // eslint-disable-next-line no-await-in-loop
+      const b = await achicar(bmp, 640);
+      if (b) out.push(b);
+    } catch { /* esa página no se pudo leer */ }
+  }
+  return out;
+}
+
+/** Fotos de un carrusel guardado como tira (todos los slides en una imagen). */
+export async function fotosDeTira(url, numSlides, max = 4) {
+  const res = await fetch(url, { credentials: 'same-origin' });
+  if (!res.ok) throw new Error('No se pudo leer el carrusel.');
+  const bmp = await createImageBitmap(await res.blob());
+  const n = Math.max(1, numSlides(bmp.width, bmp.height));
+  const ancho = bmp.width / n;
+  const out = [];
+  for (let i = 0; i < Math.min(n, max); i++) {
+    const cv = document.createElement('canvas');
+    const k = Math.min(1, 640 / Math.max(ancho, bmp.height));
+    cv.width = Math.max(16, Math.round(ancho * k));
+    cv.height = Math.max(16, Math.round(bmp.height * k));
+    cv.getContext('2d').drawImage(bmp, Math.round(i * ancho), 0, Math.round(ancho), bmp.height, 0, 0, cv.width, cv.height);
+    // eslint-disable-next-line no-await-in-loop
+    const b = await aJpeg(cv);
+    if (b) out.push(b);
+  }
+  return { fotos: out, slides: n };
+}
+
+async function achicar(bmp, lado) {
+  const k = Math.min(1, lado / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(16, Math.round(bmp.width * k));
+  cv.height = Math.max(16, Math.round(bmp.height * k));
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+  return aJpeg(cv);
+}
+
+async function conMediabunny(file, url = null) {
   const M = await cargarLib();
-  const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS });
+  const source = url ? new M.UrlSource(url, { requestInit: { credentials: 'same-origin' } }) : new M.BlobSource(file);
+  const input = new M.Input({ source, formats: M.ALL_FORMATS });
   const duracion = Number(await input.computeDuration()) || 0;
   const vt = await input.getPrimaryVideoTrack();
   const at = await input.getPrimaryAudioTrack();
@@ -92,14 +150,14 @@ async function conMediabunny(file) {
 }
 
 // Plan B: el <video> del navegador (fotos y medidas; sin audio).
-function conEtiqueta(file) {
+function conEtiqueta(file, urlRemota = null) {
   return new Promise((resolve) => {
-    const url = URL.createObjectURL(file);
+    const url = urlRemota || URL.createObjectURL(file);
     const v = document.createElement('video');
     v.muted = true;
     v.playsInline = true;
     v.preload = 'auto';
-    const fin = (r) => { try { v.removeAttribute('src'); v.load(); } catch { /* noop */ } URL.revokeObjectURL(url); resolve(r); };
+    const fin = (r) => { try { v.removeAttribute('src'); v.load(); } catch { /* noop */ } if (!urlRemota) URL.revokeObjectURL(url); resolve(r); };
     const vacio = { duracion: 0, ancho: 0, alto: 0, audio: null, fotos: [] };
     const tope = setTimeout(() => fin(vacio), 20000);
     v.onerror = () => { clearTimeout(tope); fin(vacio); };

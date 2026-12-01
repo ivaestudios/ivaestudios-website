@@ -12,10 +12,10 @@ import {
   el,
   STATUSES, STATUS_ORDER,
   CONTENT_TYPES, CONTENT_TYPE_ORDER,
-} from '../api.js?v=202612010149';
-import { T } from '../shell/i18n.js?v=202612010149';
-import * as calState from './state.js?v=202612010149';
-import { parseFilters } from './data.js?v=202612010149';
+} from '../api.js?v=202612010217';
+import { T } from '../shell/i18n.js?v=202612010217';
+import * as calState from './state.js?v=202612010217';
+import { parseFilters } from './data.js?v=202612010217';
 
 // ── Controles del subhead (slot derecho) ─────────────────────────────────────
 /**

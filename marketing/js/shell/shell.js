@@ -19,26 +19,26 @@
 // aplicar) se ocultan campana y tab Avisos y todo lo demas funciona.
 // ============================================================================
 
-import { api, el, clear } from '../api.js?v=202612010149';
-import { setRoleDefault } from './theme.js?v=202612010149';
-import { vigilarSegmentados } from './segfade.js?v=202612010149';
-import * as store from './store.js?v=202612010149';
-import * as prefs from './prefs.js?v=202612010149';
-import * as router from './router.js?v=202612010149';
-import { openSheet, pickFrom, closeAll, confirmDiscard } from './sheet.js?v=202612010149';
-import { toast } from './toast.js?v=202612010149';
-import { icon } from './icons.js?v=202612010149';
-import * as iconsMod from './icons.js?v=202612010149';
-import { createTopbar } from './topbar.js?v=202612010149';
-import { createBottomNav } from './bottomnav.js?v=202612010149';
-import { createSearch } from './search.js?v=202612010149';
-import { createNotifications } from './notifications.js?v=202612010149';
-import { T } from './i18n.js?v=202612010149';
-import { startTour, tourPendiente, tourCrmPendiente } from './tour.js?v=202612010149';
-import * as version from './version.js?v=202612010149';
-import * as tienda from './tienda.js?v=202612010149';
-import * as pickers from '../ui/pickers.js?v=202612010149';
-import * as dnd from '../ui/dnd.js?v=202612010149';
+import { api, el, clear } from '../api.js?v=202612010217';
+import { setRoleDefault } from './theme.js?v=202612010217';
+import { vigilarSegmentados } from './segfade.js?v=202612010217';
+import * as store from './store.js?v=202612010217';
+import * as prefs from './prefs.js?v=202612010217';
+import * as router from './router.js?v=202612010217';
+import { openSheet, pickFrom, closeAll, confirmDiscard } from './sheet.js?v=202612010217';
+import { toast } from './toast.js?v=202612010217';
+import { icon } from './icons.js?v=202612010217';
+import * as iconsMod from './icons.js?v=202612010217';
+import { createTopbar } from './topbar.js?v=202612010217';
+import { createBottomNav } from './bottomnav.js?v=202612010217';
+import { createSearch } from './search.js?v=202612010217';
+import { createNotifications } from './notifications.js?v=202612010217';
+import { T } from './i18n.js?v=202612010217';
+import { startTour, tourPendiente, tourCrmPendiente } from './tour.js?v=202612010217';
+import * as version from './version.js?v=202612010217';
+import * as tienda from './tienda.js?v=202612010217';
+import * as pickers from '../ui/pickers.js?v=202612010217';
+import * as dnd from '../ui/dnd.js?v=202612010217';
 
 // Lista canonica (prefs.js): calendario/tablero/tabla/timeline/carga.
 const CONTENT_VIEWS = prefs.CONTENT_VIEWS;
@@ -262,7 +262,8 @@ function buildSubhead(root) {
   // tabs del topbar no existen bajo 1024px). Una vista nueva que no se agregue
   // aquí queda invisible en el celular, que es donde Vianey trabaja: le pasó a
   // Feed el 12-sep-2026 ("¿en qué parte está?").
-  const VISIBLE_CONTENT_VIEWS = ['contenido', 'meses', 'calendario', 'feed', 'entregables', 'marca', 'carrusel', 'descargar', 'video-ia'];
+  // Entregables ya no existe (1-dic-2026): todo se sube en "Subir" del Calendario.
+  const VISIBLE_CONTENT_VIEWS = ['contenido', 'meses', 'calendario', 'feed', 'marca', 'carrusel', 'descargar', 'video-ia'];
   const segViews = soloBandeja() ? [] : CONTENT_VIEWS.filter((v) => VISIBLE_CONTENT_VIEWS.includes(v));
   // En móvil las tabs del topbar no existen (<1024px, shell.css): este seg es
   // la ÚNICA entrada a Métricas. Para el cliente, solo si su marca está en la
@@ -841,6 +842,15 @@ export async function boot() {
     fallback: 'tablero',
     onUnknownView: () => toast(T('Esa vista no existe. Te llevamos al tablero.', "That view doesn't exist. Taking you to the board."), { type: 'info' }),
     onBeforeMount(view, params, { paramsOnly }) {
+      // ENTREGABLES YA NO EXISTE (1-dic-2026, la dueña: "no quiero que exista el
+      // área de entregables; un área donde se suba y se ponga todo en orden").
+      // Los enlaces viejos (avisos, PDF, marcadores) llevan al Calendario, donde
+      // vive "Subir"; al cliente, a su Feed.
+      if (view === 'entregables') {
+        toast(T('Entregables ya no existe: todo se sube en "Subir" del Calendario y queda en su pieza.', 'Deliverables no longer exists: everything is uploaded in "Upload" in the Calendar and lands on its piece.'), { type: 'info' });
+        router.navigate(isClientRole() ? 'contenido' : 'plan', params.cliente ? { cliente: params.cliente } : {}, { replace: true });
+        return;
+      }
       // El cliente solo entra a las vistas de calendario (+ editor de post via
       // deep-link). Cualquier otra vista lo regresa a su Calendario.
       // Un aviso lleva a #/post/<id>: el cliente con "Mi contenido" abre ahí

@@ -10,21 +10,21 @@
 // total: jamas se pierde el foco.
 // ============================================================================
 
-import { startTour } from './tour.js?v=202612010149';
-import { api, el, clear, avatar, timeAgo, initials, copyText, esCreador } from '../api.js?v=202612010149';
-import * as store from './store.js?v=202612010149';
-import { openSheet, pickFrom, closeAll } from './sheet.js?v=202612010149';
-import { toast } from './toast.js?v=202612010149';
-import { icon } from './icons.js?v=202612010149';
-import { openClientSwitcher } from './clientswitcher.js?v=202612010149';
-import { T, isEN, setLang } from './i18n.js?v=202612010149';
+import { startTour } from './tour.js?v=202612010217';
+import { api, el, clear, avatar, timeAgo, initials, copyText, esCreador } from '../api.js?v=202612010217';
+import * as store from './store.js?v=202612010217';
+import { openSheet, pickFrom, closeAll } from './sheet.js?v=202612010217';
+import { toast } from './toast.js?v=202612010217';
+import { icon } from './icons.js?v=202612010217';
+import { openClientSwitcher } from './clientswitcher.js?v=202612010217';
+import { T, isEN, setLang } from './i18n.js?v=202612010217';
 // Apple 1.2: lista de personas bloqueadas desde el menú de cuenta.
-import { abrirBloqueados } from './moderacion.js?v=202612010149';
-import { getTheme, setTheme } from './theme.js?v=202612010149';
-import * as version from './version.js?v=202612010149';
-import * as tienda from './tienda.js?v=202612010149';
-import { abrirAjustesAvisos } from './avisos-ajustes.js?v=202612010149';
-import * as prefs from './prefs.js?v=202612010149';
+import { abrirBloqueados } from './moderacion.js?v=202612010217';
+import { getTheme, setTheme } from './theme.js?v=202612010217';
+import * as version from './version.js?v=202612010217';
+import * as tienda from './tienda.js?v=202612010217';
+import { abrirAjustesAvisos } from './avisos-ajustes.js?v=202612010217';
+import * as prefs from './prefs.js?v=202612010217';
 
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const safeColor = (c) => (HEX_RE.test(String(c || '')) ? c : 'var(--brand)');
@@ -51,7 +51,6 @@ const DESKTOP_TABS = [
   // no basta (el grupo filtra por los ids que existen aquí). A Feed le pasó:
   // estaba en el grupo Contenido y no se pintaba en ningún menú.
   { id: 'feed', label: T('Simulador de Instagram', 'Instagram preview') },
-  { id: 'entregables', label: T('Entregables', 'Deliverables') },
   { id: 'marca', label: T('Marca', 'Brand') },
   { id: 'carrusel', label: T('Carrusel', 'Carousel') },
   { id: 'descargar', label: T('Descargar', 'Download') },
@@ -87,7 +86,7 @@ const DESKTOP_TABS = [
 const DESKTOP_GRUPOS = [
   { id: 'g-inicio', label: T('Inicio', 'Home'), items: ['inicio'] },
   { id: 'g-bandeja', label: T('Bandeja', 'Inbox'), items: ['bandeja'] },
-  { id: 'g-contenido', label: T('Contenido', 'Content'), items: ['contenido', 'meses', 'calendario', 'feed', 'entregables', 'marca'] },
+  { id: 'g-contenido', label: T('Contenido', 'Content'), items: ['contenido', 'meses', 'calendario', 'feed', 'marca'] },
   { id: 'g-crear', label: T('Crear', 'Create'), items: ['carrusel', 'video-ia', 'descargar'] },
   { id: 'g-resultados', label: T('Resultados', 'Results'), items: ['administracion', 'metricas', 'conexiones', 'pauta'] },
 ];
@@ -99,7 +98,7 @@ const DESKTOP_GRUPOS_AGENCIA = [
   { id: 'g-calendario', label: T('Calendario', 'Calendar'), items: ['plan'] },
   { id: 'g-resultados', label: T('Resultados', 'Results'), items: ['metricas', 'administracion', 'pauta'] },
   // "Hoja del mes" = el calendario de siempre (Generar mes con IA, PDF, agregar piezas).
-  { id: 'g-mas', label: T('Más', 'More'), items: ['contenido', 'inicio', 'meses', 'calendario', 'entregables', 'marca', 'carrusel', 'video-ia', 'descargar', 'conexiones', 'asistente', 'feed'] },
+  { id: 'g-mas', label: T('Más', 'More'), items: ['contenido', 'inicio', 'meses', 'calendario', 'marca', 'carrusel', 'video-ia', 'descargar', 'conexiones', 'asistente', 'feed'] },
 ];
 
 // El CREADOR (1-dic-2026, diseño por secciones aprobado por la dueña):
@@ -110,7 +109,7 @@ const DESKTOP_GRUPOS_CREADOR = [
   { id: 'g-programado', label: T('Programado', 'Scheduled'), items: ['programado'] },
   { id: 'g-publicado', label: T('Publicado', 'Published'), items: ['publicado'] },
   { id: 'g-redes', label: T('Redes', 'Networks'), items: ['redes'] },
-  { id: 'g-mas', label: T('Más', 'More'), items: ['plan', 'meses', 'agencia', 'bandeja', 'metricas', 'entregables', 'marca', 'carrusel', 'video-ia', 'descargar', 'conexiones', 'asistente', 'feed'] },
+  { id: 'g-mas', label: T('Más', 'More'), items: ['plan', 'meses', 'agencia', 'bandeja', 'metricas', 'marca', 'carrusel', 'video-ia', 'descargar', 'conexiones', 'asistente', 'feed'] },
 ];
 
 export function createTopbar({ root, router, selectClient, openSearch, openNotifications }) {
