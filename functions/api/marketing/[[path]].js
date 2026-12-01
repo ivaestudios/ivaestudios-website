@@ -5404,6 +5404,8 @@ async function handlePatchDeliverable(request, env, session, id) {
   // post_id: vincular/desvincular con la pieza del calendario ('' = quitar).
   const postId = b.post_id !== undefined ? (b.post_id ? String(b.post_id).slice(0, 64) : null) : d.post_id;
   await env.DB.prepare('UPDATE mkt_deliverables SET title = ?, link = ?, post_id = ? WHERE id = ?').bind(title, link, postId, id).run();
+  // Si deja su pieza, las láminas publicables que salieron de él se quitan de allá.
+  if (d.type === 'carrusel' && d.post_id && d.post_id !== postId) await borrarLaminasDeEntregable(env, d.post_id, id);
   const u = await env.DB.prepare('SELECT * FROM mkt_deliverables WHERE id = ?').bind(id).first();
   return json(shapeDeliverable(u, new URL(request.url).origin));
 }
@@ -5417,6 +5419,8 @@ async function handleDeleteDeliverable(request, env, session, id) {
   if (Number(d.slides_n) > 0) await dlvBorrarSlides(env, id);
   try { await env.R2_BUCKET.delete(`marketing/deliverable/${id}.poster.jpg`); } catch {}
   try { await env.DB.prepare('DELETE FROM mkt_deliverable_comments WHERE deliverable_id = ?').bind(id).run(); } catch { /* tabla puede no existir aún */ }
+  // Borrado el carrusel, sus láminas publicables no se quedan en la pieza.
+  if (d.type === 'carrusel' && d.post_id) await borrarLaminasDeEntregable(env, d.post_id, id);
   await env.DB.prepare('DELETE FROM mkt_deliverables WHERE id = ?').bind(id).run();
   return json({ ok: true });
 }
@@ -5425,7 +5429,7 @@ async function handleDeleteDeliverable(request, env, session, id) {
 async function handleUploadDeliverablePoster(request, env, session, id) {
   if (session.role === 'client') return json({ error: 'Forbidden' }, 403);
   if (!env.R2_BUCKET) return json({ error: 'Almacenamiento no disponible' }, 503);
-  const { error } = await dlvForAccess(env, session, id);
+  const { d, error } = await dlvForAccess(env, session, id);
   if (error) return error;
   const ct = request.headers.get('Content-Type') || '';
   let file = null;
@@ -5438,6 +5442,10 @@ async function handleUploadDeliverablePoster(request, env, session, id) {
   await env.R2_BUCKET.put(`marketing/deliverable/${id}.poster.jpg`, file.stream(), {
     httpMetadata: { contentType: 'image/jpeg', cacheControl: 'private, max-age=86400' },
   });
+  // Tira NUEVA de un carrusel de imágenes ya unido: las láminas publicables
+  // eran de la tira anterior y se quitan (en uno de video la tira solo es la
+  // vista previa: sus láminas son los MP4 y se quedan).
+  if (d.type === 'carrusel' && d.post_id && !(Number(d.slides_n) > 0)) await borrarLaminasDeEntregable(env, d.post_id, id);
   // Queda anotado: a partir de aquí el listado sí anuncia la miniatura.
   try {
     await env.DB.prepare(`UPDATE mkt_deliverables SET poster_ok = 1, updated_at = ${MKT_NOW_MS} WHERE id = ?`).bind(id).run();
@@ -5499,6 +5507,8 @@ async function handleFinishDeliverableSlides(request, env, session, id) {
     if (isMissingColumnError(e)) return json({ error: 'Falta la migración 024 (slides_n) en la base.' }, 500);
     throw e;
   }
+  // Láminas nuevas en un carrusel ya unido: las publicables eran de las de antes.
+  if (d.post_id) await borrarLaminasDeEntregable(env, d.post_id, id);
   const updated = await env.DB.prepare('SELECT * FROM mkt_deliverables WHERE id = ?').bind(id).first();
   return json(shapeDeliverable(updated, new URL(request.url).origin));
 }
@@ -6515,6 +6525,16 @@ async function route(request, env, authCtx) {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
     return handleUploadCarouselSlide(request, env, parts[1]);
   }
+  // Láminas publicables de un carrusel unido en "Subir" (1-dic-2026): cerrar el
+  // juego (quita las que sobran) y copiar el MP4 de una lámina de video desde
+  // su entregable. El candado de workspace de arriba ya cubre /posts/<id>/…
+  if (parts[0] === 'posts' && parts.length === 4 && parts[2] === 'slides' && method === 'POST'
+      && (parts[3] === 'cerrar' || parts[3] === 'video')) {
+    if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    return parts[3] === 'cerrar'
+      ? handleCerrarLaminasPieza(request, env, parts[1])
+      : handleCopiarVideoLamina(request, env, parts[1]);
+  }
   // Las imágenes de una pieza, firmadas: lo que necesita la vista FEED para
   // pintar la cuadrícula. El cliente solo ve las de SU marca.
   if (parts[0] === 'posts' && parts.length === 3 && parts[2] === 'slides' && method === 'GET') {
@@ -6823,6 +6843,11 @@ async function handleUploadCarouselSlide(request, env, postId) {
   if (!post) return json({ error: 'Pieza no encontrada' }, 404);
   const n = Math.max(1, Math.min(10, Number(new URL(request.url).searchParams.get('n')) || 0));
   if (!n) return json({ error: 'Falta n (1-10)' }, 400);
+  // ?origen=<entregable> (1-dic-2026): la lámina salió del carrusel que "Subir"
+  // unió a la pieza. Queda anotado en el archivo para quitarla si ese entregable
+  // se suelta, se borra o cambia (borrarLaminasDeEntregable).
+  const origen = String(new URL(request.url).searchParams.get('origen') || '');
+  const anotado = /^[\w-]{1,64}$/.test(origen) ? { customMetadata: { origen } } : {};
   const body = await request.arrayBuffer();
   // CARRUSEL CON MÚSICA (1-oct-2026): la API de Instagram no deja poner
   // música de su biblioteca, pero un hijo de carrusel puede ser VIDEO con su
@@ -6834,7 +6859,7 @@ async function handleUploadCarouselSlide(request, env, postId) {
     const ftyp = new TextDecoder().decode(new Uint8Array(body.slice(4, 8)));
     if (ftyp !== 'ftyp') return json({ error: 'Debe ser MP4' }, 400);
     await env.R2_BUCKET.put(`marketing/carrusel/${postId}/${n}.mp4`, body, {
-      httpMetadata: { contentType: 'video/mp4' },
+      httpMetadata: { contentType: 'video/mp4' }, ...anotado,
     });
     return json({ ok: true, n, tipo: 'video' });
   }
@@ -6844,12 +6869,94 @@ async function handleUploadCarouselSlide(request, env, postId) {
   const magia = new Uint8Array(body.slice(0, 2));
   if (magia[0] !== 0xFF || magia[1] !== 0xD8) return json({ error: 'Debe ser JPEG' }, 400);
   await env.R2_BUCKET.put(`marketing/carrusel/${postId}/${n}.jpg`, body, {
-    httpMetadata: { contentType: 'image/jpeg' },
+    httpMetadata: { contentType: 'image/jpeg' }, ...anotado,
   });
   // Un JPEG nuevo deja viejo el video de ese slide: se borra, para que el
   // publicador jamás mande la versión con audio de un diseño anterior.
   try { await env.R2_BUCKET.delete(`marketing/carrusel/${postId}/${n}.mp4`); } catch { /* no había */ }
   return json({ ok: true, n });
+}
+
+// ── LÁMINAS PUBLICABLES DE UN CARRUSEL UNIDO EN "SUBIR" (1-dic-2026) ─────────
+// El reloj y "Publicar ahora" solo publican marketing/carrusel/<pieza>/N.jpg (y
+// N.mp4 si la lámina es de video). Lo que se sube en "Subir" queda como
+// entregable (la tira, o un MP4 por lámina), así que al unirlo a su pieza el
+// navegador corta sus láminas (lib/laminas.js), las sube con ?origen=<entregable>
+// y cierra el juego aquí. ADAGIO, 1-dic: sus 54 láminas de diciembre se cortaron
+// a mano porque esto no existía.
+
+// Cierra el juego: confirma que estén las láminas 1..count y borra las que
+// sobren de un carrusel anterior (si no, el reloj publicaría 8 donde ahora van 6).
+async function handleCerrarLaminasPieza(request, env, postId) {
+  if (!env.R2_BUCKET) return json({ error: 'Almacenamiento no disponible' }, 503);
+  const post = await env.DB.prepare('SELECT id FROM mkt_posts WHERE id = ?').bind(postId).first();
+  if (!post) return json({ error: 'Pieza no encontrada' }, 404);
+  let b; try { b = await request.json(); } catch { return json({ error: 'JSON invalido' }, 400); }
+  const count = Number(b && b.count);
+  if (!Number.isInteger(count) || count < 1 || count > 10) return json({ error: 'count debe ir de 1 a 10.' }, 400);
+  const faltan = [];
+  for (let n = 1; n <= count; n++) {
+    let h = null;
+    try { h = await env.R2_BUCKET.head(`marketing/carrusel/${post.id}/${n}.jpg`); } catch { h = null; }
+    if (!h) faltan.push(n);
+  }
+  if (faltan.length) return json({ error: `Faltan las láminas ${faltan.join(', ')}: vuelve a intentarlo.`, faltan }, 409);
+  const lista = await env.R2_BUCKET.list({ prefix: `marketing/carrusel/${post.id}/` });
+  let quitadas = 0;
+  for (const o of (lista.objects || [])) {
+    const m = /\/(\d+)\.(jpe?g|mp4)$/i.exec(o.key);
+    if (m && Number(m[1]) > count) {
+      try { await env.R2_BUCKET.delete(o.key); quitadas++; } catch { /* noop */ }
+    }
+  }
+  return json({ ok: true, count, quitadas });
+}
+
+// El MP4 de la lámina N de un carrusel de VIDEO pasa de su entregable a la pieza
+// (marketing/carrusel/<pieza>/N.mp4) dentro de R2, sin volver a subirlo. Va
+// DESPUÉS de su JPEG: subir el JPEG borra el MP4 de esa lámina.
+async function handleCopiarVideoLamina(request, env, postId) {
+  if (!env.R2_BUCKET) return json({ error: 'Almacenamiento no disponible' }, 503);
+  let b; try { b = await request.json(); } catch { return json({ error: 'JSON invalido' }, 400); }
+  const n = Number(b && b.n);
+  if (!Number.isInteger(n) || n < 1 || n > 10) return json({ error: 'n debe ir de 1 a 10.' }, 400);
+  const post = await env.DB.prepare('SELECT id, client_id FROM mkt_posts WHERE id = ?').bind(postId).first();
+  if (!post) return json({ error: 'Pieza no encontrada' }, 404);
+  const d = await env.DB.prepare('SELECT id, client_id, type, slides_n FROM mkt_deliverables WHERE id = ?')
+    .bind(String((b && b.entregable_id) || '')).first();
+  if (!d || d.client_id !== post.client_id || d.type !== 'carrusel') return json({ error: 'Entregable no encontrado' }, 404);
+  if (n > (Number(d.slides_n) || 0)) return json({ error: `El carrusel no tiene la lámina ${n}.` }, 404);
+  const o = await env.R2_BUCKET.get(dlvSlideKey(d.id, n));
+  if (!o) return json({ error: `Falta el video de la lámina ${n}.` }, 404);
+  await env.R2_BUCKET.put(`marketing/carrusel/${post.id}/${n}.mp4`, o.body, {
+    httpMetadata: { contentType: 'video/mp4' }, customMetadata: { origen: d.id },
+  });
+  return json({ ok: true, n, tipo: 'video' });
+}
+
+// Quita de la pieza las láminas que salieron de esos entregables (las que llevan
+// su origen). Se llama cuando el entregable se suelta, se borra o cambia su
+// archivo: el reloj jamás debe publicar un carrusel que ya no es el de la pieza.
+// Lo que se subió de otro modo (el Estudio, a mano) no lleva origen y no se toca.
+async function borrarLaminasDeEntregable(env, postId, dlvIds) {
+  if (!env.R2_BUCKET || !postId) return 0;
+  const ids = new Set((Array.isArray(dlvIds) ? dlvIds : [dlvIds]).filter(Boolean).map(String));
+  if (!ids.size) return 0;
+  let quitadas = 0;
+  try {
+    const lista = await env.R2_BUCKET.list({ prefix: `marketing/carrusel/${postId}/` });
+    for (const o of (lista.objects || [])) {
+      // eslint-disable-next-line no-await-in-loop
+      const h = await env.R2_BUCKET.head(o.key);
+      const origen = h && h.customMetadata && h.customMetadata.origen;
+      if (origen && ids.has(String(origen))) {
+        // eslint-disable-next-line no-await-in-loop
+        await env.R2_BUCKET.delete(o.key);
+        quitadas++;
+      }
+    }
+  } catch (e) { console.error('[laminas] no se pudieron quitar', postId, e && e.message); }
+  return quitadas;
 }
 
 // La PORTADA del reel de una pieza: JPEG en R2 bajo marketing/portada/<id>.jpg
@@ -8126,12 +8233,14 @@ async function handleSincronizarEstado(url, env, session) {
   if (mes !== 'sin') {
     try {
       const r = await env.DB.prepare(
-        `SELECT id, type, title, video_ext, poster_ok, link, created_at FROM mkt_deliverables
+        `SELECT id, type, title, video_ext, poster_ok, slides_n, link, created_at FROM mkt_deliverables
          WHERE client_id = ? AND month = ? AND post_id IS NULL ORDER BY created_at`
       ).bind(c.id, mes).all();
       sueltos = (r.results || []).map((d) => ({
         id: d.id, tipo: d.type === 'carrusel' ? 'carrusel' : 'video', titulo: d.title || '',
         tiene_video: !!d.video_ext, tiene_tira: Number(d.poster_ok) === 1, link: d.link || null, creado: d.created_at,
+        // Carrusel de VIDEO: cuántas láminas MP4 tiene (para dejarlas listas al unirlo).
+        laminas: Number(d.slides_n) || 0,
       }));
     } catch { sueltos = []; }
   }
@@ -8280,11 +8389,22 @@ async function handleSincronizarVincular(request, env, session) {
   // Sin pieza = soltarlo (el "Deshacer" de un suelto que se había unido).
   if (!b.post_id) {
     await env.DB.prepare("UPDATE mkt_deliverables SET post_id = NULL, updated_at = datetime('now') WHERE id = ?").bind(d.id).run();
+    // Sus láminas publicables se van con él (si no, el reloj publicaría un carrusel suelto).
+    if (d.post_id && d.type === 'carrusel') await borrarLaminasDeEntregable(env, d.post_id, d.id);
     await logActivity(env, { client_id: d.client_id, post_id: d.post_id || null, session, action: 'deliverable.unlink', detail: d.title || d.type });
     return json({ ok: true, entregable_id: d.id, post_id: null });
   }
   const p = await env.DB.prepare('SELECT id, client_id, title FROM mkt_posts WHERE id = ?').bind(String((b && b.post_id) || '')).first();
   if (!p || p.client_id !== d.client_id) return json({ error: 'Esa pieza no es de la misma marca.' }, 400);
+  if (d.type === 'carrusel') {
+    // El carrusel que se reemplaza deja de ser el de la pieza: fuera sus láminas.
+    // Y si este venía de otra pieza, allá también se quitan las suyas.
+    const antes = await env.DB.prepare("SELECT id FROM mkt_deliverables WHERE post_id = ? AND type = 'carrusel' AND id != ?")
+      .bind(p.id, d.id).all();
+    const ids = ((antes && antes.results) || []).map((x) => x.id);
+    if (ids.length) await borrarLaminasDeEntregable(env, p.id, ids);
+    if (d.post_id && d.post_id !== p.id) await borrarLaminasDeEntregable(env, d.post_id, d.id);
+  }
   await env.DB.prepare("UPDATE mkt_deliverables SET post_id = NULL, updated_at = datetime('now') WHERE post_id = ? AND type = ? AND id != ?")
     .bind(p.id, d.type, d.id).run();
   await env.DB.prepare("UPDATE mkt_deliverables SET post_id = ?, updated_at = datetime('now') WHERE id = ?").bind(p.id, d.id).run();
