@@ -370,3 +370,30 @@ export async function multipartUpload(api, base, src, onProgress, opts = {}) {
   }
   return res;
 }
+
+// Dónde vive el video de una pieza (1-dic-2026). Si la pieza tiene un
+// ENTREGABLE con video, ese es SU video para todo: el feed, la vista del
+// cliente y el publicador (videoFirmadoDePieza) lo prefieren al subido directo
+// a la pieza. "Cambiar video" tiene que reemplazar ESE archivo: antes subía a
+// la pieza y el entregable viejo seguía ganando, así que el video "no se
+// cambiaba" y se habría publicado el anterior (REGENERIS). Mismo criterio que
+// el servidor: el entregable con video más reciente. La lista se pide al
+// momento para no decidir con una copia vieja. Devuelve { base, entregable }:
+// `base` va directo a multipartUpload; `entregable` (id o null) dice qué
+// respondió el servidor (un entregable NO es una pieza: no va al store).
+export async function destinoVideo(api, post, marca) {
+  let lista;
+  try {
+    const r = await api.get(`/deliverables?client_id=${encodeURIComponent(marca || post.client_id || '')}`);
+    lista = (r && r.deliverables) || [];
+  } catch {
+    // Sin saber dónde vive el video, subirlo a ciegas lo dejaría sin usar.
+    throw new Error(T('No se pudo revisar el video actual de esta pieza. Vuelve a intentarlo.', "Could not check this piece's current video. Try again."));
+  }
+  const d = lista
+    .filter((x) => x.post_id === post.id && x.video_url)
+    .sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')))[0];
+  return d
+    ? { base: `/deliverables/${encodeURIComponent(d.id)}/video`, entregable: d.id }
+    : { base: `/posts/${encodeURIComponent(post.id)}/video`, entregable: null };
+}

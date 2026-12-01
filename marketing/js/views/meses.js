@@ -41,7 +41,7 @@ import { buildInsertUpdates } from '../kanban/move-sheet.js?v=202612011825';
 import { abrirGuion, cerrarGuion, vaciarPortapapeles as vaciarPortapapelesEn } from '../lib/guion-drawer.js?v=202612011825';
 // Mismo mecanismo de subida que Entregables (por partes, sin tope de 100 MB).
 import {
-  MAX_VIDEO_MB, screenVideoFiles, msgUnplayable, msgHevc, multipartUpload,
+  MAX_VIDEO_MB, screenVideoFiles, msgUnplayable, msgHevc, multipartUpload, destinoVideo,
 } from '../lib/video-upload.js?v=202612011825';
 
 // Colores de los chips de grabacion (los de su Notion):
@@ -882,10 +882,13 @@ function openUrlSheet(post, field, title, { allowUpload = false } = {}) {
           upHint.classList.remove('meses-urlhelp--error');
           upHint.textContent = `${T('Subiendo…', 'Uploading…')} 0%`;
           try {
-            const updated = await multipartUpload(api, `/posts/${post.id}/video`, ok[0], (p) => {
+            // Al video que de verdad usa la pieza: si vive en su entregable, se
+            // reemplaza ahí (si no, el entregable viejo le seguía ganando).
+            const dest = await destinoVideo(api, post);
+            const updated = await multipartUpload(api, dest.base, ok[0], (p) => {
               upHint.textContent = p >= 100 ? T('Procesando…', 'Processing…') : `${T('Subiendo…', 'Uploading…')} ${p}%`;
             });
-            if (updated) ctx.store.upsertPost(updated);
+            if (updated && !dest.entregable) ctx.store.upsertPost(updated);
             close({ source: 'save' });
             ctx.toast(T('Video subido.', 'Video uploaded.'), { type: 'success' });
           } catch (e) {

@@ -6569,11 +6569,15 @@ async function route(request, env, authCtx) {
     let video = null;
     try {
       const d = await env.DB.prepare(
-        'SELECT id FROM mkt_deliverables WHERE post_id = ? AND video_ext IS NOT NULL ORDER BY updated_at DESC LIMIT 1'
+        'SELECT id, updated_at FROM mkt_deliverables WHERE post_id = ? AND video_ext IS NOT NULL ORDER BY updated_at DESC LIMIT 1'
       ).bind(post.id).first();
       if (d) {
         const fv = await firmaEntregable(env, d.id);
-        video = `https://ivaestudios.com/api/marketing/publico/entregable/${d.id}/video?f=${fv}`;
+        // &v= (1-dic-2026): al CAMBIAR el video la URL firmada no cambia y el
+        // navegador lo guarda una hora; sin el sello el feed seguía enseñando
+        // el video anterior. La ruta pública solo revisa `f`.
+        const v = String(d.updated_at || '').replace(/\D/g, '');
+        video = `https://ivaestudios.com/api/marketing/publico/entregable/${d.id}/video?f=${fv}${v ? `&v=${v}` : ''}`;
       }
     } catch { video = null; }
     // Versión ligera para VER (30-nov-2026). En consulta aparte a propósito: si

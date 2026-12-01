@@ -34,7 +34,7 @@ import { icon } from '../shell/icons.js?v=202612011825';
 import { T, isEN } from '../shell/i18n.js?v=202612011825';
 import { openSheet } from '../shell/sheet.js?v=202612011825';
 import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612011825';
-import { multipartUpload } from '../lib/video-upload.js?v=202612011825';
+import { multipartUpload, destinoVideo } from '../lib/video-upload.js?v=202612011825';
 
 const VIEW_ID = 'contenido';
 
@@ -423,15 +423,27 @@ function acciones(p, e) {
   return fila;
 }
 
+// "Cambiar video" reemplaza el archivo donde de verdad vive el video de la
+// pieza (destinoVideo, lib/video-upload.js). Después de cambiarlo, el
+// entregable se vuelve a pedir (trae el sello nuevo) o, si se subió directo,
+// la pieza se actualiza en el store. OJO: lo que responde el entregable NO es
+// una pieza; meterlo al store crearía una falsa.
+function trasSubirVideo(p, dest, r) {
+  if (dest.entregable) { if (marcaId) dlvMarca.delete(marcaId); }
+  else if (r && r.id && ctx && ctx.store) ctx.store.upsertPost?.(r);
+  medios.delete(p.id);
+}
+
 async function subirVideo(p, archivo, boton) {
   const f = archivo.files && archivo.files[0];
   if (!f) return;
   const txt = boton.querySelector('span');
   boton.classList.add('is-cargando');
   try {
-    const r = await multipartUpload(api, `/posts/${encodeURIComponent(p.id)}/video`, f, (pct) => { txt.textContent = T(`Subiendo ${Math.round(pct)}%`, `Uploading ${Math.round(pct)}%`); });
-    if (r && r.id) ctx.store.upsertPost?.(r);
-    medios.delete(p.id);
+    txt.textContent = T('Preparando…', 'Preparing…');
+    const dest = await destinoVideo(api, p, marcaId);
+    const r = await multipartUpload(api, dest.base, f, (pct) => { txt.textContent = T(`Subiendo ${Math.round(pct)}%`, `Uploading ${Math.round(pct)}%`); });
+    trasSubirVideo(p, dest, r);
     toast(T('Video subido. Ya se ve en la publicación.', 'Video uploaded.'), 'success');
   } catch (err) {
     toast((err && err.message) || T('No se pudo subir el video', 'Could not upload the video'), 'error');
@@ -925,11 +937,11 @@ function revisarVideo(p) {
 }
 // Sube el video final de una pieza y avisa. `txt` (opcional) enseña el avance.
 async function subirVideoPieza(p, f, txt) {
-  const st = ctx && ctx.store;
   try {
-    const r = await multipartUpload(api, `/posts/${encodeURIComponent(p.id)}/video`, f, (pct) => { if (txt) txt.textContent = T(`Subiendo ${Math.round(pct)}%`, `Uploading ${Math.round(pct)}%`); });
-    medios.delete(p.id);
-    if (r && r.id && st) st.upsertPost?.(r);
+    if (txt) txt.textContent = T('Preparando…', 'Preparing…');
+    const dest = await destinoVideo(api, p, marcaId);
+    const r = await multipartUpload(api, dest.base, f, (pct) => { if (txt) txt.textContent = T(`Subiendo ${Math.round(pct)}%`, `Uploading ${Math.round(pct)}%`); });
+    trasSubirVideo(p, dest, r);
     if (!medios.has(p.id)) pedirMedio(p.id);
     toast(T('Video subido. Ya se ve en la publicación.', 'Video uploaded.'), 'success');
     return true;
