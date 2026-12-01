@@ -19,9 +19,9 @@ import {
   CONTENT_TYPES, APPROVALS, PRIORITIES,
   contentTypeLabel, approvalLabel,
   fmtDate, parseDate, avatar,
-} from '../api.js?v=202612010220';
-import { icon } from '../shell/icons.js?v=202612010220';
-import { T, isEN } from '../shell/i18n.js?v=202612010220';
+} from '../api.js?v=202612011145';
+import { icon } from '../shell/icons.js?v=202612011145';
+import { T, isEN } from '../shell/i18n.js?v=202612011145';
 
 export const DEFAULT_CARD_FIELDS = {
   fecha: true,
