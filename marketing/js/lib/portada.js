@@ -18,10 +18,10 @@
 // abrirPortada({ postId, offset, videoLocal, guardarOffset(ms|null), alCambiar({ portada, offset }) })
 // ============================================================================
 
-import { el, api, toast } from '../api.js?v=202612011145';
-import { openSheet } from '../shell/sheet.js?v=202612011145';
-import { icon } from '../shell/icons.js?v=202612011145';
-import { T } from '../shell/i18n.js?v=202612011145';
+import { el, api, toast } from '../api.js?v=202612011202';
+import { openSheet } from '../shell/sheet.js?v=202612011202';
+import { icon } from '../shell/icons.js?v=202612011202';
+import { T } from '../shell/i18n.js?v=202612011202';
 
 // Tipos que NO llevan portada de reel: fotos, carruseles e historias.
 const SIN_PORTADA = ['post', 'carrusel', 'historia', 'foto'];
@@ -35,7 +35,7 @@ const MAX_BYTES = 8 * 1024 * 1024; // el mismo tope del servidor
 export function cssPortada() {
   const ya = [...document.querySelectorAll('link[rel="stylesheet"]')].some((l) => (l.getAttribute('href') || '').includes('/marketing/css/portada.css'));
   if (ya) return;
-  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/portada.css?v=202612011145' }));
+  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/portada.css?v=202612011202' }));
 }
 
 // 2.4 s → "0:02.4"

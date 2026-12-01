@@ -22,14 +22,14 @@
 // TikTok y YouTube exigen decisiones de una persona (privacidad, contenido para
 // niños): se piden con las MISMAS hojas del editor (editor/canales.js).
 // ============================================================================
-import { el, toast, api } from '../api.js?v=202612011145';
-import * as store from '../shell/store.js?v=202612011145';
-import { icon, iconMarca } from '../shell/icons.js?v=202612011145';
-import { T, isEN } from '../shell/i18n.js?v=202612011145';
-import { openSheet, confirmar } from '../shell/sheet.js?v=202612011145';
-import { multipartUpload, screenVideoFiles, msgUnplayable, msgHevc, fileExt } from '../lib/video-upload.js?v=202612011145';
-import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube } from '../editor/canales.js?v=202612011145';
-import { abrirPortada } from '../lib/portada.js?v=202612011145';
+import { el, toast, api } from '../api.js?v=202612011202';
+import * as store from '../shell/store.js?v=202612011202';
+import { icon, iconMarca } from '../shell/icons.js?v=202612011202';
+import { T, isEN } from '../shell/i18n.js?v=202612011202';
+import { openSheet, confirmar } from '../shell/sheet.js?v=202612011202';
+import { multipartUpload, screenVideoFiles, msgUnplayable, msgHevc, fileExt } from '../lib/video-upload.js?v=202612011202';
+import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube } from '../editor/canales.js?v=202612011202';
+import { abrirPortada } from '../lib/portada.js?v=202612011202';
 
 const SECCIONES = ['subir', 'programado', 'publicado', 'redes'];
 // Lo que ya NO está en Subir.
@@ -1496,7 +1496,7 @@ function pintar() {
 function asegurarCss() {
   const ya = [...document.querySelectorAll('link[rel="stylesheet"]')].some((l) => (l.getAttribute('href') || '').includes('/marketing/css/creador.css'));
   if (ya) return;
-  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/creador.css?v=202612011145' }));
+  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/creador.css?v=202612011202' }));
 }
 
 // Avisar antes de cerrar la pestaña con una subida a medias.
