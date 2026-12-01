@@ -19,15 +19,15 @@ import {
   el, api,
   statusBadge, approvalBadge, chip,
   fmtDate, avatar, isClientRole,
-} from '../api.js?v=202612011825';
-import { pickFrom } from '../shell/sheet.js?v=202612011825';
-import * as store from '../shell/store.js?v=202612011825';
-import * as checklistService from '../services/checklist.js?v=202612011825';
-import { rowButton, rowSwitch, rowUrl, rowTextExpand, emptyValue } from './fields.js?v=202612011825';
-import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube, openYouTubeVideoSheet } from './canales.js?v=202612011825';
-import { applyChecklistTemplate, contentTypeLabel } from './templates.js?v=202612011825';
-import { T } from '../shell/i18n.js?v=202612011825';
-import { abrirPortada, llevaPortada, textoPortada, cssPortada, mismoOrigen } from '../lib/portada.js?v=202612011825';
+} from '../api.js?v=202612011846';
+import { pickFrom } from '../shell/sheet.js?v=202612011846';
+import * as store from '../shell/store.js?v=202612011846';
+import * as checklistService from '../services/checklist.js?v=202612011846';
+import { rowButton, rowSwitch, rowUrl, rowTextExpand, emptyValue } from './fields.js?v=202612011846';
+import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube, openYouTubeVideoSheet } from './canales.js?v=202612011846';
+import { applyChecklistTemplate, contentTypeLabel } from './templates.js?v=202612011846';
+import { T } from '../shell/i18n.js?v=202612011846';
+import { abrirPortada, llevaPortada, textoPortada, cssPortada, mismoOrigen } from '../lib/portada.js?v=202612011846';
 
 export function mount(host, ed) {
   const { ctx } = ed;

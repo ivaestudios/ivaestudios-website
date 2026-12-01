@@ -5,7 +5,7 @@
 // cliente en el hilo de comentarios. La vista del cliente NO cambia: el modo se
 // prende solo mientras esta pestaña está montada.
 // ============================================================================
-import contenido, { ponerModo } from './contenido.js?v=202612011825';
+import contenido, { ponerModo } from './contenido.js?v=202612011846';
 
 export default {
   id: 'agencia',
