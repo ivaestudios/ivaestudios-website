@@ -7,8 +7,8 @@
 // 2026-08-06: con varias revisoras por marca, ver quién hizo qué y dónde).
 // ============================================================================
 
-import { T } from '../shell/i18n.js?v=202612011344';
-import { statusLabel } from '../api.js?v=202612011344';
+import { T } from '../shell/i18n.js?v=202612011355';
+import { statusLabel } from '../api.js?v=202612011355';
 
 // Verbos del feed en es-MX (espejo de logActivity del backend).
 export const ACTION_LABELS = {

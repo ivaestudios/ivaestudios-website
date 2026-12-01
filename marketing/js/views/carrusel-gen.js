@@ -13,14 +13,14 @@
 //
 // TODO EN EL NAVEGADOR: nada se sube a ningún servidor.
 // ============================================================================
-import { el, clear, toast, api } from '../api.js?v=202612011344';
-import { icon } from '../shell/icons.js?v=202612011344';
-import { T } from '../shell/i18n.js?v=202612011344';
-import * as store from '../shell/store.js?v=202612011344';
-import { analizarCarrusel } from '../lib/fotometro.js?v=202612011344';
-import { detectarCaras, resumenCaras } from '../lib/caras.js?v=202612011344';
-import { slidesFromPost } from '../editor/slides.js?v=202612011344';
-import { PLANTILLAS, plantillaPorId, PLANTILLA_POR_DEFECTO, fechaCorta } from '../lib/plantillas.js?v=202612011344';
+import { el, clear, toast, api } from '../api.js?v=202612011355';
+import { icon } from '../shell/icons.js?v=202612011355';
+import { T } from '../shell/i18n.js?v=202612011355';
+import * as store from '../shell/store.js?v=202612011355';
+import { analizarCarrusel } from '../lib/fotometro.js?v=202612011355';
+import { detectarCaras, resumenCaras } from '../lib/caras.js?v=202612011355';
+import { slidesFromPost } from '../editor/slides.js?v=202612011355';
+import { PLANTILLAS, plantillaPorId, PLANTILLA_POR_DEFECTO, fechaCorta } from '../lib/plantillas.js?v=202612011355';
 
 const W = 1080;
 const H = 1350;
