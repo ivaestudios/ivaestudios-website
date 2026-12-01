@@ -16,7 +16,7 @@
 // ============================================================================
 
 import {
-  el,
+  el, api,
   statusBadge, approvalBadge, chip,
   fmtDate, avatar, isClientRole,
 } from '../api.js?v=202612010220';
@@ -27,6 +27,7 @@ import { rowButton, rowSwitch, rowUrl, rowTextExpand, emptyValue } from './field
 import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube, openYouTubeVideoSheet } from './canales.js?v=202612010220';
 import { applyChecklistTemplate, contentTypeLabel } from './templates.js?v=202612010220';
 import { T } from '../shell/i18n.js?v=202612010220';
+import { abrirPortada, llevaPortada, textoPortada, cssPortada, mismoOrigen } from '../lib/portada.js?v=202612010220';
 
 export function mount(host, ed) {
   const { ctx } = ed;
@@ -279,6 +280,39 @@ export function mount(host, ed) {
     onToggle: (next) => { ed.setField('also_instagram', next ? 1 : 0, { immediate: true }); refreshAll(); return true; },
   });
 
+  // ── Portada del reel en Instagram (1-dic-2026) ───────────────────────────
+  // Israel: "necesito poner portadas cuando se publique en Instagram". El
+  // publicador ya la mandaba (cover_url); faltaba dónde elegirla: un cuadro
+  // del video o una imagen subida (lib/portada.js).
+  const portada = { url: null, cargada: false, pidiendo: false };
+  const igApagado = (p) => p.also_instagram != null && Number(p.also_instagram) === 0;
+  function cargarPortada() {
+    if (portada.cargada || portada.pidiendo || esCliente || !llevaPortada(post())) return;
+    portada.pidiendo = true;
+    api.get(`/posts/${encodeURIComponent(ed.postId)}/slides`)
+      .then((r) => { portada.url = mismoOrigen(r && r.portada) || null; })
+      .catch(() => { /* se queda "Primer cuadro" hasta abrir la hoja */ })
+      .finally(() => { portada.pidiendo = false; portada.cargada = true; try { rPortada.refresh(); } catch { /* noop */ } });
+  }
+  const rPortada = rowButton({
+    label: T('Portada en Instagram', 'Instagram cover'),
+    render: (v) => {
+      if (portada.url) v.appendChild(el('img', { class: 'pt-fila-mini', src: portada.url, alt: '' }));
+      v.appendChild(el('span', { class: 'edrow__plain', text: portada.cargada ? textoPortada({ portada: portada.url, offset: post().thumb_offset }) : '…' }));
+    },
+    onTap: () => abrirPortada({
+      postId: ed.postId,
+      offset: post().thumb_offset,
+      guardarOffset: (ms) => {
+        const antes = post().thumb_offset == null ? null : Number(post().thumb_offset);
+        if (antes === ms) return true;
+        ed.setField('thumb_offset', ms);
+        return ed.flush();
+      },
+      alCambiar: ({ portada: url }) => { portada.url = url || null; portada.cargada = true; rPortada.refresh(); },
+    }),
+  });
+
   // ── Tambien en Facebook (staff) ───────────────────────────────────────────
   // La pieza aprobada se publica a Instagram y, con este interruptor, TAMBIEN
   // a la pagina de Facebook conectada de la marca (Conexiones). El campo
@@ -404,6 +438,8 @@ export function mount(host, ed) {
   // Las filas de opciones solo existen cuando su canal está encendido.
   function sincronizarCanales() {
     const p = post();
+    rPortada.el.hidden = !llevaPortada(p) || igApagado(p);
+    if (!rPortada.el.hidden && (ed.getClient() || {}).ig_username) cargarPortada();
     rTikTokOpts.el.hidden = !p.also_tiktok;
     rYouTubeOpts.el.hidden = !p.also_youtube;
     rYouTubeVideo.el.hidden = !p.yt_video_id;
@@ -476,14 +512,14 @@ export function mount(host, ed) {
 
   rows.push(
     rEstado, rFecha, rHora, rPlataforma, rTipo, rInspo, rVideo,
-    ...(esCliente ? [] : [...(aprobacionActiva ? [rAprobacion] : []), rGrabacion, rPersona, ...(aprobacionActiva ? [rVisible] : []), rProgramar, rInstagram, rFacebook, rTikTok, rTikTokOpts, rYouTube, rYouTubeOpts, rYouTubeVideo, rLinkedIn, rLinkedInDest, rPinterest, rNotas, ...personRows]),
+    ...(esCliente ? [] : [...(aprobacionActiva ? [rAprobacion] : []), rGrabacion, rPersona, ...(aprobacionActiva ? [rVisible] : []), rProgramar, rInstagram, rPortada, rFacebook, rTikTok, rTikTokOpts, rYouTube, rYouTubeOpts, rYouTubeVideo, rLinkedIn, rLinkedInDest, rPinterest, rNotas, ...personRows]),
   );
 
   addSection(T('Flujo', 'Flow'), [rEstado.el, ...(esCliente || !aprobacionActiva ? [] : [rAprobacion.el]), rFecha.el, rHora.el]);
   addSection(T('Formato', 'Format'), [rPlataforma.el, rTipo.el, ...(esCliente ? [] : [rGrabacion.el, rPersona.el])]);
   if (!esCliente && aprobacionActiva) addSection(T('Cliente', 'Client'), [rVisible.el]);
   const igConectado = !!((ed.getClient() || {}).ig_username);
-  if (!esCliente) addSection(T('Redes', 'Distribution'), [rProgramar.el, ...(igConectado ? [rInstagram.el] : []), rFacebook.el, rTikTok.el, rTikTokOpts.el, rYouTube.el, rYouTubeOpts.el, rYouTubeVideo.el, rLinkedIn.el, rLinkedInDest.el, rPinterest.el, avisoEspera, avisoCanales]);
+  if (!esCliente) { cssPortada(); addSection(T('Redes', 'Distribution'), [rProgramar.el, ...(igConectado ? [rInstagram.el, rPortada.el] : []), rFacebook.el, rTikTok.el, rTikTokOpts.el, rYouTube.el, rYouTubeOpts.el, rYouTubeVideo.el, rLinkedIn.el, rLinkedInDest.el, rPinterest.el, avisoEspera, avisoCanales]); }
   addSection(T('Enlaces', 'Links'), [rInspo.el, rVideo.el]);
   if (!esCliente) addSection(T('Notas', 'Notes'), [rNotas.el, ...personRows.map((r) => r.el)]);
 

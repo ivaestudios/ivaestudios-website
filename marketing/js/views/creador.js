@@ -29,6 +29,7 @@ import { T, isEN } from '../shell/i18n.js?v=202612010220';
 import { openSheet, confirmar } from '../shell/sheet.js?v=202612010220';
 import { multipartUpload, screenVideoFiles, msgUnplayable, msgHevc, fileExt } from '../lib/video-upload.js?v=202612010220';
 import { openTikTokSheet, openYouTubeSheet, resumenTikTok, resumenYouTube } from '../editor/canales.js?v=202612010220';
+import { abrirPortada } from '../lib/portada.js?v=202612010220';
 
 const SECCIONES = ['subir', 'programado', 'publicado', 'redes'];
 // Lo que ya NO está en Subir.
@@ -72,6 +73,7 @@ const medios = new Map();       // id -> Promise | { video, slides, portada }
 const minis = new Map();        // id|clase -> nodo de miniatura (no se recarga en cada repintado)
 const borradores = new Map();   // id -> lo que la persona va eligiendo antes de programar
 const duraciones = new Map();   // id -> segundos
+const portadas = new Map();     // id -> portada elegida en esta sesión (se ve antes que el video local)
 let cola = Promise.resolve();   // las subidas van de una en una
 
 // ── Utilidades ────────────────────────────────────────────────────────────────
@@ -372,6 +374,7 @@ function llenarMini(n) {
   n.dataset.lleno = '1';
   const id = n.dataset.id;
   const s = subidas.get(id);
+  if (portadas.get(id)) { ponerMedio(n, { img: portadas.get(id) }); return; }
   if (s && s.url) { ponerMedio(n, s.tipo === 'foto' ? { img: s.url } : { video: s.url }); return; }
   traerMedio(id).then((m) => {
     if (!m) { n.classList.add('is-vacio'); return; }
@@ -398,6 +401,41 @@ function ponerMedio(n, { img, video }) {
     }, { once: true });
     n.prepend(v);
   }
+}
+
+// Portada nueva o quitada: las miniaturas de esa pieza se vuelven a llenar.
+function refrescarMinis(id) {
+  for (const [key, n] of minis) {
+    if (!key.startsWith(`${id}|`)) continue;
+    n.querySelectorAll('img, video').forEach((x) => x.remove());
+    delete n.dataset.lleno;
+    n.classList.remove('is-vacio');
+    llenarMini(n);
+  }
+}
+
+// ── Portada del reel (1-dic-2026): "Editar portada", como en Instagram ───────
+function abrirPortadaDe(id) {
+  const p = pieza(id);
+  if (!p) return;
+  const s = subidas.get(id);
+  abrirPortada({
+    postId: id,
+    offset: p.thumb_offset,
+    videoLocal: s && s.url && s.tipo !== 'foto' ? s.url : null,
+    guardarOffset: async (ms) => {
+      const ahora = pieza(id) || p;
+      const antes = ahora.thumb_offset == null ? null : Number(ahora.thumb_offset);
+      if (antes === ms) return true;
+      return !!(await store.patchPost(id, { thumb_offset: ms }));
+    },
+    alCambiar: ({ portada }) => {
+      if (portada) portadas.set(id, portada);
+      else portadas.delete(id);
+      medios.delete(id);   // la próxima vez se pide con la portada nueva
+      refrescarMinis(id);
+    },
+  });
 }
 
 // ── Subir archivos ────────────────────────────────────────────────────────────
@@ -970,8 +1008,15 @@ function abrirPublicar(id) {
       titulo.addEventListener('input', () => { b.titulo = titulo.value; });
       const dur = duraciones.get(id);
       const meta = [dur ? fmtDur(dur) : null, esFoto(p0) ? T('foto', 'photo') : T('video', 'video'), T('original guardado', 'original kept')].filter(Boolean).join(' · ');
+      // En un video, la miniatura ES el botón de la portada (como en Instagram).
+      const cara = esFoto(p0)
+        ? mini(p0, 'cr-mini--pub')
+        : el('button', { type: 'button', class: 'cr-pub__cover', onclick: () => abrirPortadaDe(id) }, [
+          mini(p0, 'cr-mini--pub'),
+          el('span', { class: 'cr-pub__cover-t', text: T('Editar portada', 'Edit cover') }),
+        ]);
       const arriba = el('div', { class: 'cr-pub__arriba' }, [
-        mini(p0, 'cr-mini--pub'),
+        cara,
         el('div', { class: 'cr-pub__campos' }, [
           el('label', { class: 'cr-lbl', for: `cr-t-${id}`, text: T('Título', 'Title') }),
           titulo,

@@ -220,6 +220,16 @@
 /* ── Hoja Publicar ──────────────────────────────────────────────────────── */
 .cr-pub { display: flex; flex-direction: column; gap: 14px; }
 .cr-pub__arriba { display: flex; gap: 14px; align-items: stretch; }
+/* "Editar portada" sobre la miniatura, como en Instagram (1-dic-2026). */
+.cr-pub__cover { position: relative; flex: none; align-self: flex-start; padding: 0; border: 0; background: none; border-radius: 12px; cursor: pointer; color: inherit; }
+.cr-pub__cover:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.cr-pub__cover .cr-mini__dur { top: 5px; bottom: auto; }
+.cr-pub__cover-t {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none;
+  display: block; padding: 24px 6px 8px; border-radius: 0 0 12px 12px; text-wrap: balance;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .74));
+  color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center;
+}
 .cr-pub__campos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
 .cr-pub__campos .input { min-height: 46px; font-size: 16px; }
 .cr-pub__meta { font-size: 13px; color: var(--text-dim); }

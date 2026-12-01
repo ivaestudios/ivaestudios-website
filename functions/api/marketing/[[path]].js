@@ -500,6 +500,9 @@ const POST_V2_FIELDS = [
   'also_pinterest', 'pin_post_id', 'pin_error',
   // Instagram por pieza (13-nov-2026): 0 = no sale en Instagram; NULL = como siempre.
   'also_instagram',
+  // Portada del reel (1-dic-2026): el segundo elegido del video. Se guardaba
+  // pero no volvía, así que la app lo perdía al refrescar la pieza.
+  'thumb_offset',
 ];
 
 const CONTENT_TYPES = ['reel', 'post', 'tiktok', 'informativo', 'carrusel', 'experiencia', 'pauta', 'tratamientos', 'historia', 'foto'];
@@ -6579,6 +6582,11 @@ async function route(request, env, authCtx) {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
     return handleUploadPortada(request, env, parts[1]);
   }
+  // Quitar la portada (1-dic-2026): el reel vuelve al cuadro del video.
+  if (parts[0] === 'posts' && parts.length === 3 && parts[2] === 'portada' && method === 'DELETE') {
+    if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    return handleBorrarPortada(env, parts[1]);
+  }
   // SUBIR VIDEOS QUE SE COLOCAN SOLOS (agencias, 1-dic-2026): estado del mes,
   // reconocer un video y crear la pieza de un video nuevo. Solo equipo.
   if (parts[0] === 'sincronizar' && parts.length === 2) {
@@ -6870,6 +6878,16 @@ async function handleUploadPortada(request, env, postId) {
   });
   const f = await firmaEntregable(env, `portada-${postId}.jpg`);
   return json({ ok: true, url: `https://ivaestudios.com/api/marketing/publico/portada/${postId}/${f}.jpg` });
+}
+
+// Quita la portada del reel (staff). Sin imagen, el publicador usa el
+// cuadro del video (thumb_offset, que la app guarda aparte).
+async function handleBorrarPortada(env, postId) {
+  if (!env.R2_BUCKET) return json({ error: 'Almacenamiento no disponible' }, 503);
+  const post = await env.DB.prepare('SELECT id FROM mkt_posts WHERE id = ?').bind(postId).first();
+  if (!post) return json({ error: 'Pieza no encontrada' }, 404);
+  await env.R2_BUCKET.delete(`marketing/portada/${post.id}.jpg`);
+  return json({ ok: true });
 }
 
 // Sirve la portada con firma válida (Meta la baja de aquí).
