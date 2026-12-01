@@ -29,12 +29,12 @@
 //   · decidir     → POST /posts/:id/approve · /request-changes
 //   · guion       → PATCH /posts/:id { hook, body, cta }
 // ============================================================================
-import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202612010104';
-import { icon } from '../shell/icons.js?v=202612010104';
-import { T, isEN } from '../shell/i18n.js?v=202612010104';
-import { openSheet } from '../shell/sheet.js?v=202612010104';
-import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612010104';
-import { multipartUpload } from '../lib/video-upload.js?v=202612010104';
+import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202612010149';
+import { icon } from '../shell/icons.js?v=202612010149';
+import { T, isEN } from '../shell/i18n.js?v=202612010149';
+import { openSheet } from '../shell/sheet.js?v=202612010149';
+import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612010149';
+import { multipartUpload } from '../lib/video-upload.js?v=202612010149';
 
 const VIEW_ID = 'contenido';
 
@@ -962,21 +962,30 @@ function filaSubida(p) {
     boton,
   ]);
 }
-function abrirSubida() {
+// "Subir videos" (1-dic-2026, pedido de la dueña sobre el diseño v3 del
+// 22-nov): se eligen TODOS los videos del mes y cada uno se une solo a su
+// pieza; los nuevos crean su pieza con guion y descripción, y arriba avisa
+// qué guiones siguen sin video. Vive en views/subir-agencia.js. Lo de antes
+// (el video de cada pieza, uno por uno) queda adentro, como opción.
+function listaManualSubida() {
   const lista = piezasDelMes().filter(esVideoAg);
-  const mes = textoMes(mesFeed);
-  openSheet({
-    title: T('Subir videos', 'Upload videos'),
-    mode: 'menu',
-    build(body) {
-      if (!lista.length) {
-        body.appendChild(el('p', { class: 'ig-subida__nota', text: T(`${mes}: esta marca no tiene piezas de video.`, `${mes}: this brand has no video pieces.`) }));
-        return;
-      }
-      body.appendChild(el('p', { class: 'ig-subida__nota', text: T(`${mes}. Elige el video de cada pieza: se sube directo a su publicación.`, `${mes}. Choose the video for each piece: it goes straight to its post.`) }));
-      body.appendChild(el('div', { class: 'ig-subida' }, lista.map(filaSubida)));
-    },
-  });
+  if (!lista.length) return el('p', { class: 'ig-subida__nota', text: T(`${textoMes(mesFeed)}: esta marca no tiene piezas de video.`, `${textoMes(mesFeed)}: this brand has no video pieces.`) });
+  return el('div', { class: 'ig-subida' }, lista.map(filaSubida));
+}
+function abrirSubida() {
+  asegurarMesFeed();
+  const mes = mesFeed || 'sin';
+  import('./subir-agencia.js?v=202612010149')
+    .then((m) => m.abrirSubidaAgencia({
+      marcaId, mes, mesTexto: textoMes(mes),
+      manual: listaManualSubida,
+      alCambiar: ({ postId, entregable } = {}) => {
+        if (entregable && marcaId) dlvMarca.delete(marcaId);
+        if (postId) { medios.delete(postId); pedirMedio(postId); }
+        pintar();
+      },
+    }))
+    .catch(() => toast(T('No se pudo abrir Subir videos. Recarga la página.', 'Could not open Upload videos. Reload the page.'), 'error'));
 }
 
 // ── Calendario de la AGENCIA (22-nov-2026, diseño aprobado por Vianey) ─────
@@ -1104,6 +1113,7 @@ function filaCal(p, n) {
       el('b', {}, [el('span', { class: 'ig-cal__num', text: `${contentTypeLabel(tipo || 'reel')} ${n} · ` }), tituloCorto(p)]),
       el('small', {}, [cuando, el('span', { class: 'solo-cel', text: ` · ${e.txt}` })]),
     ]),
+    esNuevaIa(p) ? el('span', { class: 'ig-cal__nueva', title: T('La creó la IA al subir su video: revísala', 'AI created it from its video: review it'), text: T('Nueva', 'New') }) : null,
     badgeCal(p),
     videoCal(p),
     el('span', { class: 'ig-estado ig-cal__estado solo-compu', dataset: { k: e.k }, text: e.txt }),
@@ -1113,6 +1123,7 @@ function filaCal(p, n) {
   if (abiertasCal.has(p.id)) item.appendChild(desgloseCal(p));
   return item;
 }
+const esNuevaIa = (p) => Array.isArray(p.tags) && p.tags.includes('Nueva (IA)');
 function badgeCal(p) {
   const s = el('span', { class: 'ig-cal__com', dataset: { comDe: p.id } });
   pintarBadgeCal(s, p.id);
@@ -1469,8 +1480,8 @@ async function montarSub(nombre) {
   cuerpoEl.appendChild(host);
   try {
     const mod = nombre === 'metricas'
-      ? await import('./metricas.js?v=202612010104')
-      : await import('./conexiones.js?v=202612010104');
+      ? await import('./metricas.js?v=202612010149')
+      : await import('./conexiones.js?v=202612010149');
     if (!rootEl || pestana !== nombre) return;
     const vista = mod.default;
     vista.mount(host, ctx);
@@ -1589,7 +1600,7 @@ function ensureCss() {
   if (has) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/marketing/css/contenido.css?v=202612010104';
+  link.href = '/marketing/css/contenido.css?v=202612010149';
   document.head.appendChild(link);
 }
 

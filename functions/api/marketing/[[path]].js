@@ -55,6 +55,7 @@ import { handleMonthlyReport } from './_enterprise.js';
 import { detectPlatform, resolveVideo, isAllowedMediaHost, suggestName, mediaHeadersFor, buscarPinterest, fotosDePin } from './_downloader.js';
 import { pedirMes } from './_mes-ia.js';
 import { leerEntregable, escribirCopy, escribirDescripcion } from './_entregable-ia.js';
+import { TIPOS_VIDEO as TIPOS_VIDEO_SYNC, tokens as tokensSync, puntuar as puntuarSync, textoDePieza, pistaDeNombre, nombreLegible, transcribir as transcribirSync, identificarConClaude } from './_sincronizar.js';
 import { publicarEnInstagram, ahoraCancun, estadoContenedor, publicarContenedorExistente } from './_publicador.js';
 import { handleFbLogin, handleFbCallback, handleFbPick, handleFbMetrics, handleFbDisconnect, publicarEnFacebook } from './_facebook.js';
 import { handleAdsLogin, handleAdsCallback, handleAdsPick, handleAdsEstado, handleAdsCampanas, handleAdsRevisar, handleAdsBitacora, handleAdsAjustes, handleAdsOpciones, handleAdsCrear, handleAdsEncender, handleAdsApagar, handleAdsBorrar, handleAdsCreativo, handleAdsPost, guardarDiaAds, revisarPauta, revisarMarcasConAuto, handleAdsMarcas, handleAdsDesconectar } from './_ads.js';
@@ -6578,6 +6579,15 @@ async function route(request, env, authCtx) {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
     return handleUploadPortada(request, env, parts[1]);
   }
+  // SUBIR VIDEOS QUE SE COLOCAN SOLOS (agencias, 1-dic-2026): estado del mes,
+  // reconocer un video y crear la pieza de un video nuevo. Solo equipo.
+  if (parts[0] === 'sincronizar' && parts.length === 2) {
+    if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    if (parts[1] === 'estado' && method === 'GET') return handleSincronizarEstado(url, env, session);
+    if (parts[1] === 'analizar' && method === 'POST') return handleSincronizarAnalizar(request, env, session);
+    if (parts[1] === 'nueva' && method === 'POST') return handleSincronizarNueva(request, env, session);
+    return json({ error: 'Not found' }, 404);
+  }
   // "Escribir con IA" de la versión de creadores: 3 respuestas → descripción + 5 hashtags.
   if (parts[0] === 'posts' && parts.length === 3 && parts[2] === 'ia-descripcion' && method === 'POST') {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
@@ -7984,6 +7994,303 @@ async function iaEscribirPieza(env, session, { postId, clientId, clientName, bri
     ia.error = ((e && e.message) || 'La IA no pudo leer el video.').slice(0, 300);
   }
   return ia;
+}
+
+// ── SUBIR VIDEOS QUE SE COLOCAN SOLOS (agencias, 1-dic-2026) ────────────────
+// Ver _sincronizar.js. Umbrales del reconocimiento por texto (calibrados con
+// los videos reales ya vinculados a su pieza): se une sola si la pieza más
+// parecida gana por margen claro; si no, decide Claude con las fotos o pregunta.
+const SYNC_S1 = 0.15;
+const SYNC_MARGEN = 0.15;
+const SYNC_MIN_TOK = 5;
+const SYNC_BONO_NOMBRE = 0.12;     // "PAUTA 2 V3" ↔ Pauta 2 de la Hoja del mes
+const SYNC_IA_POR_HORA = 120;      // tope de llamadas a Claude por marca y hora
+
+const mesValido = (m) => m === 'sin' || /^\d{4}-\d{2}$/.test(String(m || ''));
+async function marcaDeSesion(env, session, clientId) {
+  return env.DB.prepare(
+    `SELECT c.id, c.name, c.brief, w.type AS ws_type FROM mkt_clients c
+     LEFT JOIN mkt_workspaces w ON w.id = c.workspace_id
+     WHERE c.id = ? AND COALESCE(c.workspace_id, 'ivae') = ?`
+  ).bind(String(clientId || ''), wsDeSesion(session)).first();
+}
+const mesVecino = (ym, n) => {
+  let [y, m] = ym.split('-').map(Number);
+  m += n;
+  if (m < 1) { y -= 1; m = 12; }
+  if (m > 12) { y += 1; m = 1; }
+  return `${y}-${String(m).padStart(2, '0')}`;
+};
+// Las piezas de video del mes elegido, del anterior y del siguiente (y las sin
+// fecha), con la numeración de la Hoja del mes y si ya tienen video (subido a
+// la pieza o en un entregable vinculado). Los meses vecinos van porque a fin de
+// mes la agencia sube los videos del mes que viene con el calendario todavía en
+// el actual: sin ellos, esos videos se crearían otra vez como piezas "nuevas".
+async function piezasVideoDelMes(env, clientId, mes) {
+  const base = mes === 'sin' ? new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 7) : mes;
+  const meses = mes === 'sin' ? [base, mesVecino(base, 1), mesVecino(base, 2)] : [mesVecino(base, -1), base, mesVecino(base, 1)];
+  const ph = TIPOS_VIDEO_SYNC.map(() => '?').join(',');
+  const r = await env.DB.prepare(
+    `SELECT p.id, p.title, p.content_type, p.publish_date, p.publish_time, p.position, p.created_at,
+            p.hook, p.body, p.cta, p.caption, p.hashtags, p.status, p.approval_state, p.client_visible, p.video_url
+     FROM mkt_posts p WHERE p.client_id = ?
+       AND ((p.publish_date IS NULL OR p.publish_date = '') OR substr(p.publish_date, 1, 7) IN (?, ?, ?))
+       AND COALESCE(p.content_type, 'reel') IN (${ph})`
+  ).bind(clientId, ...meses, ...TIPOS_VIDEO_SYNC).all();
+  const piezas = (r.results || []).slice(0, 90);
+  for (const p of piezas) p.mes = p.publish_date ? String(p.publish_date).slice(0, 7) : 'sin';
+  const orden = (a, b) => {
+    const da = String(a.publish_date || '9999-99-99'), db = String(b.publish_date || '9999-99-99');
+    if (da !== db) return da < db ? -1 : 1;
+    const pa = Number(a.position) || 0, pb = Number(b.position) || 0;
+    if (pa !== pb) return pa - pb;
+    const ca = String(a.created_at || ''), cb = String(b.created_at || '');
+    if (ca !== cb) return ca < cb ? -1 : 1;
+    return String(a.id).localeCompare(String(b.id));
+  };
+  const cuenta = new Map();
+  for (const p of [...piezas].sort(orden)) {
+    const k = `${p.mes}|${p.content_type || 'reel'}`;   // la Hoja numera por mes y tipo
+    cuenta.set(k, (cuenta.get(k) || 0) + 1);
+    p.numero = cuenta.get(k);
+  }
+  const conEntregable = new Map();
+  if (piezas.length) {
+    const ids = piezas.map((p) => p.id);
+    try {
+      const d = await env.DB.prepare(
+        `SELECT id, post_id FROM mkt_deliverables WHERE client_id = ? AND video_ext IS NOT NULL
+         AND post_id IN (${ids.map(() => '?').join(',')}) ORDER BY updated_at DESC`
+      ).bind(clientId, ...ids).all();
+      for (const x of (d.results || [])) if (!conEntregable.has(x.post_id)) conEntregable.set(x.post_id, x.id);
+    } catch { /* sin entregables */ }
+  }
+  for (const p of piezas) {
+    p.entregable = conEntregable.get(p.id) || null;
+    p.tiene_video = !!p.entregable
+      || /\/api\/marketing\/posts\/[^/?#]+\/video|\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(String(p.video_url || ''));
+  }
+  return piezas;
+}
+function resumenPiezaSync(p, score) {
+  return {
+    id: p.id, titulo: p.title || '', tipo: p.content_type || 'reel', numero: p.numero || null,
+    fecha: p.publish_date || null, tiene_video: !!p.tiene_video, publicada: p.status === 'publicado',
+    cambio_pedido: p.approval_state === 'changes',
+    // A dónde se sube su video: al entregable vinculado (lo que ya ve el cliente) o a la pieza.
+    destino: p.entregable ? { tipo: 'entregable', id: p.entregable } : { tipo: 'pieza', id: p.id },
+    score: Math.round((Number(score) || 0) * 1000) / 1000,
+  };
+}
+async function cupoIaSync(env, clientId) {
+  try {
+    const r = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM mkt_activity WHERE client_id = ? AND action IN ('sincronizar.ia', 'sincronizar.nueva') AND created_at > datetime('now', '-1 hour')"
+    ).bind(clientId).first();
+    return !(r && Number(r.n) >= SYNC_IA_POR_HORA);
+  } catch { return true; }
+}
+
+async function handleSincronizarEstado(url, env, session) {
+  const clientId = url.searchParams.get('client_id');
+  const mes = url.searchParams.get('mes');
+  if (!mesValido(mes)) return json({ error: 'Mes inválido' }, 400);
+  const c = await marcaDeSesion(env, session, clientId);
+  if (!c) return json({ error: 'Marca no encontrada' }, 404);
+  const piezas = (await piezasVideoDelMes(env, c.id, mes)).filter((p) => p.mes === mes);
+  return json({ ok: true, mes, piezas: piezas.map((p) => resumenPiezaSync(p, 0)) });
+}
+
+async function handleSincronizarAnalizar(request, env, session) {
+  let form;
+  try { form = await request.formData(); } catch { return json({ error: 'Formulario inválido' }, 400); }
+  const mes = String(form.get('mes') || '');
+  if (!mesValido(mes)) return json({ error: 'Mes inválido' }, 400);
+  const c = await marcaDeSesion(env, session, form.get('client_id'));
+  if (!c) return json({ error: 'Marca no encontrada' }, 404);
+  const nombre = String(form.get('nombre') || '').slice(0, 200);
+  const duracion = Number(form.get('duracion')) || 0;
+  const ancho = Number(form.get('ancho')) || 0;
+  const alto = Number(form.get('alto')) || 0;
+  const orientacion = alto > ancho ? 'vertical' : (ancho > alto ? 'horizontal' : 'cuadrado');
+  let ocupadas = [];
+  try { ocupadas = JSON.parse(String(form.get('ocupadas') || '[]')); } catch { ocupadas = []; }
+  if (!Array.isArray(ocupadas)) ocupadas = [];
+  const fotos = [];
+  for (let i = 0; i < 4; i++) {
+    const f = form.get(`foto${i}`);
+    if (f && typeof f.arrayBuffer === 'function' && f.size > 500 && f.size < 700000) fotos.push(new Uint8Array(await f.arrayBuffer()));
+  }
+  const piezas = await piezasVideoDelMes(env, c.id, mes);
+
+  // 1) Oír: lo que se dice en el video.
+  let trans = { texto: '', idioma: null };
+  const audio = form.get('audio');
+  if (audio && typeof audio.arrayBuffer === 'function' && audio.size > 2000 && audio.size < 6 * 1024 * 1024) {
+    try { trans = await transcribirSync(env, new Uint8Array(await audio.arrayBuffer())); } catch (e) { trans = { texto: '', idioma: null }; }
+  }
+
+  // 2) Comparar con el guion de cada pieza (+ el nombre del archivo).
+  const consulta = `${trans.texto} ${nombreLegible(nombre)}`;
+  const nTok = tokensSync(consulta).length;
+  const puntajes = piezas.length ? puntuarSync(consulta, piezas.map((p) => ({ id: p.id, texto: textoDePieza(p) }))) : [];
+  const pista = pistaDeNombre(nombre);
+  if (pista) {
+    const hit = piezas.find((p) => p.mes === mes && (p.content_type || 'reel') === pista.tipo && p.numero === pista.numero);
+    const s = hit && puntajes.find((x) => x.id === hit.id);
+    if (s) { s.score += SYNC_BONO_NOMBRE; puntajes.sort((a, b) => b.score - a.score); }
+  }
+  const s1 = puntajes[0] ? puntajes[0].score : 0;
+  const s2 = puntajes[1] ? puntajes[1].score : 0;
+  let tipo = null;
+  let postId = null;
+  let metodo = 'texto';
+  let seguridad = null;
+  let razon = '';
+  let lectura = null;
+  if (piezas.length && nTok >= SYNC_MIN_TOK && s1 >= SYNC_S1 && (s1 - s2) >= SYNC_MARGEN) {
+    tipo = 'auto';
+    postId = puntajes[0].id;
+    razon = 'Lo que se dice coincide con su guion.';
+  }
+
+  // 3) Si el texto no alcanza: Claude mira las fotos (y describe el video, por
+  //    si es nuevo y hay que escribirle su guion). Sin Claude: se pregunta.
+  if (!tipo) {
+    const puedeIa = !!env.ANTHROPIC_API_KEY && (fotos.length > 0 || !!trans.texto) && await cupoIaSync(env, c.id);
+    if (puedeIa) {
+      try {
+        await logActivity(env, { client_id: c.id, session, action: 'sincronizar.ia', detail: nombre.slice(0, 120) });
+        // La lista va revuelta: que el orden no empuje a la primera pieza.
+        const revuelta = [...piezas];
+        for (let i = revuelta.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [revuelta[i], revuelta[j]] = [revuelta[j], revuelta[i]]; }
+        const r = await identificarConClaude(env, { fotos, transcripcion: trans.texto, nombre, duracion, orientacion, candidatos: revuelta, marca: c.name });
+        metodo = 'ia';
+        seguridad = r.seguridad;
+        razon = r.razon;
+        lectura = r.lectura;
+        if (r.pieza && r.seguridad === 'alta') { tipo = 'auto'; postId = r.pieza; }
+        else if (!r.pieza && r.seguridad === 'alta') tipo = 'nuevo';
+        else { tipo = 'duda'; postId = r.pieza || null; }
+      } catch (e) {
+        tipo = 'duda';
+        razon = `No se pudo revisar con la IA: ${((e && e.message) || '').slice(0, 160)}`;
+      }
+    } else if (!piezas.length) {
+      tipo = 'nuevo';
+      razon = 'Ni este mes ni sus vecinos tienen piezas de video.';
+    } else {
+      tipo = 'duda';
+      razon = 'Lo que se dice no alcanza para saber de qué pieza es.';
+    }
+  }
+
+  // 4) Candados: nunca pisar sin avisar.
+  const elegida = postId ? piezas.find((p) => p.id === postId) : null;
+  let reemplaza = false;
+  if (tipo === 'auto' && elegida) {
+    if (ocupadas.includes(elegida.id)) { tipo = 'duda'; razon = 'Otro video de esta misma tanda ya se unió a esa pieza.'; }
+    else if (elegida.status === 'publicado') { tipo = 'duda'; razon = 'Esa pieza ya se publicó.'; }
+    else if (elegida.tiene_video) {
+      reemplaza = true;
+      // Con "cambio pedido" lo esperado es la versión nueva: se reemplaza sola.
+      if (elegida.approval_state !== 'changes') { tipo = 'reemplazo'; razon = 'Esa pieza ya tenía video.'; }
+    }
+  }
+  const orden = [...(postId ? [postId] : []), ...puntajes.map((x) => x.id)].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
+  const candidatos = orden.map((id) => {
+    const p = piezas.find((x) => x.id === id);
+    const s = puntajes.find((x) => x.id === id);
+    return p ? resumenPiezaSync(p, s ? s.score : 0) : null;
+  }).filter(Boolean);
+  return json({
+    ok: true, tipo, post_id: (tipo === 'auto' || tipo === 'reemplazo' || tipo === 'duda') ? postId : null,
+    destino: elegida ? resumenPiezaSync(elegida, 0).destino : null,
+    reemplaza, metodo, seguridad, razon,
+    s1: Math.round(s1 * 1000) / 1000, s2: Math.round(s2 * 1000) / 1000,
+    candidatos, transcripcion: String(trans.texto || '').slice(0, 4000), idioma: trans.idioma,
+    lectura,
+  });
+}
+
+// Un video que no es de ninguna pieza: se crea su pieza en el mes, con guion,
+// descripción y hashtags escritos por la IA a partir de lo que se dice y se ve.
+// Para la agencia nace en "Revisión" y SIN pedir aprobación (client_visible 0):
+// la ve la agencia, revisa, y la muestra al cliente con un toque.
+async function handleSincronizarNueva(request, env, session) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'JSON invalido' }, 400); }
+  const mes = String((b && b.mes) || '');
+  if (!mesValido(mes)) return json({ error: 'Mes inválido' }, 400);
+  const c = await marcaDeSesion(env, session, b && b.client_id);
+  if (!c) return json({ error: 'Marca no encontrada' }, 404);
+  const nombre = nombreLegible(b.nombre).slice(0, 90) || 'Video nuevo';
+  const txt = (v, n) => String(v == null ? '' : v).slice(0, n);
+  const l = (b && typeof b.lectura === 'object' && b.lectura) || {};
+  const transcripcion = txt(l.transcripcion || b.transcripcion, 4000).trim();
+  const lectura = {
+    transcripcion,
+    texto_en_pantalla: txt(l.texto_en_pantalla, 1500),
+    escenas: Array.isArray(l.escenas) ? l.escenas.slice(0, 6).map((e) => ({ segundo: Number(e && e.segundo) || 0, que_pasa: txt(e && e.que_pasa, 400) })) : [],
+    tema: txt(l.tema, 300),
+    idioma: txt(l.idioma, 10),
+    personas: txt(l.personas, 200),
+  };
+  // Fecha sugerida: el primer día del mes sin piezas (desde mañana si es el mes en curso).
+  let publishDate = null;
+  if (mes !== 'sin') {
+    const hoy = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+    const [y, m] = mes.split('-').map(Number);
+    const diasMes = new Date(y, m, 0).getDate();
+    const ocup = await env.DB.prepare('SELECT publish_date FROM mkt_posts WHERE client_id = ? AND publish_date LIKE ?').bind(c.id, `${mes}-%`).all();
+    const usados = new Set((ocup.results || []).map((r) => Number(String(r.publish_date).slice(8, 10))));
+    if (hoy.slice(0, 7) > mes) {
+      publishDate = null;   // mes que ya pasó: sin fecha, que la agencia decida
+    } else {
+      let dia = hoy.slice(0, 7) === mes ? Math.min(diasMes, Number(hoy.slice(8, 10)) + 1) : 1;
+      while (usados.has(dia) && dia < diasMes) dia++;
+      publishDate = `${mes}-${String(dia).padStart(2, '0')}`;
+    }
+  }
+  const esCreador = c.ws_type === 'creador';
+  const id = randomId();
+  const titulo = (lectura.tema || nombre).replace(/\s+/g, ' ').slice(0, 90);
+  const nota = `Creada sola al subir el video "${nombre}" (Subir videos). Revisa el guion antes de mostrarla al cliente.`
+    + (transcripcion ? `\n\nTranscripción (IA): ${transcripcion}` : '');
+  await env.DB.prepare(
+    `INSERT INTO mkt_posts (id, client_id, created_by, title, status, approval_state, client_visible, publish_date, content_type, notes_team, tags)
+     VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, 'reel', ?, ?)`
+  ).bind(id, c.id, session.user_id, titulo || 'Video nuevo', esCreador ? 'aprobado' : 'revision', esCreador ? 1 : 0,
+    publishDate, nota.slice(0, 6000), JSON.stringify(['Nueva (IA)'])).run();
+  await logActivity(env, { client_id: c.id, post_id: id, session, action: 'post.create', detail: `${titulo} (desde Subir videos)` });
+
+  const ia = { ok: false, error: null };
+  if (await cupoIaSync(env, c.id)) {
+    try {
+      await logActivity(env, { client_id: c.id, post_id: id, session, action: 'sincronizar.nueva', detail: nombre });
+      const voz = await env.DB.prepare(
+        `SELECT content_type, title, hook, caption FROM mkt_posts
+         WHERE client_id = ? AND id != ? AND COALESCE(caption, '') != '' ORDER BY publish_date DESC LIMIT 12`
+      ).bind(c.id, id).all();
+      const ejemplos = (voz.results || []).map((p) =>
+        `· ${p.content_type || 'reel'} | ${(p.title || '').slice(0, 60)} | ${(p.hook || '').slice(0, 90)} | ${(p.caption || '').replace(/\s+/g, ' ').slice(0, 220)}`
+      ).join('\n') || '(marca nueva: sin piezas previas, usa un tono profesional cálido, cercano y local)';
+      const copy = await escribirCopy(env, { marca: c.name, brief: String(c.brief || '').slice(0, 600), ejemplos, tipo: 'reel', titulo: nombre, lectura });
+      await env.DB.prepare(
+        `UPDATE mkt_posts SET title = ?, hook = ?, body = ?, cta = ?, caption = ?, hashtags = ?, alt_text = ?, updated_at = datetime('now') WHERE id = ?`
+      ).bind(copy.title || titulo, copy.hook, copy.body, copy.cta, copy.caption, copy.hashtags, copy.alt_text, id).run();
+      ia.ok = true;
+    } catch (e) {
+      ia.error = ((e && e.message) || 'La IA no pudo escribir.').slice(0, 300);
+    }
+  } else {
+    ia.error = 'Se alcanzó el tope de IA de la hora: la pieza quedó con la transcripción.';
+  }
+  if (!ia.ok && transcripcion) {
+    await env.DB.prepare("UPDATE mkt_posts SET body = COALESCE(NULLIF(body, ''), ?), updated_at = datetime('now') WHERE id = ?").bind(transcripcion, id).run();
+  }
+  const post = await env.DB.prepare('SELECT * FROM mkt_posts WHERE id = ?').bind(id).first();
+  return json({ ok: true, post: shapePostFor(session, post), ia });
 }
 
 // ESCRIBIR CON IA (versión de creadores, 1-dic-2026). El creador contesta tres

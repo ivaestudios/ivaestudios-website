@@ -1,0 +1,101 @@
+/* ============================================================================
+   IVAE Marketing — "Subir videos" de la agencia (1-dic-2026): cada video se
+   une solo a su pieza; los nuevos crean la suya; arriba, el aviso de lo que
+   pasó y de los guiones que siguen sin video. Solo tokens del tema.
+   ============================================================================ */
+.sa { display: flex; flex-direction: column; }
+.sa-cont { display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; }
+.sa-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+
+.sa-drop {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  padding: 16px; border: 2px dashed var(--border-strong); border-radius: 16px;
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+}
+.sa-drop:hover, .sa-drop.is-encima { border-color: var(--brand); }
+.sa-drop:focus-within { outline: 2px solid var(--brand); outline-offset: 3px; }
+.sa-drop__ico {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--brand); color: #fff;
+}
+.sa-drop__txt { display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45; color: var(--text-dim); }
+.sa-drop__txt b { font-size: 16px; color: var(--text); }
+.sa-drop.is-chica { padding: 10px 14px; border-width: 1.5px; }
+.sa-drop.is-chica .sa-drop__ico { width: 34px; height: 34px; }
+.sa-drop.is-chica .sa-drop__txt b { font-size: 15px; }
+
+/* El aviso de arriba */
+.sa-aviso {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px;
+  border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+}
+.sa-aviso__t { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.sa-aviso__t .spinner { width: 16px; height: 16px; }
+.sa-linea { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.45; }
+.sa-linea .ico { flex: none; margin-top: 2px; }
+.sa-linea.is-ok { color: var(--ok); }
+.sa-linea.is-ok span { color: var(--text); }
+.sa-linea.is-nuevo .ico { color: var(--brand); }
+.sa-linea.is-duda .ico, .sa-linea.is-falta .ico { color: var(--warn); }
+.sa-linea.is-error { color: var(--danger); }
+.sa-pendientes { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+.sa-pendientes.is-solo { border-top: 0; padding: 4px 2px; }
+.sa-faltan { margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4; color: var(--text-dim); }
+.sa-nota { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-dim); }
+
+/* Cada video */
+.sa-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sa-item {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: start;
+  padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+}
+.sa-item.is-pregunta { border-color: color-mix(in srgb, var(--warn) 55%, var(--border)); }
+.sa-item.is-error { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
+.sa-foto {
+  width: 48px; height: 64px; border-radius: 8px; overflow: hidden; background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center; color: var(--text-dim);
+}
+.sa-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sa-txt { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sa-nombre { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-destino { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text); }
+.sa-destino .ico { flex: none; color: var(--text-dim); }
+.sa-destino span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-estado { font-size: 13px; color: var(--text-dim); }
+.sa-estado.is-listo { color: var(--ok); font-weight: 600; }
+.sa-estado.is-pregunta { color: color-mix(in srgb, var(--warn) 80%, var(--text)); font-weight: 600; }
+.sa-estado.is-error { color: var(--danger); }
+.sa-barra { display: block; height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.sa-barra__v { display: block; height: 100%; background: var(--brand); transition: width .3s ease; }
+
+.sa-opciones { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.sa-op {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-height: 44px; padding: 8px 12px; border-radius: 12px; text-align: left;
+  border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.sa-op small { font-size: 12px; font-weight: 500; color: var(--text-dim); }
+.sa-op:hover { border-color: var(--text); }
+.sa-op.is-sugerida { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 7%, var(--surface)); }
+.sa-op.is-nuevo { border-style: dashed; }
+.sa-otra { min-height: 44px; }
+
+.sa-acc { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.sa-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
+  border: 1.5px solid var(--text); background: transparent; color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.sa-btn.is-suave { border-color: var(--border-strong); color: var(--text-dim); }
+
+.sa-manual { border-top: 1px solid var(--border); padding-top: 10px; }
+.sa-manual summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-dim); min-height: 36px; display: flex; align-items: center; }
+.sa-manual[open] summary { margin-bottom: 8px; }
+
+@media (max-width: 480px) {
+  .sa-item { grid-template-columns: 40px minmax(0, 1fr); }
+  .sa-foto { width: 40px; height: 54px; }
+  .sa-acc { grid-column: 2 / -1; flex-direction: row; flex-wrap: wrap; }
+}
