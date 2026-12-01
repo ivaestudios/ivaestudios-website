@@ -457,6 +457,32 @@ function installVersionWatch() {
   window.addEventListener('focus', check);
 }
 
+// ── Hojas de estilo que fallan al cargar (1-dic-2026) ───────────────────────
+// Israel vio "Mi contenido" de un cliente SIN estilos en Safari: cada vista
+// pide su hoja al entrar (contenido.css, feed.css…) y, si esa carga falla una
+// vez (un corte de red, un tropiezo durante una publicación), la vista no la
+// vuelve a pedir porque ya "existe" la etiqueta, y se queda así hasta recargar.
+// Aquí cualquier hoja de /marketing/css que falle se pide otra vez sola, hasta
+// 2 veces, con una URL nueva (así no la contesta ningún caché).
+function installCssRetry() {
+  document.addEventListener('error', (e) => {
+    const l = e.target;
+    if (!l || l.tagName !== 'LINK' || String(l.rel).toLowerCase() !== 'stylesheet') return;
+    const href = l.getAttribute('href') || '';
+    if (!href.startsWith('/marketing/css/')) return;
+    const n = Number(l.dataset.reintento || 0);
+    if (n >= 2) return;
+    setTimeout(() => {
+      if (!l.isConnected) return;
+      const nuevo = document.createElement('link');
+      nuevo.rel = 'stylesheet';
+      nuevo.href = href.replace(/([?&])r=\d+/, '$1').replace(/[?&]$/, '') + (href.includes('?') ? '&' : '?') + 'r=' + (n + 1);
+      nuevo.dataset.reintento = String(n + 1);
+      l.replaceWith(nuevo);
+    }, 700 * (n + 1));
+  }, true);
+}
+
 // ── Volver a la app = estado fresco de las marcas (1-dic-2026) ──────────────
 // Israel: "cuando alguien se conecta y vuelve a la página no aparece conectado
 // desde la app, tengo que cerrar la app". En la app del teléfono, Conectar abre
@@ -734,6 +760,7 @@ function pedirEula() {
 }
 
 export async function boot() {
+  installCssRetry();
   const bootEl = document.getElementById('boot');
 
   // 1) Auth gate. Se DISPARA /clients en paralelo con /auth/me (no depende de él;
