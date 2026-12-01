@@ -23,9 +23,9 @@
 // publicador del backend).
 // ============================================================================
 
-import { el, api } from '../api.js?v=202612011355';
-import { T } from '../shell/i18n.js?v=202612011355';
-import { openSheet } from '../shell/sheet.js?v=202612011355';
+import { el, api } from '../api.js?v=202612011820';
+import { T } from '../shell/i18n.js?v=202612011820';
+import { openSheet } from '../shell/sheet.js?v=202612011820';
 
 // Fila de opción única (radio) con el mismo lenguaje visual de los pickers.
 function filaOpcion({ label, sub, activa, onPick, disabled = false }) {

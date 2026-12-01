@@ -13,8 +13,8 @@
 // api.js para que ambos se vean identicos durante la transicion.
 // ============================================================================
 
-import { el } from '../api.js?v=202612011355';
-import { T } from './i18n.js?v=202612011355';
+import { el } from '../api.js?v=202612011820';
+import { T } from './i18n.js?v=202612011820';
 
 const MAX_VISIBLE = 2;
 const queue = [];

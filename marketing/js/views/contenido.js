@@ -29,12 +29,12 @@
 //   · decidir     → POST /posts/:id/approve · /request-changes
 //   · guion       → PATCH /posts/:id { hook, body, cta }
 // ============================================================================
-import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202612011355';
-import { icon } from '../shell/icons.js?v=202612011355';
-import { T, isEN } from '../shell/i18n.js?v=202612011355';
-import { openSheet } from '../shell/sheet.js?v=202612011355';
-import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612011355';
-import { multipartUpload } from '../lib/video-upload.js?v=202612011355';
+import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202612011820';
+import { icon } from '../shell/icons.js?v=202612011820';
+import { T, isEN } from '../shell/i18n.js?v=202612011820';
+import { openSheet } from '../shell/sheet.js?v=202612011820';
+import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612011820';
+import { multipartUpload } from '../lib/video-upload.js?v=202612011820';
 
 const VIEW_ID = 'contenido';
 
@@ -92,11 +92,14 @@ function ordenar(a, b) {
 const primerIdioma = (t) => String(t || '').split(/\n\s*ESPAÑOL:/i)[0].trim();
 const tieneTexto = (p) => !!(String(p.hook || '').trim() || String(p.body || '').trim() || String(p.cta || '').trim() || String(p.caption || '').trim());
 const esCarrusel = (p) => (p.content_type || '') === 'carrusel';
-const esVideo = (p) => ['reel', 'historia', 'pauta', 'video'].includes(p.content_type || 'reel');
-// Para la AGENCIA: los tipos que llevan video final (los del PDF de contenido,
-// más los testimonios "Experiencia", que también son video).
+// Los tipos que llevan video final (los del PDF de contenido, más los
+// testimonios "Experiencia", que también son video).
 const TIPOS_VIDEO_AG = ['reel', 'tiktok', 'historia', 'informativo', 'pauta', 'tratamientos', 'experiencia', 'video'];
 const esVideoAg = (p) => TIPOS_VIDEO_AG.includes(p.content_type || 'reel');
+// El cliente usa la MISMA lista que la agencia (1-dic-2026): con la corta
+// (reel, historia, pauta, video), su feed enseñaba los testimonios de SMILE
+// como foto fija, sin poder darles play, y los contaba como "Fotos".
+const esVideo = esVideoAg;
 
 // El estado EN PALABRAS DEL CLIENTE.
 function etapa(p) {
@@ -975,7 +978,7 @@ function listaManualSubida() {
 function abrirSubida() {
   asegurarMesFeed();
   const mes = mesFeed || 'sin';
-  import('./subir-agencia.js?v=202612011355')
+  import('./subir-agencia.js?v=202612011820')
     .then((m) => m.abrirSubidaAgencia({
       marcaId, mes, mesTexto: textoMes(mes),
       manual: listaManualSubida,
@@ -1480,8 +1483,8 @@ async function montarSub(nombre) {
   cuerpoEl.appendChild(host);
   try {
     const mod = nombre === 'metricas'
-      ? await import('./metricas.js?v=202612011355')
-      : await import('./conexiones.js?v=202612011355');
+      ? await import('./metricas.js?v=202612011820')
+      : await import('./conexiones.js?v=202612011820');
     if (!rootEl || pestana !== nombre) return;
     const vista = mod.default;
     vista.mount(host, ctx);
@@ -1600,7 +1603,7 @@ function ensureCss() {
   if (has) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/marketing/css/contenido.css?v=202612011355';
+  link.href = '/marketing/css/contenido.css?v=202612011820';
   document.head.appendChild(link);
 }
 
