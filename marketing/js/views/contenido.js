@@ -29,7 +29,7 @@
 //   · decidir     → POST /posts/:id/approve · /request-changes
 //   · guion       → PATCH /posts/:id { hook, body, cta }
 // ============================================================================
-import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES } from '../api.js?v=202612012008';
+import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES, esCreador } from '../api.js?v=202612012008';
 import { icon } from '../shell/icons.js?v=202612012008';
 import { T, isEN } from '../shell/i18n.js?v=202612012008';
 import { openSheet } from '../shell/sheet.js?v=202612012008';
@@ -1025,8 +1025,8 @@ function abrirSubida() {
 // Las piezas del mes en renglones por tipo, con la MISMA numeración que la
 // Hoja del mes ("Pauta 2" aquí es "PAUTA 2" allá), si ya tienen su video y
 // cuántos comentarios llevan. Al tocar una se abre ahí mismo: guion, video,
-// cuándo sale y a dónde ir. Lo de siempre (Generar mes, PDF, agregar piezas)
-// sigue en la Hoja del mes, a un toque ("Hoja completa").
+// cuándo sale y a dónde ir. Generar mes y agregar piezas siguen en la Hoja del
+// mes, a un toque ("Hoja completa"); el PDF del mes está aquí arriba y allá.
 const abiertasCal = new Set();   // piezas abiertas en el Calendario
 let resumenCalEl = null;
 const TIPO_CORTO_AG = () => ({
@@ -1072,6 +1072,69 @@ function estadoVideo(p) {
   return 'falta';
 }
 
+// ── PDF del mes en el Calendario (2-dic-2026) ───────────────────────────────
+// Israel: "necesito descargar también el PDF del calendario así como lo hacía
+// antes… pero solo para agencias". Es el MISMO "PDF de contenido" de la Hoja
+// del mes (lib/pdf-contenido.js): portada, guion e inspiración de cada pieza
+// del mes en pantalla y el cierre para aprobar por WhatsApp. Solo el equipo de
+// una AGENCIA lo ve: ni el cliente ni la cuenta de creador. Lleva lo que el
+// cliente ve (lo oculto no entra: este PDF se le manda a él).
+let pdfOcupado = false;
+let pdfPaso = '';
+const piezasDelPdf = () => (/^\d{4}-\d{2}$/.test(mesFeed || '') ? piezasDelMes().filter((p) => !oculta(p)) : []);
+function textoBotonPdf(btn) {
+  clear(btn);
+  btn.disabled = pdfOcupado;
+  btn.classList.toggle('is-cargando', pdfOcupado);
+  btn.append(
+    el('span', { class: 'solo-cel', text: pdfOcupado ? T('Armando…', 'Building…') : 'PDF' }),
+    el('span', { class: 'solo-compu', text: pdfOcupado ? (pdfPaso || T('Armando el PDF…', 'Building the PDF…')) : T('Descargar PDF', 'Download PDF') }),
+  );
+  return btn;
+}
+function botonPdf() {
+  if (!esEquipo() || esCreador() || !piezasDelPdf().length) return null;
+  return textoBotonPdf(el('button', {
+    class: 'ig-btn ig-btn--chico ig-pdfbtn', type: 'button',
+    'aria-label': T('Descargar el PDF del mes', 'Download the month PDF'),
+    title: T('El guion y la inspiración de cada pieza del mes, para mandar por WhatsApp', 'Each piece script and inspiration for the month, to send on WhatsApp'),
+    onclick: descargarPdf,
+  }));
+}
+// El Calendario se repinta solo (llega una pieza, cambia el mes): el botón
+// vigente se busca cada vez y muestra en qué va.
+function refrescarBotonPdf() {
+  const b = rootEl && rootEl.querySelector('.ig-pdfbtn');
+  if (b) textoBotonPdf(b);
+}
+async function descargarPdf() {
+  if (pdfOcupado) return;
+  const mes = mesFeed;
+  const piezas = piezasDelPdf();
+  const cliente = marca() || {};
+  const clienteId = marcaId;
+  if (!piezas.length) return;
+  pdfOcupado = true;
+  pdfPaso = '';
+  refrescarBotonPdf();
+  try {
+    const mod = await import('../lib/pdf-contenido.js?v=202612012008');
+    const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612012008');
+    const voz = vozDeMarca(cliente);
+    const res = await mod.generarPdfContenido({
+      month: mes, piezas, marca: voz.marca, handle: voz.handle, clientId: clienteId,
+      onPaso: (msg) => { pdfPaso = msg; refrescarBotonPdf(); },
+    });
+    toast(`${T('PDF listo:', 'PDF ready:')} ${res.paginas} ${T('páginas', 'pages')} · ${(res.bytes / 1048576).toFixed(1)} MB`, 'success');
+  } catch (err) {
+    toast((err && err.message) || T('No se pudo armar el PDF', 'Could not build the PDF'), 'error');
+  } finally {
+    pdfOcupado = false;
+    pdfPaso = '';
+    refrescarBotonPdf();
+  }
+}
+
 function cabezaCalendario() {
   return el('header', { class: 'ig-top ig-top--agencia ig-top--cal' }, [
     el('h2', { class: 'ig-top__titulo', text: T('Calendario', 'Calendar') }),
@@ -1081,6 +1144,7 @@ function cabezaCalendario() {
         el('span', { class: 'solo-cel', text: T('Cliente', 'Client') }),
         el('span', { class: 'solo-compu', text: T('Ver como cliente', 'View as client') }),
       ]),
+      botonPdf(),
       el('button', { class: 'ig-btn ig-btn--chico is-primario', type: 'button', text: T('Subir', 'Upload'), onclick: abrirSubida }),
     ]),
   ]);

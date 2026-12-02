@@ -2021,9 +2021,11 @@ function toggleSection(secEl, key) {
 // Botón "PDF de contenido" del mes (staff, cliente concreto): arma el PDF
 // móvil pre-producción — una página por VIDEO con su guion (gancho/desarrollo/
 // cierre) y el botón a su inspo_url. Mismo lenguaje que el PDF de Entregables.
+// Solo AGENCIAS (Israel, 2-dic-2026): la cuenta de creador no lo trae. El
+// Calendario de la agencia tiene el mismo botón ("Descargar PDF").
 let pdfContenidoBusy = false;
 function buildPdfContenidoBtn(key, rows) {
-  if (isClientRole() || key === SIN_MES || !/^\d{4}-\d{2}$/.test(key)) return null;
+  if (isClientRole() || esCreador() || key === SIN_MES || !/^\d{4}-\d{2}$/.test(key)) return null;
   const { activeClientId, clients } = ctx.store.getState();
   if (!activeClientId || activeClientId === 'todos') return null;
   return el('button', {
