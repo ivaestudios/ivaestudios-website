@@ -116,6 +116,18 @@ export function texto(cx, str, o) {
   }
   return w;
 }
+// Una sola línea que NUNCA pasa de maxW: si no cabe, la letra (y su espaciado,
+// que va en proporción) se achica lo justo. 2-dic-2026: "REGENERIS THERAPY" a
+// 58 px con espaciado de imprenta se encimaba con el marco de la portada.
+export function textoQueCabe(cx, str, o, maxW) {
+  const s = o.mayus ? String(str).toUpperCase() : String(str);
+  let size = o.size;
+  const minimo = Math.round(o.size * 0.5);
+  let w = anchoTexto(cx, s, o);
+  if (w > maxW) size = Math.max(minimo, Math.floor(o.size * (maxW / w) * 10) / 10);
+  while (size > minimo && anchoTexto(cx, s, { ...o, size }) > maxW) size -= 0.5;
+  return texto(cx, str, size === o.size ? o : { ...o, size });
+}
 export function textoRecortado(cx, str, o, maxW) {
   let s = o.mayus ? String(str).toUpperCase() : String(str);
   if (anchoTexto(cx, s, o) <= maxW) return texto(cx, s, { ...o, mayus: false });
@@ -239,7 +251,10 @@ export function paginaPortadaBase({ handle, marca, tituloCursiva, mesLabel, resu
   cx.strokeRect(44, 44, W - 88, H - 88);
   cab(cx, handle, '');
   let y = Math.round(H * 0.27) + 40;
-  texto(cx, marca, { x: W / 2, y, size: 58, peso: 300, esp: 0.42, mayus: true, alinear: 'center' });
+  // Dentro del marco (44 px) con aire a los lados: el nombre y el resumen se
+  // achican solos si no caben (marcas largas, o los 4 tipos en el resumen).
+  const ANCHO_PORTADA = W - 2 * 96;
+  textoQueCabe(cx, marca, { x: W / 2, y, size: 58, peso: 300, esp: 0.42, mayus: true, alinear: 'center' }, ANCHO_PORTADA);
   regla(cx, W / 2, 180, y + 62);
   y += 228;
   texto(cx, tituloCursiva, { x: W / 2, y, size: 132, cursiva: true, alinear: 'center' });
@@ -247,7 +262,7 @@ export function paginaPortadaBase({ handle, marca, tituloCursiva, mesLabel, resu
   texto(cx, mesLabel, { x: W / 2, y, size: 28, peso: 300, esp: 0.5, mayus: true, color: HUMO, alinear: 'center' });
   regla(cx, W / 2, 110, y + 58);
   y += 128;
-  texto(cx, resumen, { x: W / 2, y, size: 25, peso: 500, esp: 0.28, alinear: 'center' });
+  textoQueCabe(cx, resumen, { x: W / 2, y, size: 25, peso: 500, esp: 0.28, alinear: 'center' }, ANCHO_PORTADA);
   y += 78;
   (lineas || []).forEach((l, i) => texto(cx, l, { x: W / 2, y: y + i * 44, size: 26, peso: 300, color: HUMO, alinear: 'center' }));
   texto(cx, 'DESLIZA HACIA ABAJO ↓', { x: W / 2, y: H - 156, size: 23, peso: 500, esp: 0.26, color: HUMO, alinear: 'center' });
@@ -273,7 +288,7 @@ export function paginaCierreAprobado({ marca, handle, mesLabel, lineas, folio, t
   texto(cx, '+52 990 204 6514', { x: W / 2, y: BLOQUE_Y + 160 + 132 + 168, size: 40, peso: 300, esp: 0.16, alinear: 'center' });
   regla(cx, W / 2, 180, BLOQUE_Y + 160 + 132 + 226);
   // Sin @ de Instagram no queda "MELISA ·" con el punto colgando (25-nov-2026).
-  texto(cx, [marca, handle].filter(Boolean).join(' · '), { x: W / 2, y: BLOQUE_Y + 160 + 132 + 296, size: 21, peso: 500, esp: 0.3, mayus: true, color: HUMO, alinear: 'center' });
+  textoQueCabe(cx, [marca, handle].filter(Boolean).join(' · '), { x: W / 2, y: BLOQUE_Y + 160 + 132 + 296, size: 21, peso: 500, esp: 0.3, mayus: true, color: HUMO, alinear: 'center' }, W - 2 * 96);
   texto(cx, 'IVAE Estudios', { x: MX, y: PIE_TOP + 24, size: 19, peso: 500, esp: 0.26, mayus: true, color: HUMO });
   texto(cx, `${folio} / ${total}`, { x: W - MX, y: PIE_TOP + 24, size: 19, peso: 500, esp: 0.26, color: HUMO, alinear: 'right' });
   return {

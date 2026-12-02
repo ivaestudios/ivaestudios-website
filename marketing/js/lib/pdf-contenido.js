@@ -439,7 +439,14 @@ export async function generarPdfContenido({ month, piezas, marca, handle, client
     .filter((p) => esVideo(p) || esCarrusel(p) || esPost(p) || esTestimonio(p))
     .sort((a, b) => (familiaDe(a) - familiaDe(b))
       || String(a.publish_date || '9999').localeCompare(String(b.publish_date || '9999')));
-  if (!plan.length) throw new Error(T('Este mes no tiene contenido planeado.', 'This month has no planned content.'));
+  if (!plan.length) {
+    // 2-dic-2026: en la Hoja del mes, un mes con piezas pero todas ocultas
+    // (p. ej. pautas internas) decía "no tiene contenido" y confundía.
+    const todasOcultas = (piezas || []).some(oculta);
+    throw new Error(todasOcultas
+      ? T('Las piezas de este mes están ocultas al cliente y el PDF solo lleva lo que él ve.', 'This month pieces are hidden from the client and the PDF only includes what they see.')
+      : T('Este mes no tiene contenido planeado.', 'This month has no planned content.'));
+  }
   const nVideos = plan.filter(esVideo).length;
   const nCarruseles = plan.filter(esCarrusel).length;
   const nPosts = plan.filter(esPost).length;
