@@ -54,6 +54,7 @@ const medios = new Map();        // postId → { slides, portada, video } | 'car
 const dlvMarca = new Map();      // marca → Map(post_id → entregable) | 'cargando'
 let cargadoEn = 0;               // cuándo se pidieron los medios (para refrescar al volver a la app)
 let ig = null;                   // respuesta de /ig/feed | 'cargando'
+let igDe = null;                 // de qué marca es `ig` (cambia al cambiar de marca)
 const abiertos = new Map();      // postId → 'cambio' | 'guion' | 'editar' | 'nuevo'
 const desplegadas = new Set();
 const hilos = new Map();         // postId → comentarios[] | 'cargando': el MISMO hilo que ve el equipo en su app
@@ -1471,16 +1472,24 @@ function alternarDesglose(item, barra, p, abrir) {
 
 // ── Pestaña Perfil ───────────────────────────────────────────────────────────
 function pedirIg() {
-  if (ig) return;
+  // `ig` es de UNA marca (2-dic-2026): al volver a esta vista con otra marca
+  // (Vista cliente de Regeneris → Bandeja de ADAGIO → Vista cliente) se quedaba
+  // el de la anterior, y ADAGIO salía con el @, la foto y hasta el Perfil de
+  // Regeneris. Una respuesta tardía de la marca anterior tampoco pisa la nueva.
+  if (ig && igDe === marcaId) return;
   ig = 'cargando';
+  igDe = marcaId;
+  const para = marcaId;
   // Con client_id: el equipo abre esta vista como "Vista del cliente" y, sin
   // él, el servidor contestaba 400 ("client_id requerido") y el Perfil decía
   // "Conecta tu Instagram" aunque sí estuviera conectado. A un cliente el
   // servidor le pone su propia marca de todos modos.
   const m = marca();
-  api.get('/ig/feed' + (m ? `?client_id=${encodeURIComponent(m.id)}` : '')).then((r) => { ig = r || { connected: false }; }).catch(() => { ig = { connected: false }; })
+  api.get('/ig/feed' + (m ? `?client_id=${encodeURIComponent(m.id)}` : ''))
+    .then((r) => { if (igDe === para) ig = r || { connected: false }; })
+    .catch(() => { if (igDe === para) ig = { connected: false }; })
     .finally(() => {
-      if (!rootEl) return;
+      if (!rootEl || igDe !== para) return;
       // En el Perfil cambia todo; en las demás solo la foto y el @ (sin
       // redibujar: perdería dónde va deslizando).
       if (pestana === 'perfil') pintar(); else repintarCabeceras();
