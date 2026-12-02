@@ -9,9 +9,9 @@
 // incluidos). En exito se ofrece Deshacer via toast.
 // ============================================================================
 
-import { T } from '../shell/i18n.js?v=202612021212';
-import { isClientRole } from '../api.js?v=202612021212';
-import { parseYMD, dayShort, todayYMD } from './data.js?v=202612021212';
+import { T } from '../shell/i18n.js?v=202612021300';
+import { isClientRole } from '../api.js?v=202612021300';
+import { parseYMD, dayShort, todayYMD } from './data.js?v=202612021300';
 
 export const DROP_SELECTOR = '[data-cal-drop]';
 

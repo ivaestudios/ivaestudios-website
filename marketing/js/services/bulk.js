@@ -30,11 +30,11 @@
 // con scope=all. El frontend funciona con ambos backends.
 // ============================================================================
 
-import { api } from '../api.js?v=202612021212';
-import { toast } from '../shell/toast.js?v=202612021212';
-import * as store from '../shell/store.js?v=202612021212';
-import { addDaysISO } from '../lib/dates.js?v=202612021212';
-import { T } from '../shell/i18n.js?v=202612021212';
+import { api } from '../api.js?v=202612021300';
+import { toast } from '../shell/toast.js?v=202612021300';
+import * as store from '../shell/store.js?v=202612021300';
+import { addDaysISO } from '../lib/dates.js?v=202612021300';
+import { T } from '../shell/i18n.js?v=202612021300';
 
 const BULK_UPDATE_ENDPOINT = '/posts/bulk-update';
 const BULK_DELETE_ENDPOINT = '/posts/bulk-delete';
