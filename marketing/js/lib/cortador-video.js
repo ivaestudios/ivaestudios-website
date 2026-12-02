@@ -121,15 +121,19 @@ function rebabaEn(d, COLS, ROWS, desdeIzq) {
   }
   return w >= MAX ? 0 : w;
 }
-
-// Cuántos px de línea trae cada lámina en cada borde: [{ izq, der }] en el
-// orden de slidesRealesDe. Se mira en 3 momentos de su tramo (la lámina
-// vecina puede entrar animada) y se toma lo más ancho.
+// Cuántos px de la vecina trae cada lámina en cada borde: [{ izq, der }] en
+// el orden de slidesRealesDe. Se mira en 3 momentos de su tramo (la vecina
+// puede entrar animada).
+//  · Entre dos láminas vecinas se busca el CORTE VERDADERO: el salto vertical
+//    más fuerte en ±4 % alrededor del corte nominal. Si cae a δ px del
+//    nominal, esos δ px son de la otra lámina (se cuelan como línea, lisa o
+//    de foto). Así salieron "Péptidos" (REGENERIS) y el karaoke
+//    (PRODUCTIONS): uniones a +8, 0, +7, −5, 0 px.
+//  · En las orillas de afuera (sin vecina) solo se busca banda lisa.
 export async function recortesDeSlides(paginas, puntos = [0.2, 0.5, 0.85]) {
   const reales = slidesRealesDe(paginas).slice(0, MAX_SLIDES);
   const res = reales.map(() => ({ izq: 0, der: 0 }));
   if (!reales.length) return res;
-  const ROWS = 64;
   const cv = document.createElement('canvas');
   const cx = cv.getContext('2d', { willReadFrequently: true });
   const grupos = new Map();
@@ -143,25 +147,65 @@ export async function recortesDeSlides(paginas, puntos = [0.2, 0.5, 0.85]) {
     const hasta = Number.isFinite(fin) ? fin : (pg.dur || ini + 1);
     const sw = Math.floor(pg.video.videoWidth / pg.cols), sh = Math.floor(pg.video.videoHeight / pg.rows);
     if (!sw || !sh) continue;
+    const Z = Math.max(8, Math.floor(sw * 0.04));
+    const FILAS = 90;
+    const porCelda = new Map(idxs.map((i) => [reales[i].idx, i]));
+    const uniones = [];
+    const orillas = [];
+    for (const i of idxs) {
+      const { idx } = reales[i];
+      const c = idx % pg.cols, r = Math.floor(idx / pg.cols);
+      const vecinaDer = c < pg.cols - 1 && porCelda.has(idx + 1);
+      if (vecinaDer) uniones.push({ a: i, b: porCelda.get(idx + 1), x: (c + 1) * sw, y: r * sh, salto: new Float64Array(2 * Z - 1) });
+      const sinIzq = !(c > 0 && porCelda.has(idx - 1));
+      if (sinIzq || !vecinaDer) orillas.push({ i, c, r, sinIzq, sinDer: !vecinaDer, bI: 0, bD: 0 });
+    }
     const COLS = Math.min(sw, 1200);
-    cv.width = COLS; cv.height = ROWS;
     for (const p of puntos) {
       // eslint-disable-next-line no-await-in-loop
       await buscar(pg.video, ini + Math.max(0, hasta - ini) * p);
-      for (const i of idxs) {
-        const { idx } = reales[i];
-        const c = idx % pg.cols, r = Math.floor(idx / pg.cols);
-        try {
-          cx.drawImage(pg.video, c * sw, r * sh, sw, sh, 0, 0, COLS, ROWS);
-          const d = cx.getImageData(0, 0, COLS, ROWS).data;
-          const k = sw / COLS;
-          res[i].izq = Math.max(res[i].izq, Math.round(rebabaEn(d, COLS, ROWS, true) * k));
-          res[i].der = Math.max(res[i].der, Math.round(rebabaEn(d, COLS, ROWS, false) * k));
-        } catch { /* un cuadro ilegible no detiene el corte */ }
-      }
+      try {
+        cv.width = 2 * Z; cv.height = FILAS;
+        for (const u of uniones) {
+          cx.drawImage(pg.video, u.x - Z, u.y, 2 * Z, sh, 0, 0, 2 * Z, FILAS);
+          const d = cx.getImageData(0, 0, 2 * Z, FILAS).data;
+          for (let x = 0; x < 2 * Z - 1; x++) {
+            let s = 0;
+            for (let y = 0; y < FILAS; y++) {
+              const a = (y * 2 * Z + x) * 4, b = a + 4;
+              s += Math.max(Math.abs(d[a] - d[b]), Math.abs(d[a + 1] - d[b + 1]), Math.abs(d[a + 2] - d[b + 2]));
+            }
+            u.salto[x] += s / FILAS / puntos.length;
+          }
+        }
+        cv.width = COLS; cv.height = 64;
+        for (const o of orillas) {
+          cx.drawImage(pg.video, o.c * sw, o.r * sh, sw, sh, 0, 0, COLS, 64);
+          const d = cx.getImageData(0, 0, COLS, 64).data;
+          if (o.sinIzq) o.bI = Math.max(o.bI, Math.round(rebabaEn(d, COLS, 64, true) * (sw / COLS)));
+          if (o.sinDer) o.bD = Math.max(o.bD, Math.round(rebabaEn(d, COLS, 64, false) * (sw / COLS)));
+        }
+      } catch { /* un cuadro ilegible no detiene el corte */ }
     }
-    // Bandas ANCHAS (más de 1.2 %) en los DOS lados = marco de diseño, no se toca.
-    for (const i of idxs) if (res[i].izq > sw * 0.012 && res[i].der > sw * 0.012) res[i] = { izq: 0, der: 0 };
+    for (const u of uniones) {
+      const s = u.salto;
+      let x = 0;
+      for (let j = 1; j < s.length; j++) if (s[j] > s[x]) x = j;
+      // El salto más fuerte tiene que ser claro y estar FUERA del corte nominal.
+      if (s[x] < 20 || s[x] < 2 * s[Z - 1]) continue;
+      // Un borde de video viene un poco borroso: se toma hasta donde sigue fuerte.
+      const tope = s[x], paso = x + 1 - Z > 0 ? 1 : -1;
+      while (x + paso >= 0 && x + paso < s.length && s[x + paso] >= 0.5 * tope) x += paso;
+      const delta = x + 1 - Z;
+      if (delta > 0) res[u.b].izq = Math.max(res[u.b].izq, delta);
+      else if (delta < 0) res[u.a].der = Math.max(res[u.a].der, -delta);
+    }
+    for (const o of orillas) {
+      // Bandas ANCHAS (más de 1.2 %) en los DOS lados = marco de diseño, no se toca.
+      if (o.bI > sw * 0.012 && o.bD > sw * 0.012) continue;
+      res[o.i].izq = Math.max(res[o.i].izq, o.bI);
+      res[o.i].der = Math.max(res[o.i].der, o.bD);
+    }
   }
   return res;
 }
