@@ -19,26 +19,26 @@
 // aplicar) se ocultan campana y tab Avisos y todo lo demas funciona.
 // ============================================================================
 
-import { api, el, clear } from '../api.js?v=202612012008';
-import { setRoleDefault } from './theme.js?v=202612012008';
-import { vigilarSegmentados } from './segfade.js?v=202612012008';
-import * as store from './store.js?v=202612012008';
-import * as prefs from './prefs.js?v=202612012008';
-import * as router from './router.js?v=202612012008';
-import { openSheet, pickFrom, closeAll, confirmDiscard } from './sheet.js?v=202612012008';
-import { toast } from './toast.js?v=202612012008';
-import { icon } from './icons.js?v=202612012008';
-import * as iconsMod from './icons.js?v=202612012008';
-import { createTopbar } from './topbar.js?v=202612012008';
-import { createBottomNav } from './bottomnav.js?v=202612012008';
-import { createSearch } from './search.js?v=202612012008';
-import { createNotifications } from './notifications.js?v=202612012008';
-import { T } from './i18n.js?v=202612012008';
-import { startTour, tourPendiente, tourCrmPendiente } from './tour.js?v=202612012008';
-import * as version from './version.js?v=202612012008';
-import * as tienda from './tienda.js?v=202612012008';
-import * as pickers from '../ui/pickers.js?v=202612012008';
-import * as dnd from '../ui/dnd.js?v=202612012008';
+import { api, el, clear } from '../api.js?v=202612021128';
+import { setRoleDefault } from './theme.js?v=202612021128';
+import { vigilarSegmentados } from './segfade.js?v=202612021128';
+import * as store from './store.js?v=202612021128';
+import * as prefs from './prefs.js?v=202612021128';
+import * as router from './router.js?v=202612021128';
+import { openSheet, pickFrom, closeAll, confirmDiscard } from './sheet.js?v=202612021128';
+import { toast } from './toast.js?v=202612021128';
+import { icon } from './icons.js?v=202612021128';
+import * as iconsMod from './icons.js?v=202612021128';
+import { createTopbar } from './topbar.js?v=202612021128';
+import { createBottomNav } from './bottomnav.js?v=202612021128';
+import { createSearch } from './search.js?v=202612021128';
+import { createNotifications } from './notifications.js?v=202612021128';
+import { T } from './i18n.js?v=202612021128';
+import { startTour, tourPendiente, tourCrmPendiente } from './tour.js?v=202612021128';
+import * as version from './version.js?v=202612021128';
+import * as tienda from './tienda.js?v=202612021128';
+import * as pickers from '../ui/pickers.js?v=202612021128';
+import * as dnd from '../ui/dnd.js?v=202612021128';
 
 // Lista canonica (prefs.js): calendario/tablero/tabla/timeline/carga.
 const CONTENT_VIEWS = prefs.CONTENT_VIEWS;

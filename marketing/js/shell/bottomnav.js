@@ -12,12 +12,12 @@
 // - FAB: setFab({label, onTap}) | null. Gradiente 56px sobre la nav.
 // ============================================================================
 
-import { el, clear, esCreador } from '../api.js?v=202612012008';
-import * as store from './store.js?v=202612012008';
-import * as prefs from './prefs.js?v=202612012008';
-import { icon } from './icons.js?v=202612012008';
-import { T } from './i18n.js?v=202612012008';
-import { openSheet } from './sheet.js?v=202612012008';
+import { el, clear, esCreador } from '../api.js?v=202612021128';
+import * as store from './store.js?v=202612021128';
+import * as prefs from './prefs.js?v=202612021128';
+import { icon } from './icons.js?v=202612021128';
+import { T } from './i18n.js?v=202612021128';
+import { openSheet } from './sheet.js?v=202612021128';
 
 // Lista canonica (prefs.js): calendario/tablero/tabla/timeline/carga.
 const CONTENT_VIEWS = prefs.CONTENT_VIEWS;

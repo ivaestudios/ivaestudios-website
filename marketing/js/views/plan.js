@@ -7,7 +7,7 @@
 // agregar piezas siguen en la Hoja del mes (#/meses); el PDF del mes (2-dic-2026)
 // está arriba, junto a Subir, y también en la Hoja.
 // ============================================================================
-import contenido, { ponerModo } from './contenido.js?v=202612012008';
+import contenido, { ponerModo } from './contenido.js?v=202612021128';
 
 export default {
   id: 'plan',
