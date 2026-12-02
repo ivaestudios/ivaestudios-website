@@ -10,9 +10,9 @@ import {
   el,
   STATUS_ORDER,
   CONTENT_TYPES, CONTENT_TYPE_ORDER,
-} from '../api.js?v=202612021300';
-import { T } from '../shell/i18n.js?v=202612021300';
-import { parseYMD, dayLong, statusInfo, safeColor } from './data.js?v=202612021300';
+} from '../api.js?v=202612021702';
+import { T } from '../shell/i18n.js?v=202612021702';
+import { parseYMD, dayLong, statusInfo, safeColor } from './data.js?v=202612021702';
 
 /**
  * Abre el quick-create. `date` = 'YYYY-MM-DD' o '' (backlog).

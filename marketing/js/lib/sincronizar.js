@@ -11,7 +11,7 @@
 // completo en memoria. Si el navegador no puede decodificarlo (p. ej. HEVC en
 // un Chrome sin soporte), se cae a un <video> para sacar fotos y medidas.
 // ============================================================================
-const LIB = '../vendor/mediabunny-1.66.0.min.js?v=202612021300';
+const LIB = '../vendor/mediabunny-1.66.0.min.js?v=202612021702';
 const SEG_AUDIO = 75;
 const RATE = 16000;
 let libPromesa = null;

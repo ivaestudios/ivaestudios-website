@@ -29,12 +29,12 @@
 //   · decidir     → POST /posts/:id/approve · /request-changes
 //   · guion       → PATCH /posts/:id { hook, body, cta }
 // ============================================================================
-import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES, esCreador } from '../api.js?v=202612021300';
-import { icon } from '../shell/icons.js?v=202612021300';
-import { T, isEN } from '../shell/i18n.js?v=202612021300';
-import { openSheet } from '../shell/sheet.js?v=202612021300';
-import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612021300';
-import { multipartUpload, destinoVideo } from '../lib/video-upload.js?v=202612021300';
+import { el, clear, api, toast, contentTypeLabel, CONTENT_TYPE_ORDER, STATUSES, esCreador } from '../api.js?v=202612021702';
+import { icon } from '../shell/icons.js?v=202612021702';
+import { T, isEN } from '../shell/i18n.js?v=202612021702';
+import { openSheet } from '../shell/sheet.js?v=202612021702';
+import { slidesFromPost, fieldsFromSlides } from '../editor/slides.js?v=202612021702';
+import { multipartUpload, destinoVideo } from '../lib/video-upload.js?v=202612021702';
 
 const VIEW_ID = 'contenido';
 
@@ -1022,7 +1022,7 @@ function listaManualSubida() {
 function abrirSubida() {
   asegurarMesFeed();
   const mes = mesFeed || 'sin';
-  import('./subir-agencia.js?v=202612021300')
+  import('./subir-agencia.js?v=202612021702')
     .then((m) => m.abrirSubidaAgencia({
       marcaId, mes, mesTexto: textoMes(mes),
       manual: listaManualSubida,
@@ -1149,8 +1149,8 @@ async function descargarPdf() {
   pdfPaso = '';
   refrescarBotonPdf();
   try {
-    const mod = await import('../lib/pdf-contenido.js?v=202612021300');
-    const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612021300');
+    const mod = await import('../lib/pdf-contenido.js?v=202612021702');
+    const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612021702');
     const voz = vozDeMarca(cliente);
     const res = await mod.generarPdfContenido({
       month: mes, piezas, marca: voz.marca, handle: voz.handle, clientId: clienteId,
@@ -1239,8 +1239,8 @@ async function descargarPdfEntregables() {
       toast(T('Este mes todavía no tiene videos ni carruseles subidos.', 'This month has no uploaded videos or carousels yet.'), 'info');
       return;
     }
-    const mod = await import('../lib/pdf-entregables.js?v=202612021300');
-    const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612021300');
+    const mod = await import('../lib/pdf-entregables.js?v=202612021702');
+    const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612021702');
     const voz = vozDeMarca(cliente);
     const res = await mod.generarPdfEntregables({
       month: mes, items, marca: voz.marca, handle: voz.handle, clientId: clienteId,
@@ -1709,8 +1709,8 @@ async function montarSub(nombre) {
   cuerpoEl.appendChild(host);
   try {
     const mod = nombre === 'metricas'
-      ? await import('./metricas.js?v=202612021300')
-      : await import('./conexiones.js?v=202612021300');
+      ? await import('./metricas.js?v=202612021702')
+      : await import('./conexiones.js?v=202612021702');
     if (!rootEl || pestana !== nombre) return;
     const vista = mod.default;
     vista.mount(host, ctx);
@@ -1829,7 +1829,7 @@ function ensureCss() {
   if (has) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/marketing/css/contenido.css?v=202612021300';
+  link.href = '/marketing/css/contenido.css?v=202612021702';
   document.head.appendChild(link);
 }
 
