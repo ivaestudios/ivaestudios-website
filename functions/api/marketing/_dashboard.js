@@ -59,9 +59,12 @@ function addDaysISO(ymd, n) {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
-// handleDashboard(request, env, session, url) -> Response
+// handleDashboard(request, env, session, url, ws) -> Response
 // `url` ya viene con el prefijo /api/marketing recortado por el catch-all.
-export async function handleDashboard(request, env, session, url) {
+// `ws` = espacio de la sesión (2-dic-2026): el alcance global ve SOLO las marcas
+// de ese espacio; antes sumaba las de todas las agencias y creadores. El
+// client_id ya llega comprobado (es de ese espacio) por el enrutador.
+export async function handleDashboard(request, env, session, url, ws = 'ivae') {
   const today = cancunToday();
 
   let month = url.searchParams.get('month') || today.slice(0, 7);
@@ -72,9 +75,12 @@ export async function handleDashboard(request, env, session, url) {
   const weekEnd = addDaysISO(today, 6);
 
   // ── Scope ──
-  // Cliente: filtra por client_id. Global: solo clientes NO archivados.
-  const scopeCond = clientId ? 'p.client_id = ?' : 'c.archived = 0';
-  const scopeBind = clientId ? [clientId] : [];
+  // Cliente: filtra por client_id. Global: solo clientes NO archivados DE SU ESPACIO.
+  const scopeCond = clientId ? 'p.client_id = ?' : "c.archived = 0 AND COALESCE(c.workspace_id, 'ivae') = ?";
+  const scopeBind = clientId ? [clientId] : [ws];
+  // Marcas del espacio (actividad global); la casa conserva las filas sin marca.
+  const marcasDelEspacio = `a.client_id IN (SELECT id FROM mkt_clients WHERE COALESCE(workspace_id, 'ivae') = ?)`;
+  const actCond = clientId ? 'AND a.client_id = ?' : `AND (${ws === 'ivae' ? 'a.client_id IS NULL OR ' : ''}${marcasDelEspacio})`;
   const FROM = 'FROM mkt_posts p JOIN mkt_clients c ON c.id = p.client_id';
   const liteCols = POST_LITE_FIELDS.map((f) => 'p.' + f).join(', ');
 
@@ -134,9 +140,9 @@ export async function handleDashboard(request, env, session, url) {
     `SELECT date(a.created_at, '${TZ_MODIFIER}') AS d, COUNT(*) AS c
        FROM mkt_activity a
       WHERE a.created_at >= datetime('now', '-15 days')
-        ${clientId ? 'AND a.client_id = ?' : ''}
+        ${actCond}
       GROUP BY d`
-  ).bind(...(clientId ? [clientId] : []));
+  ).bind(clientId || ws);
 
   // ── Q8: cards por cliente (SOLO scope global), ordenadas por urgencia ──
   const qClients = clientId ? null : env.DB.prepare(
@@ -147,10 +153,10 @@ export async function handleDashboard(request, env, session, url) {
             SUM(CASE WHEN p.publish_date >= ? AND p.publish_date <= ? THEN 1 ELSE 0 END) AS week
        FROM mkt_clients c
        LEFT JOIN mkt_posts p ON p.client_id = c.id
-      WHERE c.archived = 0
+      WHERE c.archived = 0 AND COALESCE(c.workspace_id, 'ivae') = ?
       GROUP BY c.id
       ORDER BY overdue DESC, pending DESC, c.name COLLATE NOCASE ASC`
-  ).bind(today, today, weekEnd);
+  ).bind(today, today, weekEnd, ws);
 
   // ── UN solo round-trip a D1 ──
   const stmts = [qCounters, qPipeline, qApprovals, qWeek, qOverdue, qPlatforms, qActivity];

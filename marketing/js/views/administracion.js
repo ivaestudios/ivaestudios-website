@@ -85,7 +85,9 @@ const FLECHA = {
 };
 const CORAZON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.1c2.1-.2 4 .9 6 3 2-2.1 3.9-3.2 6-3 3.7.4 5.6 4.3 4 7.6C19.5 16.4 12 21 12 21z"/></svg>';
 
-function esAdmin() { return ((ctx.store.getState().me || {}).role === 'admin'); }
+// Es el negocio de IVAE: la dueña DE LA CASA (2-dic-2026). El admin de otra
+// agencia o un creador ve el mismo aviso que el equipo, no un error.
+function esAdmin() { const me = ctx.store.getState().me || {}; return me.role === 'admin' && me.es_casa !== false; }
 
 // ── Formato ─────────────────────────────────────────────────────────────────
 function mxn(v) {

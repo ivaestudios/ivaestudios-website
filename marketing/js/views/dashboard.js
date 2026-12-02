@@ -699,9 +699,12 @@ function renderBody() {
     // Barra de almacenamiento: SOLO en el panel de Agencia (lo ve el equipo).
     // El endpoint es staff-only; un cliente ni siquiera puede llegar a esta
     // vista, pero el alcance global tampoco existe para su rol.
-    storageCardEl = buildStorageCard();
-    bodyEl.appendChild(storageCardEl);
-    loadStorage(); // no-op si ya hay medicion en memoria
+    // Es el bucket de IVAE (incluye la galería): solo la casa (2-dic-2026).
+    if ((ctx && ctx.store && (ctx.store.getState().me || {}).es_casa) !== false) {
+      storageCardEl = buildStorageCard();
+      bodyEl.appendChild(storageCardEl);
+      loadStorage(); // no-op si ya hay medicion en memoria
+    }
   } else {
     // Cliente: pipeline + mini-listas.
     bodyEl.appendChild(W.pipelineCard({

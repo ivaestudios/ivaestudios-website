@@ -854,7 +854,9 @@ async function handleMe(session, env) {
     is_owner: await esDuenioDeSuMarca(env, session),
     // 'agencia' | 'creador': el shell esconde el chrome de agencia (accesos de
     // cliente, invitación al dueño de la página) cuando es creador.
-    workspace_type: await tipoDeWorkspace(env, session.user_id)
+    workspace_type: await tipoDeWorkspace(env, session.user_id),
+    // ¿Es del espacio de IVAE? Administración y el almacenamiento son solo de la casa.
+    es_casa: esCasa(session)
   });
 }
 
@@ -2767,6 +2769,23 @@ function wsDeSesion(session) {
   return (session && session.workspace_id) || 'ivae';
 }
 
+// AISLAMIENTO (2-dic-2026): lo que es SOLO de IVAE (la casa). Las cuentas de
+// otras agencias y de creadores también son "staff" (admin de SU espacio), así
+// que pedir staff no basta: Administración, el padrón de la galería, el
+// almacenamiento del bucket y las recetas/capacidades globales se leían desde
+// cualquier espacio (comprobado en copia local el 1 y 2-dic).
+function esCasa(session) {
+  return wsDeSesion(session) === 'ivae';
+}
+
+// Filtro SQL "solo marcas de mi espacio" para tablas con client_id. La casa
+// también conserva las filas sin marca (acciones del sistema), como siempre.
+function filtroDeMiEspacio(session, col = 'client_id') {
+  const ws = wsDeSesion(session);
+  const sub = `${col} IN (SELECT id FROM mkt_clients WHERE COALESCE(workspace_id, 'ivae') = ?)`;
+  return { sql: ws === 'ivae' ? `(${col} IS NULL OR ${sub})` : sub, vals: [ws] };
+}
+
 async function marcaEsDeMiWorkspace(env, session, clientId) {
   if (!clientId) return false;
   try {
@@ -4220,25 +4239,30 @@ async function handleSearch(env, session, url) {
   // Escape LIKE wildcards so user input is matched literally.
   const like = '%' + q.replace(/[\\%_]/g, (m) => '\\' + m) + '%';
 
+  // Solo las marcas del espacio de quien busca (2-dic-2026: antes salían las
+  // piezas y marcas de TODOS los espacios como "Otros clientes").
+  const ws = wsDeSesion(session);
   const postsRes = await env.DB.prepare(
     `SELECT p.id, p.title, p.publish_date, p.status, p.approval_state, p.platform,
             p.content_type, p.client_id, c.name AS client_name
        FROM mkt_posts p
        JOIN mkt_clients c ON c.id = p.client_id
       WHERE c.archived = 0
+        AND COALESCE(c.workspace_id, 'ivae') = ?
         AND (p.title LIKE ? ESCAPE '\\' OR p.caption LIKE ? ESCAPE '\\')
       ORDER BY p.updated_at DESC
       LIMIT 20`
-  ).bind(like, like).all();
+  ).bind(ws, like, like).all();
 
   const clientsRes = await env.DB.prepare(
     `SELECT id, name, instagram_handle, brand_color
        FROM mkt_clients
       WHERE archived = 0
+        AND COALESCE(workspace_id, 'ivae') = ?
         AND (name LIKE ? ESCAPE '\\' OR instagram_handle LIKE ? ESCAPE '\\')
       ORDER BY name COLLATE NOCASE ASC
       LIMIT 20`
-  ).bind(like, like).all();
+  ).bind(ws, like, like).all();
 
   return json({ posts: postsRes.results || [], clients: clientsRes.results || [] });
 }
@@ -4259,30 +4283,36 @@ async function handleWorkload(env, session, url) {
   const spanDays = Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
   if (spanDays > 84) return json({ error: 'El rango maximo es de 12 semanas' }, 400);
 
+  // Solo las marcas del espacio de la sesión (2-dic-2026: antes, todas).
+  const ws = wsDeSesion(session);
   const postsRes = await env.DB.prepare(
     `SELECT p.*, c.name AS client_name, c.brand_color AS brand_color
        FROM mkt_posts p
        JOIN mkt_clients c ON c.id = p.client_id
-      WHERE c.archived = 0 AND p.publish_date >= ? AND p.publish_date <= ?
+      WHERE c.archived = 0 AND COALESCE(c.workspace_id, 'ivae') = ?
+        AND p.publish_date >= ? AND p.publish_date <= ?
       ORDER BY p.publish_date ASC, p.position ASC`
-  ).bind(from, to).all();
+  ).bind(ws, from, to).all();
 
   const undatedRes = await env.DB.prepare(
     `SELECT p.*, c.name AS client_name, c.brand_color AS brand_color
        FROM mkt_posts p
        JOIN mkt_clients c ON c.id = p.client_id
-      WHERE c.archived = 0 AND p.publish_date IS NULL
+      WHERE c.archived = 0 AND COALESCE(c.workspace_id, 'ivae') = ? AND p.publish_date IS NULL
       ORDER BY p.position ASC, p.created_at ASC
       LIMIT 100`
-  ).all();
+  ).bind(ws).all();
 
+  // Las capacidades (puntos por persona) son del equipo de IVAE: otro espacio no las ve.
   let capacities = [];
-  try {
-    const capRes = await env.DB.prepare(
-      'SELECT assignee, weekly_points FROM mkt_capacities ORDER BY assignee COLLATE NOCASE ASC'
-    ).all();
-    capacities = capRes.results || [];
-  } catch (e) { if (!isMissingTableError(e)) throw e; }
+  if (esCasa(session)) {
+    try {
+      const capRes = await env.DB.prepare(
+        'SELECT assignee, weekly_points FROM mkt_capacities ORDER BY assignee COLLATE NOCASE ASC'
+      ).all();
+      capacities = capRes.results || [];
+    } catch (e) { if (!isMissingTableError(e)) throw e; }
+  }
 
   const withClient = (r) => {
     const p = shapePost(r);
@@ -4299,7 +4329,9 @@ async function handleWorkload(env, session, url) {
 }
 
 // GET /capacities → [{assignee, weekly_points}]
-async function handleListCapacities(env) {
+// Son del equipo de IVAE (2-dic-2026): otro espacio recibe la lista vacía.
+async function handleListCapacities(env, session) {
+  if (!esCasa(session)) return json([]);
   const res = await env.DB.prepare(
     'SELECT assignee, weekly_points FROM mkt_capacities ORDER BY assignee COLLATE NOCASE ASC'
   ).all();
@@ -4346,6 +4378,10 @@ async function handleActivity(request, env, session, url, isStaff) {
   }
   if (clientId) { where.push('client_id = ?'); vals.push(clientId); }
   if (postId) { where.push('post_id = ?'); vals.push(postId); }
+  // EQUIPO: solo la actividad de las marcas de SU espacio (2-dic-2026). Sin
+  // esto, "Tu cuenta → Actividad" de otra agencia o de un creador mostraba lo
+  // que se hacía en IVAE, y un client_id o post_id ajeno en la URL también.
+  if (!esCliente) { const f = filtroDeMiEspacio(session); where.push(f.sql); vals.push(...f.vals); }
   const sql = `SELECT id, client_id, post_id, user_id, actor_name, action, detail, created_at
                  FROM mkt_activity${where.length ? ' WHERE ' + where.join(' AND ') : ''}
                 ORDER BY created_at DESC LIMIT ?`;
@@ -5987,7 +6023,12 @@ async function route(request, env, authCtx) {
 
   // ── Administración del estudio (pauta, leads, sesiones cerradas, ticket) ──
   // fetchIgMetricsRange va por deps (no por import): _instagram → _bandeja → _negocio haría un ciclo.
-  if (path.startsWith('/negocio/')) return handleNegocio(request, env, session, path, url, { json, randomId, fetchIgMetricsRange });
+  // Es el negocio de IVAE (ventas, leads, gastos): solo la casa (2-dic-2026; antes
+  // cualquier admin de otra agencia o un creador lo leía y podía editarlo).
+  if (path.startsWith('/negocio/')) {
+    if (!esCasa(session)) return json({ error: 'Forbidden' }, 403);
+    return handleNegocio(request, env, session, path, url, { json, randomId, fetchIgMetricsRange });
+  }
   // 💳 Links de pago de Stripe del estudio (sesión de Juan, 6-nov-2026): _pagos.js.
   if (path.startsWith('/pagos/')) return handlePagos(request, env, session, path, url, { json });
 
@@ -6347,24 +6388,28 @@ async function route(request, env, authCtx) {
   // ── DASHBOARD (staff; single aggregator, module _dashboard.js) ──
   if (path === '/dashboard' && method === 'GET') {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    // Una marca de otro espacio en la URL no abre su tablero (2-dic-2026).
+    const dashCli = url.searchParams.get('client_id');
+    if (dashCli && !(await marcaEsDeMiWorkspace(env, session, dashCli))) return json({ error: 'Forbidden' }, 403);
     await archivarMesesPasados(env);   // meses pasados = aprobados/publicados
-    return handleDashboard(request, env, session, url);
+    return handleDashboard(request, env, session, url, wsDeSesion(session));
   }
 
-  // ── ALMACENAMIENTO EN R2 (SOLO equipo; barra del panel de Agencia) ──
+  // ── ALMACENAMIENTO EN R2 (SOLO equipo DE IVAE; barra del panel de Agencia) ──
   // Nunca para role='client': el tamaño del bucket es informacion interna
-  // (incluye la galeria de fotos de OTROS clientes).
+  // (incluye la galeria de fotos de OTROS clientes). Tampoco para otro espacio.
   if (path === '/storage' && method === 'GET') {
-    if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    if (!isStaff || !esCasa(session)) return json({ error: 'Forbidden' }, 403);
     return handleStorage(request, env, session, url);
   }
 
-  // ── EL PADRÓN DE LA GALERÍA (solo equipo) ──
+  // ── EL PADRÓN DE LA GALERÍA (solo equipo DE IVAE) ──
   // Israel (2026-09-11): "¿dónde veo cuántos clientes tengo? agrégalo al sistema
   // de Vianey". La galería comparte esta misma base D1: se lee `studios` directo.
-  // Nunca para role='client': son los datos comerciales de OTROS fotógrafos.
+  // Nunca para role='client' ni para otro espacio: son los datos comerciales de
+  // OTROS fotógrafos.
   if (path === '/estudios' && method === 'GET') {
-    if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    if (!isStaff || !esCasa(session)) return json({ error: 'Forbidden' }, 403);
     return handleEstudios(request, env, session, url);
   }
 
@@ -6436,15 +6481,18 @@ async function route(request, env, authCtx) {
   if (parts[0] === 'capacities' && parts.length === 1) {
     if (!isStaff) return json({ error: 'Forbidden' }, 403);
     return guardTables(async () => {
-      if (method === 'GET') return handleListCapacities(env);
-      if (method === 'POST') return handleUpsertCapacity(request, env, session);
+      if (method === 'GET') return handleListCapacities(env, session);
+      // Los puntos por persona son del equipo de IVAE: otro espacio no los cambia.
+      if (method === 'POST') return esCasa(session) ? handleUpsertCapacity(request, env, session) : json({ error: 'Forbidden' }, 403);
       return json({ error: 'Method not allowed' }, 405);
     });
   }
 
-  // ── AUTOMATIONS (staff; 8 fixed recipes) ──
+  // ── AUTOMATIONS (staff DE IVAE; 8 fixed recipes) ──
+  // Las recetas son GLOBALES: apagar una apaga los avisos de todos. Solo la casa
+  // (2-dic-2026; antes cualquier espacio las leía y podía cambiarlas).
   if (parts[0] === 'automations') {
-    if (!isStaff) return json({ error: 'Forbidden' }, 403);
+    if (!isStaff || !esCasa(session)) return json({ error: 'Forbidden' }, 403);
     return guardTables(async () => {
       if (parts.length === 1 && method === 'GET') return handleListAutomations(env);
       if (parts.length === 2 && method === 'PATCH') return handlePatchAutomation(request, env, session, parts[1]);

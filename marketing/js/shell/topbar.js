@@ -157,6 +157,8 @@ export function createTopbar({ root, router, selectClient, openSearch, openNotif
   // Pauta es de la DUENA: el equipo tampoco la ve (el backend ya responde 403,
   // esto solo evita ofrecer una puerta que siempre se cierra).
   const esAdmin = ((store.getState().me || {}).role === 'admin');
+  // Administración es el negocio de IVAE (2-dic-2026): el admin de otra agencia no la ve.
+  const esCasaTb = (store.getState().me || {}).es_casa !== false;
   // Bandeja con equipo (migración 040): agente = solo Bandeja; supervisor =
   // sus pestañas de cliente + Bandeja.
   const rolBj = isClient ? ((store.getState().me || {}).bandeja_rol || null) : null;
@@ -166,7 +168,7 @@ export function createTopbar({ root, router, selectClient, openSearch, openNotif
       : DESKTOP_TABS.filter((t) => (t.id === 'contenido' && clientSeesContenido) || (t.id === 'asistente' && clientSeesAsistente) || (t.id === 'bandeja' && rolBj === 'supervisor')))
     : esCreador()
       ? DESKTOP_TABS.filter((t) => t.id !== 'pauta' && t.id !== 'administracion')
-      : DESKTOP_TABS.filter((t) => ((t.id !== 'pauta' && t.id !== 'administracion') || esAdmin) && !['subir', 'programado', 'publicado', 'redes'].includes(t.id));
+      : DESKTOP_TABS.filter((t) => ((t.id !== 'pauta' && t.id !== 'administracion') || esAdmin) && !(t.id === 'administracion' && !esCasaTb) && !['subir', 'programado', 'publicado', 'redes'].includes(t.id));
   const irA = (id) => {
     const { activeClientId } = store.getState();
     router.navigate(id, activeClientId ? { cliente: activeClientId } : {});

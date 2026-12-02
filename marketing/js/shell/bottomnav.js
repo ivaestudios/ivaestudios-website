@@ -108,7 +108,11 @@ export function createBottomNav({ root, fabHost, scrollEl, router, openNotificat
     ['conexiones', T('Conexiones', 'Connections'), 'link'],
     ['asistente', T('Asistente', 'Assistant'), 'sparkles'],
     ['feed', T('Simulador de Instagram', 'Instagram preview'), 'camera'],
-  ].concat(esAdminBn ? [['administracion', T('Administración', 'Administration'), 'gauge'], ['pauta', T('Pauta', 'Ads'), 'zap']] : [])
+  ].concat(esAdminBn ? [
+    // Administración es el negocio de IVAE (2-dic-2026): solo el admin de la casa.
+    ...((store.getState().me || {}).es_casa !== false ? [['administracion', T('Administración', 'Administration'), 'gauge']] : []),
+    ['pauta', T('Pauta', 'Ads'), 'zap'],
+  ] : [])
     .concat(openAccount ? [['_cuenta', T('Tu cuenta', 'Your account'), 'user']] : []);
   // CREADOR (1-dic-2026, diseño por secciones aprobado por la dueña): abajo
   // van Subir · Programado · Publicado · Redes · Más. El calendario de siempre,

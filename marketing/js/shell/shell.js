@@ -88,6 +88,8 @@ const esAgenteBandeja = () => rolBandeja() === 'agente';
 const soloBandeja = () => esAgenteBandeja() || (!!rolBandeja() && !!(store.getState().me || {}).solo_crm);
 // Pauta y Administración son de la dueña (el backend responde 403 a los demás).
 const esAdminShell = () => ((store.getState().me || {}).role === 'admin');
+// Administración es el negocio de IVAE: solo el admin de la casa (2-dic-2026).
+const esAdminCasaShell = () => esAdminShell() && (store.getState().me || {}).es_casa !== false;
 const clientCanView = (view) => (soloBandeja() ? view === 'bandeja' : false)
   || (!soloBandeja() && CLIENT_VIEWS.includes(view))
   || (view === 'contenido' && !soloBandeja() && clientVeContenido())
@@ -219,7 +221,7 @@ function updateSubhead() {
   const isContent = CONTENT_VIEWS.includes(view)
     || (view === 'metricas' && (isClientRole() ? clientCanView('metricas') : true))
     || (view === 'asistente' && (isClientRole() ? clientCanView('asistente') : true))
-    || (view === 'administracion' && esAdminShell())
+    || (view === 'administracion' && esAdminCasaShell())
     || (view === 'pauta' && (isClientRole() ? clientCanView('pauta') : esAdminShell()))
     || (view === 'bandeja' && (!isClientRole() || !!rolBandeja()));
   if (isContent) {
@@ -272,7 +274,7 @@ function buildSubhead(root) {
   // Al cliente, Métricas le vive DENTRO de Mi contenido (17-nov-2026): sin pestaña aquí.
   if (!isClientRole()) segViews.push('metricas');
   // Administración (5-nov-2026): solo la dueña. En el teléfono este seg es su única puerta.
-  if (esAdminShell()) segViews.push('administracion');
+  if (esAdminCasaShell()) segViews.push('administracion');
   // Pauta: la dueña (todas las marcas) y cada cliente (la suya). En el
   // teléfono este seg es la única puerta.
   if (isClientRole() ? clientCanView('pauta') : esAdminShell()) segViews.push('pauta');
