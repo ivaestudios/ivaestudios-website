@@ -27,8 +27,8 @@
 //   'view:applied'.
 // ============================================================================
 
-import { api, toast } from '../api.js?v=202612011846';
-import { T } from './i18n.js?v=202612011846';
+import { api, toast } from '../api.js?v=202612011954';
+import { T } from './i18n.js?v=202612011954';
 
 const ERR_SAVE = T('No se pudo guardar, intenta de nuevo.', 'Could not save, try again.');
 

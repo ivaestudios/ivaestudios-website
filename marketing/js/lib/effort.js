@@ -15,8 +15,8 @@
 
 import {
   addDays, listDays, parseISO, startOfWeek, toISO, todayISO, diffDays,
-} from './dates.js?v=202612011846';
-import { T } from '../shell/i18n.js?v=202612011846';
+} from './dates.js?v=202612011954';
+import { T } from '../shell/i18n.js?v=202612011954';
 
 /** Puntos por tipo de contenido (claves ya normalizadas, ver normalizeType). */
 export const DEFAULT_EFFORT = {
