@@ -14,13 +14,13 @@
 //   aplicar) se ocultan campana y tab Avisos y el polling se detiene.
 // ============================================================================
 
-import { api, el, clear, timeAgo, initials } from '../api.js?v=202612011954';
-import * as store from './store.js?v=202612011954';
-import { pushLayer } from './router.js?v=202612011954';
-import { openSheet } from './sheet.js?v=202612011954';
-import { toast } from './toast.js?v=202612011954';
-import { icon } from './icons.js?v=202612011954';
-import { T } from './i18n.js?v=202612011954';
+import { api, el, clear, timeAgo, initials } from '../api.js?v=202612012002';
+import * as store from './store.js?v=202612012002';
+import { pushLayer } from './router.js?v=202612012002';
+import { openSheet } from './sheet.js?v=202612012002';
+import { toast } from './toast.js?v=202612012002';
+import { icon } from './icons.js?v=202612012002';
+import { T } from './i18n.js?v=202612012002';
 
 const POLL_MS = 60000;
 const FILTERS = [

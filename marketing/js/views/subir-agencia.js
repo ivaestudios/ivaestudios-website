@@ -31,21 +31,21 @@
 // guion y descripción · "duda" o "reemplazo" → se PREGUNTA. Nunca se pisa ni se
 // coloca mal sin avisar. Arriba, el aviso de lo que pasó y de lo que falta.
 // ============================================================================
-import { el, toast, api, contentTypeLabel } from '../api.js?v=202612011954';
-import * as store from '../shell/store.js?v=202612011954';
-import { icon } from '../shell/icons.js?v=202612011954';
-import { T, isEN } from '../shell/i18n.js?v=202612011954';
-import { openSheet, confirmar } from '../shell/sheet.js?v=202612011954';
-import { multipartUpload, screenVideoFiles, msgUnplayable, msgHevc, fileExt } from '../lib/video-upload.js?v=202612011954';
-import { leerVideo, leerVideoUrl, fotosDeImagenes, fotosDeTira } from '../lib/sincronizar.js?v=202612011954';
+import { el, toast, api, contentTypeLabel } from '../api.js?v=202612012002';
+import * as store from '../shell/store.js?v=202612012002';
+import { icon } from '../shell/icons.js?v=202612012002';
+import { T, isEN } from '../shell/i18n.js?v=202612012002';
+import { openSheet, confirmar } from '../shell/sheet.js?v=202612012002';
+import { multipartUpload, screenVideoFiles, msgUnplayable, msgHevc, fileExt } from '../lib/video-upload.js?v=202612012002';
+import { leerVideo, leerVideoUrl, fotosDeImagenes, fotosDeTira } from '../lib/sincronizar.js?v=202612012002';
 
 // El motor de carruseles (unir páginas en su tira, contar slides) es el de
 // Entregables: se carga solo cuando hace falta.
-const motorCarrusel = () => import('./entregables.js?v=202612011954');
+const motorCarrusel = () => import('./entregables.js?v=202612012002');
 // El cortador de tiras de VIDEO (mide láminas, partes y huecos; corta con WebCodecs).
-const motorVideo = () => import('../lib/cortador-video.js?v=202612011954');
+const motorVideo = () => import('../lib/cortador-video.js?v=202612012002');
 // Las láminas PUBLICABLES del carrusel unido (lo que el reloj sube a Instagram y Facebook).
-const motorLaminas = () => import('../lib/laminas.js?v=202612011954');
+const motorLaminas = () => import('../lib/laminas.js?v=202612012002');
 const EXT_IMAGEN = ['png', 'jpg', 'jpeg', 'webp', 'heic', 'heif'];
 const esImagen = (f) => (f && typeof f.type === 'string' && f.type.startsWith('image/')) || EXT_IMAGEN.includes(fileExt(f && f.name));
 
@@ -934,7 +934,7 @@ function fila(t, it, ganchos) {
 function asegurarCss() {
   const ya = [...document.querySelectorAll('link[rel="stylesheet"]')].some((l) => (l.getAttribute('href') || '').includes('/marketing/css/subir-agencia.css'));
   if (ya) return;
-  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/subir-agencia.css?v=202612011954' }));
+  document.head.appendChild(el('link', { rel: 'stylesheet', href: '/marketing/css/subir-agencia.css?v=202612012002' }));
 }
 
 // Avisar antes de cerrar la pestaña con algo a medias.
