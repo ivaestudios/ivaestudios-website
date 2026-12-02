@@ -9,12 +9,12 @@
 // panel lateral de >= 768px.
 // ============================================================================
 
-import { el } from '../api.js?v=202612021135';
-import { T } from '../shell/i18n.js?v=202612021135';
-import { buildPostCard } from './data.js?v=202612021135';
-import { cardDraggable, openCardMenu, reschedule, markDropTarget } from './dnd.js?v=202612021135';
-import { openQuickCreate } from './quickcreate.js?v=202612021135';
-import * as calState from './state.js?v=202612021135';
+import { el } from '../api.js?v=202612021212';
+import { T } from '../shell/i18n.js?v=202612021212';
+import { buildPostCard } from './data.js?v=202612021212';
+import { cardDraggable, openCardMenu, reschedule, markDropTarget } from './dnd.js?v=202612021212';
+import { openQuickCreate } from './quickcreate.js?v=202612021212';
+import * as calState from './state.js?v=202612021212';
 
 /**
  * Renderiza el panel dentro de `asideEl` (lo vacia primero).

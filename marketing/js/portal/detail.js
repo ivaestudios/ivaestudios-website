@@ -13,13 +13,13 @@
 // caja verde de gracias si approved (sin des-aprobar).
 // ============================================================================
 
-import { el, clear, copyText, fmtDate } from '../api.js?v=202612021135';
-import { toast } from '../shell/toast.js?v=202612021135';
-import { closeAll as closeAllSheets } from '../shell/sheet.js?v=202612021135';
-import * as store from './store.js?v=202612021135';
-import { igCard, ICONS } from './igcard.js?v=202612021135';
-import { renderThread, openThreadSheet } from './thread.js?v=202612021135';
-import { openChangesSheet } from './inbox.js?v=202612021135';
+import { el, clear, copyText, fmtDate } from '../api.js?v=202612021212';
+import { toast } from '../shell/toast.js?v=202612021212';
+import { closeAll as closeAllSheets } from '../shell/sheet.js?v=202612021212';
+import * as store from './store.js?v=202612021212';
+import { igCard, ICONS } from './igcard.js?v=202612021212';
+import { renderThread, openThreadSheet } from './thread.js?v=202612021212';
+import { openChangesSheet } from './inbox.js?v=202612021212';
 
 let hostEl = null;          // #detail
 let requestClose = null;    // main.js decide como salir de la ruta

@@ -15,7 +15,7 @@
 // cursiva. Probar SIEMPRE en WebKit real (playwright-webkit) antes de subir.
 // ============================================================================
 
-import { pdfDesdeJpegs } from './pdf-jpeg.js?v=202612021135';
+import { pdfDesdeJpegs } from './pdf-jpeg.js?v=202612021212';
 
 // Espacio de diseño y raster.
 export const W = 1080;

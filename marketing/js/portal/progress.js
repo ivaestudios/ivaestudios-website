@@ -9,10 +9,10 @@
 // navegables.
 // ============================================================================
 
-import { el, clear } from '../api.js?v=202612021135';
-import { openSheet } from '../shell/sheet.js?v=202612021135';
-import * as store from './store.js?v=202612021135';
-import { ICONS } from './igcard.js?v=202612021135';
+import { el, clear } from '../api.js?v=202612021212';
+import { openSheet } from '../shell/sheet.js?v=202612021212';
+import * as store from './store.js?v=202612021212';
+import { ICONS } from './igcard.js?v=202612021212';
 
 const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
