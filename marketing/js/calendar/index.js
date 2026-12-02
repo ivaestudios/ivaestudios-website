@@ -15,20 +15,20 @@
 // URL, espejados por el shell en store.filters.
 // ============================================================================
 
-import { el, clear } from '../api.js?v=202612012002';
-import { T } from '../shell/i18n.js?v=202612012002';
+import { el, clear } from '../api.js?v=202612012008';
+import { T } from '../shell/i18n.js?v=202612012008';
 import {
   fmtYMD, parseYMD, addDays, addMonths, startOfMonth, startOfWeek,
   monthTitle, weekTitle, parseFilters, countActiveFilters, applyFilters,
   groupByDay, backlogPosts, workingAnchor,
-} from './data.js?v=202612012002';
-import * as calState from './state.js?v=202612012002';
-import { renderMonth } from './month.js?v=202612012002';
-import { renderWeek } from './week.js?v=202612012002';
-import { renderAgenda } from './agenda.js?v=202612012002';
-import { renderBacklog } from './backlog.js?v=202612012002';
-import { buildControls } from './filters.js?v=202612012002';
-import { openQuickCreate } from './quickcreate.js?v=202612012002';
+} from './data.js?v=202612012008';
+import * as calState from './state.js?v=202612012008';
+import { renderMonth } from './month.js?v=202612012008';
+import { renderWeek } from './week.js?v=202612012008';
+import { renderAgenda } from './agenda.js?v=202612012008';
+import { renderBacklog } from './backlog.js?v=202612012008';
+import { buildControls } from './filters.js?v=202612012008';
+import { openQuickCreate } from './quickcreate.js?v=202612012008';
 
 const MQ_DESKTOP = '(min-width: 768px)';
 

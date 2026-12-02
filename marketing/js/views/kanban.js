@@ -23,16 +23,16 @@ import {
   STATUSES, STATUS_ORDER, statusLabel,
   CONTENT_TYPES, CONTENT_TYPE_ORDER, contentTypeLabel,
   fmtDate,
-} from '../api.js?v=202612012002';
-import { icon } from '../shell/icons.js?v=202612012002';
-import { T } from '../shell/i18n.js?v=202612012002';
-import { createCard, DEFAULT_CARD_FIELDS, CARD_FIELD_LABELS } from '../kanban/card.js?v=202612012002';
-import { createBattery } from '../kanban/battery.js?v=202612012002';
-import { createColumnComposer, openQuickAddSheet } from '../kanban/quick-add.js?v=202612012002';
+} from '../api.js?v=202612012008';
+import { icon } from '../shell/icons.js?v=202612012008';
+import { T } from '../shell/i18n.js?v=202612012008';
+import { createCard, DEFAULT_CARD_FIELDS, CARD_FIELD_LABELS } from '../kanban/card.js?v=202612012008';
+import { createBattery } from '../kanban/battery.js?v=202612012008';
+import { createColumnComposer, openQuickAddSheet } from '../kanban/quick-add.js?v=202612012008';
 import {
   openMoveSheet, buildInsertUpdates, snapshotFor, sortColumn, columnKeyOf,
   OTHERS_KEY, OTHERS_LABEL, OTHERS_COLOR, STEP,
-} from '../kanban/move-sheet.js?v=202612012002';
+} from '../kanban/move-sheet.js?v=202612012008';
 
 const FILTER_KEYS = ['estado', 'tipo', 'persona', 'desde', 'hasta', 'q'];
 

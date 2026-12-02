@@ -20,8 +20,8 @@
 // Cada archivo lleva el id del entregable (?origen=): si el entregable se
 // suelta, se borra o cambia su archivo, el servidor quita sus láminas.
 // ============================================================================
-import { api } from '../api.js?v=202612012002';
-import { T } from '../shell/i18n.js?v=202612012002';
+import { api } from '../api.js?v=202612012008';
+import { T } from '../shell/i18n.js?v=202612012008';
 
 export const MAX_LAMINAS = 10;   // lo que Instagram acepta por API en un carrusel
 const ANCHO = 1080;
