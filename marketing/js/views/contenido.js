@@ -253,7 +253,10 @@ function llenarMedio(caja, p) {
     // Sin fotos sueltas: el carrusel puede vivir en ENTREGABLES (ADAGIO, 17-nov-2026:
     // "los carruseles de adagio no están sincronizados"), como slides en video o
     // como UNA tira ancha con todos los slides.
-    if (!fotos.length && d && d.slide_urls && d.slide_urls.length) {
+    // Carrusel de VIDEO: se ve SIEMPRE en video (1-dic-2026). Sus láminas
+    // publicables (fotos) son el cuadro de cada video para Facebook; enseñarlas
+    // dejaba el carrusel quieto y a media animación: "se ve en baja resolución".
+    if (d && d.slide_urls && d.slide_urls.length) {
       pintarPista(caja, d.slide_urls.map((u) => ({ video: u })));
       return;
     }
@@ -297,7 +300,18 @@ function pintarPista(caja, items) {
   items.forEach((it, i) => {
     if (it.foto) pista.appendChild(el('div', { class: 'ig-slide' }, [el('img', { src: it.foto, alt: '', loading: 'lazy', decoding: 'async' })]));
     else if (it.video) pista.appendChild(el('div', { class: 'ig-slide' }, [el('video', { src: it.video + '#t=0.1', muted: true, playsinline: true, controls: true, preload: 'metadata' })]));
-    else if (it.tira) pista.appendChild(el('div', { class: 'ig-slide ig-slide--tira', role: 'img', style: { backgroundImage: `url("${it.tira}")`, backgroundSize: `${it.n * 100}% 100%`, backgroundPosition: it.n > 1 ? `${(i / (it.n - 1)) * 100}% 0` : '0 0' } }));
+    else if (it.tira) {
+      // Cada lámina se recorta 0.4 % por lado, igual que las láminas
+      // publicables (lib/laminas.js): en una tira de 7 láminas los cortes caen
+      // entre pixeles y sin esto se veía un hilo de la vecina (ADAGIO, 1-dic).
+      // Tamaño n/(1-2k) y posición (i+k)/(n-1+2k): la lámina i sin sus orillas.
+      const k = 0.004, esc = 1 / (1 - 2 * k);
+      pista.appendChild(el('div', { class: 'ig-slide ig-slide--tira', role: 'img', style: {
+        backgroundImage: `url("${it.tira}")`,
+        backgroundSize: `${it.n * esc * 100}% ${esc * 100}%`,
+        backgroundPosition: `${((i + k) / (it.n - 1 + 2 * k)) * 100}% 50%`,
+      } }));
+    }
     else {
       pista.appendChild(el('div', { class: 'ig-slide ig-slide--texto' }, [
         el('em', { text: i === 0 ? T('PORTADA', 'COVER') : (i === items.length - 1 ? T('CIERRE', 'CLOSING') : `${T('SLIDE', 'SLIDE')} ${i + 1}`) }),

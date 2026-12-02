@@ -248,7 +248,10 @@ async function leerCarruselVideo(it) {
       const reales = cv.slidesRealesDe(paginas);
       if (!reales.length) throw new Error(T('Ese video viene en blanco: no hay láminas que cortar.', 'That video is blank: there are no slides to cut.'));
       it.laminas = Math.min(reales.length, cv.MAX_SLIDES);
-      it.tiraVideo = await cv.cuadroDeSlides(paginas, 0.85, 900);
+      // La línea de la lámina vecina (1-dic-2026): se mide una vez y se usa en
+      // la tira y al cortar (mini zoom solo donde aparece).
+      it.recortes = await cv.recortesDeSlides(paginas);
+      it.tiraVideo = await cv.cuadroDeSlides(paginas, 0.85, 900, it.recortes);
       if (!it.tiraVideo) throw new Error(T('No se pudo sacar la tira del video.', 'Could not extract the strip from the video.'));
     } catch (e) { soltarVideos(it); throw e; }
   }
@@ -416,7 +419,7 @@ async function subirCarruselVideo(t, it) {
   if (!it.sinCorte) {
     if (!it.paginas) throw new Error(T('Vuelve a elegir el video: se soltó antes de cortarlo.', 'Pick the video again: it was released before cutting.'));
     const cv = await motorVideo();
-    laminas = await cv.cortarWebCodecs({ paginas: it.paginas, zoom: 100, sigueVivo: () => it.estado === 'subiendo', onProgress: (p) => progreso(t, it, p * 60) });
+    laminas = await cv.cortarWebCodecs({ paginas: it.paginas, zoom: 100, recortes: it.recortes || null, sigueVivo: () => it.estado === 'subiendo', onProgress: (p) => progreso(t, it, p * 60) });
     if (!laminas || !laminas.length) throw new Error(T('No se pudieron cortar las láminas.', 'The slides could not be cut.'));
   }
   const creado = await api.post('/deliverables', { client_id: t.marcaId, month: mes, type: 'carrusel', title: it.nombre });

@@ -85,6 +85,100 @@ export function zoomSrc(baseX, baseY, w, h, zPct) {
   return { sx: baseX + (w - zw) / 2, sy: baseY + (h - zh) / 2, sw: zw, sh: zh };
 }
 
+// ── La LÍNEA del slide vecino (1-dic-2026) ───────────────────────────────────
+// Cuando las páginas del export no miden exacto, el corte nominal se come unos
+// pixeles de la lámina de al lado y queda un filo (blanco o del color vecino):
+// así salieron las láminas 2 y 4 de "Péptidos" (REGENERIS) y del karaoke
+// (PRODUCTIONS). Misma regla de Vianey que en las tiras de imágenes
+// (entregables.js, anchoRebaba, 26-ago): MINI ZOOM proporcional SOLO en la
+// lámina donde se detecta la línea, lo justo para sacarla; las demás quedan
+// intactas. Una línea = columnas pegadas al borde, planas, que contrastan
+// FUERTE con el interior; si la banda no termina dentro del 4 % es diseño.
+function rebabaEn(d, COLS, ROWS, desdeIzq) {
+  const col = (k) => (desdeIzq ? k : COLS - 1 - k);
+  const stats = (x) => {
+    let r = 0, g = 0, b = 0, sum = 0, sum2 = 0;
+    for (let y = 0; y < ROWS; y++) {
+      const i = (y * COLS + x) * 4;
+      r += d[i]; g += d[i + 1]; b += d[i + 2];
+      const l = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      sum += l; sum2 += l * l;
+    }
+    const m = sum / ROWS;
+    return { r: r / ROWS, g: g / ROWS, b: b / ROWS, sd: Math.sqrt(Math.max(0, sum2 / ROWS - m * m)) };
+  };
+  let bR = 0, bG = 0, bB = 0;
+  const b0 = Math.max(3, Math.floor(COLS * 0.05)), b1 = Math.max(b0 + 3, Math.floor(COLS * 0.10));
+  for (let k = b0; k < b1; k++) { const s = stats(col(k)); bR += s.r; bG += s.g; bB += s.b; }
+  const nB = b1 - b0; bR /= nB; bG /= nB; bB /= nB;
+  const MAX = Math.floor(COLS * 0.04);
+  let w = 0;
+  while (w < MAX) {
+    const s = stats(col(w));
+    const contraste = Math.max(Math.abs(s.r - bR), Math.abs(s.g - bG), Math.abs(s.b - bB));
+    if (contraste > 50 && s.sd < 60) w++;
+    else break;
+  }
+  return w >= MAX ? 0 : w;
+}
+
+// Cuántos px de línea trae cada lámina en cada borde: [{ izq, der }] en el
+// orden de slidesRealesDe. Se mira en 3 momentos de su tramo (la lámina
+// vecina puede entrar animada) y se toma lo más ancho.
+export async function recortesDeSlides(paginas, puntos = [0.2, 0.5, 0.85]) {
+  const reales = slidesRealesDe(paginas).slice(0, MAX_SLIDES);
+  const res = reales.map(() => ({ izq: 0, der: 0 }));
+  if (!reales.length) return res;
+  const ROWS = 64;
+  const cv = document.createElement('canvas');
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const grupos = new Map();
+  reales.forEach((s, i) => {
+    const clave = `${paginas.indexOf(s.pg)}|${s.ini || 0}`;
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(i);
+  });
+  for (const idxs of grupos.values()) {
+    const { pg, ini = 0, fin = Infinity } = reales[idxs[0]];
+    const hasta = Number.isFinite(fin) ? fin : (pg.dur || ini + 1);
+    const sw = Math.floor(pg.video.videoWidth / pg.cols), sh = Math.floor(pg.video.videoHeight / pg.rows);
+    if (!sw || !sh) continue;
+    const COLS = Math.min(sw, 1200);
+    cv.width = COLS; cv.height = ROWS;
+    for (const p of puntos) {
+      // eslint-disable-next-line no-await-in-loop
+      await buscar(pg.video, ini + Math.max(0, hasta - ini) * p);
+      for (const i of idxs) {
+        const { idx } = reales[i];
+        const c = idx % pg.cols, r = Math.floor(idx / pg.cols);
+        try {
+          cx.drawImage(pg.video, c * sw, r * sh, sw, sh, 0, 0, COLS, ROWS);
+          const d = cx.getImageData(0, 0, COLS, ROWS).data;
+          const k = sw / COLS;
+          res[i].izq = Math.max(res[i].izq, Math.round(rebabaEn(d, COLS, ROWS, true) * k));
+          res[i].der = Math.max(res[i].der, Math.round(rebabaEn(d, COLS, ROWS, false) * k));
+        } catch { /* un cuadro ilegible no detiene el corte */ }
+      }
+    }
+    // Bandas ANCHAS (más de 1.2 %) en los DOS lados = marco de diseño, no se toca.
+    for (const i of idxs) if (res[i].izq > sw * 0.012 && res[i].der > sw * 0.012) res[i] = { izq: 0, der: 0 };
+  }
+  return res;
+}
+
+// El rectángulo de la lámina en la tira, sin su línea (si la tiene): se corta
+// lo detectado + 2 px y lo mismo en proporción a lo alto, centrado, para que
+// sea zoom y no estirón.
+function rectSinLinea(c, r, sw, sh, rc) {
+  let x = c * sw, y = r * sh, w = sw, h = sh;
+  if (rc && (rc.izq || rc.der)) {
+    const cI = rc.izq ? rc.izq + 2 : 0, cD = rc.der ? rc.der + 2 : 0;
+    const nw = sw - cI - cD, nh = Math.round(sh * (nw / sw));
+    x += cI; y += Math.floor((sh - nh) / 2); w = nw; h = nh;
+  }
+  return { x, y, w, h };
+}
+
 // Reproduce el video desde→(fin o pausa) llamando onFrame(meta) en cada cuadro.
 // meta.mediaTime = tiempo REAL del cuadro en la línea del video (no del reloj):
 // clave para que el corte con WebCodecs salga a velocidad correcta en cualquier
@@ -499,7 +593,8 @@ async function encodeSilentAudio(dur, muxer, sr, ch) {
 // (recortado por slide). Los huecos se saltan y los slides se numeran de
 // corrido a través de las páginas. Devuelve [{ blob, duration, width, height }]
 // o null si sigueVivo() se apagó a medio camino. Lanza si algo falla.
-export async function cortarWebCodecs({ paginas, zoom = 100, sigueVivo = () => true, onProgress = null }) {
+// recortes (opcional): [{ izq, der }] de recortesDeSlides, en el orden de las láminas.
+export async function cortarWebCodecs({ paginas, zoom = 100, recortes = null, sigueVivo = () => true, onProgress = null }) {
   const reales = slidesRealesDe(paginas).slice(0, MAX_SLIDES);
   if (!reales.length) return [];
   const { Muxer, ArrayBufferTarget } = await import('../../vendor/mp4-muxer.mjs?v=202612011846');
@@ -540,6 +635,7 @@ export async function cortarWebCodecs({ paginas, zoom = 100, sigueVivo = () => t
     const aCh = hasAudio ? Math.max(1, audioBuf.numberOfChannels) : 2;
 
     const c = idx % cols2, r = Math.floor(idx / cols2);
+    const fuente = rectSinLinea(c, r, sw, sh, recortes && recortes[k]);
     const dur = Math.max(MIN_SEG, pg.durations[pos] || MIN_SEG);
     // El tramo donde vive el slide: los cuadros de OTRA parte no entran.
     const desde = ini || 0, hasta = (typeof fin === 'number') ? fin : Infinity;
@@ -581,7 +677,7 @@ export async function cortarWebCodecs({ paginas, zoom = 100, sigueVivo = () => t
       // el video quede a 30 fps CONSTANTES como pide WhatsApp/iPhone.
       try { while (lastIdx >= 0 && lastIdx + 1 < fidx) { lastIdx += 1; meter(lastIdx); } } catch (e) { encErr = e; }
       lastIdx = fidx;
-      const z = zoomSrc(c * sw, r * sh, sw, sh, zoom);
+      const z = zoomSrc(fuente.x, fuente.y, fuente.w, fuente.h, zoom);
       cx.drawImage(v, z.sx, z.sy, z.sw, z.sh, 0, 0, sw2, sh2);
       try { meter(fidx); } catch (e) { encErr = e; try { v.pause(); } catch { /* noop */ } }
       if (onProgress) onProgress((kk + Math.min(1, (mt - desde) / dur)) / reales.length);
@@ -629,7 +725,9 @@ function buscar(v, t) {
     setTimeout(ok, 2000);
   });
 }
-export async function cuadroDeSlides(paginas, punto = 0.85, alto = 900) {
+// recortes (opcional): los mismos de cortarWebCodecs, para que la tira se vea
+// igual que las láminas (sin la línea del vecino).
+export async function cuadroDeSlides(paginas, punto = 0.85, alto = 900, recortes = null) {
   const reales = slidesRealesDe(paginas).slice(0, MAX_SLIDES);
   if (!reales.length) return null;
   const pg0 = reales[0].pg;
@@ -654,7 +752,8 @@ export async function cuadroDeSlides(paginas, punto = 0.85, alto = 900) {
     }
     const sw = Math.floor(pg.video.videoWidth / pg.cols), sh = Math.floor(pg.video.videoHeight / pg.rows);
     const c = idx % pg.cols, r = Math.floor(idx / pg.cols);
-    cx.drawImage(pg.video, c * sw, r * sh, sw, sh, i * cw, 0, cw, ch);
+    const f = rectSinLinea(c, r, sw, sh, recortes && recortes[i]);
+    cx.drawImage(pg.video, f.x, f.y, f.w, f.h, i * cw, 0, cw, ch);
   }
   return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.9));
 }
