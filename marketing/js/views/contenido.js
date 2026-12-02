@@ -890,6 +890,8 @@ function cabezaAgencia() {
         class: 'ig-btn ig-btn--chico solo-compu', type: 'button', text: T('Ver como cliente', 'View as client'),
         onclick: () => irVista('contenido'),
       }),
+      // PDF de entregables del mes (solo el equipo de una agencia).
+      botonPdf(),
       el('button', { class: 'ig-btn ig-btn--chico is-primario solo-cel', type: 'button', text: T('Subir', 'Upload'), onclick: abrirSubida }),
     ]),
   ]);
@@ -1091,9 +1093,18 @@ function estadoVideo(p) {
 // del mes en pantalla y el cierre para aprobar por WhatsApp. Solo el equipo de
 // una AGENCIA lo ve: ni el cliente ni la cuenta de creador. Lleva lo que el
 // cliente ve (lo oculto no entra: este PDF se le manda a él).
+//
+// Y en el FEED (2-dic-2026, Israel: "en la sección del feed… una opción solo
+// para agencias, que diga PDF y yo pueda descargar los entregables para que se
+// los pueda pasar a los clientes"): el mismo botón arma el PDF de ENTREGABLES
+// de antes (lib/pdf-entregables.js): portada, cada video con su cuadro y su
+// botón para verlo, cada carrusel lámina por lámina y el cierre por WhatsApp.
+// Sale de lo que el Feed enseña de cada pieza del mes que ve el cliente; lo
+// que aún no tiene su video o sus fotos no entra.
 let pdfOcupado = false;
 let pdfPaso = '';
 const piezasDelPdf = () => (/^\d{4}-\d{2}$/.test(mesFeed || '') ? piezasDelMes().filter((p) => !oculta(p)) : []);
+const pdfDeEntregables = () => vistaAg === 'feed';
 function textoBotonPdf(btn) {
   clear(btn);
   btn.disabled = pdfOcupado;
@@ -1106,6 +1117,14 @@ function textoBotonPdf(btn) {
 }
 function botonPdf() {
   if (!esEquipo() || esCreador() || !piezasDelPdf().length) return null;
+  if (pdfDeEntregables()) {
+    return textoBotonPdf(el('button', {
+      class: 'ig-btn ig-btn--chico ig-pdfbtn', type: 'button',
+      'aria-label': T('Descargar el PDF de entregables del mes', 'Download the month deliverables PDF'),
+      title: T('Los videos y carruseles del mes como se ven en el Feed, para mandar al cliente por WhatsApp', 'The month videos and carousels as seen in the Feed, to send to the client on WhatsApp'),
+      onclick: descargarPdfEntregables,
+    }));
+  }
   return textoBotonPdf(el('button', {
     class: 'ig-btn ig-btn--chico ig-pdfbtn', type: 'button',
     'aria-label': T('Descargar el PDF del mes', 'Download the month PDF'),
@@ -1138,6 +1157,99 @@ async function descargarPdf() {
       onPaso: (msg) => { pdfPaso = msg; refrescarBotonPdf(); },
     });
     toast(`${T('PDF listo:', 'PDF ready:')} ${res.paginas} ${T('páginas', 'pages')} · ${(res.bytes / 1048576).toFixed(1)} MB`, 'success');
+  } catch (err) {
+    toast((err && err.message) || T('No se pudo armar el PDF', 'Could not build the PDF'), 'error');
+  } finally {
+    pdfOcupado = false;
+    pdfPaso = '';
+    refrescarBotonPdf();
+  }
+}
+
+// Lo que el Feed enseña de cada pieza, pedido otra vez (fresco) al armar el
+// PDF: el entregable ligado (el de más peso, igual que entregable()) y las
+// fotos, la portada y el video de GET /posts/:id/slides.
+async function itemsDeEntregables(piezas, clienteId) {
+  const r = await api.get(`/deliverables?client_id=${encodeURIComponent(clienteId)}`);
+  const dlv = new Map();
+  for (const d of ((r && r.deliverables) || [])) {
+    if (!d.post_id) continue;
+    const ya = dlv.get(d.post_id);
+    if (!ya || pesoDlv(d) > pesoDlv(ya)) dlv.set(d.post_id, d);
+  }
+  const medio = new Map();
+  const cola = [...piezas];
+  const trabajar = async () => {
+    while (cola.length) {
+      const p = cola.shift();
+      try {
+        const x = await api.get(`/posts/${encodeURIComponent(p.id)}/slides`);
+        medio.set(p.id, { slides: (x && x.slides) || [], portada: (x && x.portada) || null, video: (x && x.video) || null });
+      } catch { medio.set(p.id, { slides: [], portada: null, video: null }); }
+    }
+  };
+  await Promise.all([trabajar(), trabajar(), trabajar(), trabajar()]);
+  // Enlaces que se abren SIN sesión (el cliente abre el PDF desde WhatsApp).
+  const publico = (u) => (/\/api\/marketing\/(publico\/entregable|ligero)\//i.test(String(u || '')) ? u : null);
+  const items = [];
+  for (const p of piezas) {
+    const m = medio.get(p.id) || { slides: [], portada: null, video: null };
+    const d = dlv.get(p.id) || null;
+    const portada = m.portada || m.slides[0] || (d && d.poster_url) || null;
+    const base = {
+      title: p.title || '',
+      piece: { title: p.title || '', date: p.publish_date || '' },
+      link: (d && d.link) || '',
+      deep_link: `https://ivaestudios.com/marketing/app#/contenido?cliente=${encodeURIComponent(clienteId)}&pieza=${encodeURIComponent(p.id)}`,
+    };
+    if (esVideoAg(p)) {
+      const ver = m.video || (d && (d.video_ligero_url || d.video_url)) || videoDirecto(p.video_url);
+      if (!ver) continue;   // sin video todavía: aún no es entregable
+      items.push({
+        ...base, type: 'reel', poster_url: portada, video_ver: ver,
+        video_url: (d && d.video_url) || ver,
+        public_video_url: (d && d.public_video_url) || publico(ver),
+      });
+    } else if (esCarrusel(p)) {
+      // Mismo orden que el Feed: las láminas de la pieza (en un carrusel de
+      // video son el cuadro de cada lámina), los videos de cada lámina o la tira.
+      if (m.slides.length) items.push({ ...base, type: 'carrusel', slides: m.slides });
+      else if (d && d.slide_urls && d.slide_urls.length) items.push({ ...base, type: 'carrusel', slide_videos: d.slide_urls });
+      else if (d && d.type === 'carrusel' && d.poster_url) items.push({ ...base, type: 'carrusel', poster_url: d.poster_url });
+    } else if (portada) {
+      items.push({ ...base, type: 'post', slides: [portada] });
+    }
+  }
+  return items;
+}
+
+async function descargarPdfEntregables() {
+  if (pdfOcupado) return;
+  const mes = mesFeed;
+  const piezas = piezasDelPdf();
+  const cliente = marca() || {};
+  const clienteId = marcaId;
+  if (!piezas.length || !clienteId) return;
+  pdfOcupado = true;
+  pdfPaso = T('Buscando los videos…', 'Finding the videos…');
+  refrescarBotonPdf();
+  try {
+    const items = await itemsDeEntregables(piezas, clienteId);
+    if (!items.length) {
+      toast(T('Este mes todavía no tiene videos ni carruseles subidos.', 'This month has no uploaded videos or carousels yet.'), 'info');
+      return;
+    }
+    const mod = await import('../lib/pdf-entregables.js?v=202612021300');
+    const { vozDeMarca } = await import('../lib/pdf-lienzo.js?v=202612021300');
+    const voz = vozDeMarca(cliente);
+    const res = await mod.generarPdfEntregables({
+      month: mes, items, marca: voz.marca, handle: voz.handle, clientId: clienteId,
+      onPaso: (msg) => { pdfPaso = msg; refrescarBotonPdf(); },
+    });
+    const faltan = piezas.length - items.length;
+    toast(`${T('PDF listo:', 'PDF ready:')} ${res.paginas} ${T('páginas', 'pages')} · ${(res.bytes / 1048576).toFixed(1)} MB`
+      + (faltan ? T(`. No entran ${faltan} ${faltan === 1 ? 'pieza que aún no tiene' : 'piezas que aún no tienen'} su video o sus fotos.`,
+        `. ${faltan} ${faltan === 1 ? 'piece without its video or photos is' : 'pieces without their video or photos are'} left out.`) : ''), 'success', faltan ? 7000 : 4000);
   } catch (err) {
     toast((err && err.message) || T('No se pudo armar el PDF', 'Could not build the PDF'), 'error');
   } finally {

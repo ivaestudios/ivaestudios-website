@@ -11,6 +11,17 @@
 //  - NITIDEZ: slides rebanados a resolución NATIVA de la tira.
 //  - Cada video abre SOLO ese video (enlace público firmado); sin material
 //    dice "en producción" SIN botón muerto.
+//
+// 2-dic-2026 · Israel: "en la sección del feed… una opción solo para agencias,
+// que diga PDF y yo pueda descargar los entregables". Desde que la sección
+// Entregables salió del menú, el PDF se arma desde el Feed de la agencia
+// (views/contenido.js) con lo que el Feed enseña de cada pieza. Por eso cada
+// elemento puede traer, además de lo de siempre:
+//  - slides: fotos YA cortadas (láminas del carrusel o la foto de un post);
+//  - slide_videos: carrusel de video sin fotos (un cuadro por lámina);
+//  - video_ver: copia ligera del video, solo para sacar el cuadro;
+//  - deep_link: la pieza en la app del cliente; type 'post' = una foto.
+// Sin guiones largos en los textos fijos (regla de Vianey para entregables).
 // ============================================================================
 
 import { T } from '../shell/i18n.js?v=202612021300';
@@ -46,9 +57,12 @@ async function imagenDeReel(item) {
       if (r.ok) return await createImageBitmap(await r.blob());
     } catch { /* cae al fotograma */ }
   }
-  if (!item.video_url) return null;
+  // Para sacar el cuadro basta la copia ligera (si la hay): el original de un
+  // reel pesa 100 MB o más y en el teléfono tardaba mucho en bajar entero.
+  const fuente = item.video_ver || item.video_url;
+  if (!fuente) return null;
   try {
-    const r = await fetch(item.video_url, { credentials: 'include' });
+    const r = await fetch(fuente, { credentials: 'include' });
     if (!r.ok) return null;
     const url = URL.createObjectURL(await r.blob());
     try {
@@ -125,6 +139,13 @@ async function slidesDeTira(posterUrl) {
   return { slides: out, ratio: sw / bmp.height };
 }
 
+// ── Fotos ya cortadas (las láminas que se publican, o la foto de un post) ────
+async function cargarImagen(url) {
+  const r = await fetch(url, { credentials: 'include' });
+  if (!r.ok) throw new Error('imagen');
+  return await createImageBitmap(await r.blob());
+}
+
 // ── Páginas propias de Entregables ──────────────────────────────────────────
 const REEL = { top: 336, w: 640 };
 const REEL_ALTO = Math.round(REEL.w * 16 / 9);          // 1138
@@ -139,9 +160,14 @@ function paginaReel({ marca, handle, mesLabel, titulo, sub, imagen, deepLink, en
   cx.fillRect(interior.x, interior.y, interior.w, interior.h);
   if (imagen) {
     dibujarCover(cx, imagen, interior);
+  } else if (!enProduccion) {
+    // Hay video pero no se pudo sacar su cuadro: decir "en producción" con el
+    // botón de verlo justo abajo se contradecía.
+    texto(cx, 'Toca el botón de abajo', { x: W / 2, y: REEL.top + REEL_ALTO / 2 - 8, size: 30, peso: 300, color: HUMO, alinear: 'center' });
+    texto(cx, 'para ver este video.', { x: W / 2, y: REEL.top + REEL_ALTO / 2 + 46, size: 30, peso: 300, color: HUMO, alinear: 'center' });
   } else {
-    texto(cx, 'Este video está en producción —', { x: W / 2, y: REEL.top + REEL_ALTO / 2 - 8, size: 30, peso: 300, color: HUMO, alinear: 'center' });
-    texto(cx, 'te lo enviamos en cuanto esté listo.', { x: W / 2, y: REEL.top + REEL_ALTO / 2 + 46, size: 30, peso: 300, color: HUMO, alinear: 'center' });
+    texto(cx, 'Este video está en producción.', { x: W / 2, y: REEL.top + REEL_ALTO / 2 - 8, size: 30, peso: 300, color: HUMO, alinear: 'center' });
+    texto(cx, 'Te lo enviamos en cuanto esté listo.', { x: W / 2, y: REEL.top + REEL_ALTO / 2 + 46, size: 30, peso: 300, color: HUMO, alinear: 'center' });
   }
   const yAcceso = REEL.top + REEL_ALTO + 28 + 56;
   const links = [];
@@ -159,10 +185,10 @@ function paginaReel({ marca, handle, mesLabel, titulo, sub, imagen, deepLink, en
 
 // UN SLIDE POR PÁGINA, casi a sangre, con puntitos tipo Instagram: deslizar
 // las páginas del PDF = deslizar el carrusel (pedido literal de Vianey).
-function paginaSlide({ marca, handle, mesLabel, titulo, sub, slide, ratio, k, n, link, folio, total }) {
+function paginaSlide({ marca, handle, mesLabel, titulo, sub, slide, ratio, k, n, link, folio, total, etiqueta = 'carrusel' }) {
   const { cv, cx } = nuevaPagina();
   cab(cx, handle, marca);
-  tituloSeccion(cx, titulo, 'carrusel', sub);
+  tituloSeccion(cx, titulo, etiqueta, sub);
   const maxW = 1000; const maxH = 1300;
   const w = Math.min(maxW, Math.round(maxH * ratio));
   const h = Math.round(w / ratio);
@@ -172,7 +198,14 @@ function paginaSlide({ marca, handle, mesLabel, titulo, sub, slide, ratio, k, n,
   const y0 = 336 + Math.max(0, Math.round((zona - (h + 28 + extra)) / 2));
   const fx = (W - w - 28) / 2;
   const interior = marquito(cx, fx, y0, w + 28, h + 28);
-  cx.drawImage(slide, interior.x, interior.y, interior.w, interior.h);
+  if (slide) {
+    cx.drawImage(slide, interior.x, interior.y, interior.w, interior.h);
+  } else {
+    // La lámina no se pudo bajar: se dice, y el conteo "SLIDE k DE n" no cambia.
+    cx.fillStyle = '#EDEAE3';
+    cx.fillRect(interior.x, interior.y, interior.w, interior.h);
+    texto(cx, 'Esta lámina no se pudo cargar.', { ...NOTA, color: HUMO, x: W / 2, y: interior.y + interior.h / 2 });
+  }
   let y = y0 + h + 28 + 52;
   if (n > 1) {
     const paso = 26; const r = 6.5;
@@ -187,22 +220,24 @@ function paginaSlide({ marca, handle, mesLabel, titulo, sub, slide, ratio, k, n,
     texto(cx, `SLIDE ${k} DE ${n}`, { x: W / 2, y, size: 21, peso: 500, esp: 0.26, color: HUMO, alinear: 'center' });
     y += 50;
   }
-  if (conNota) texto(cx, 'Desliza — así verás el carrusel en Instagram.', { ...NOTA, x: W / 2, y });
-  if (n === 1) texto(cx, 'Así se publicará esta imagen — solo revísala.', { ...NOTA, x: W / 2, y: y0 + h + 28 + 56 });
+  if (conNota) texto(cx, 'Desliza: así verás el carrusel en Instagram.', { ...NOTA, x: W / 2, y });
+  if (n === 1) texto(cx, 'Así se publicará esta imagen. Solo revísala.', { ...NOTA, x: W / 2, y: y0 + h + 28 + 56 });
   pieDePagina(cx, mesLabel, folio, total);
   const links = link ? [{ x: fx, y: y0, w: w + 28, h: h + 28, url: link }] : [];
   return { dataUrl: exportar(cv), links };
 }
 
-// Sin tira (legado, solo link): botón sólido — sin QR.
-function paginaCarruselLink({ marca, handle, mesLabel, titulo, sub, link, folio, total }) {
+// Sin tira (legado, solo link): botón sólido, sin QR. También es la salida de
+// una lámina o foto que no se pudo bajar al armar el PDF.
+function paginaCarruselLink({ marca, handle, mesLabel, titulo, sub, link, folio, total, etiqueta = 'carrusel' }) {
   const { cv, cx } = nuevaPagina();
   cab(cx, handle, marca);
-  tituloSeccion(cx, titulo, 'carrusel', sub);
+  tituloSeccion(cx, titulo, etiqueta, sub);
   const BTN_Y = 900;
+  const esPost = etiqueta === 'post';
   texto(cx, 'Listo para revisar', { x: W / 2, y: BTN_Y - 170, size: 76, cursiva: true, alinear: 'center' });
-  const b = botonCanvas(cx, BTN_Y, 'Ver el carrusel', true);
-  texto(cx, 'Toca el botón y se abre solo — ahí se ve el carrusel completo.', { ...NOTA, x: W / 2, y: BTN_Y + 132 + 52 });
+  const b = botonCanvas(cx, BTN_Y, esPost ? 'Ver la publicación' : 'Ver el carrusel', true);
+  texto(cx, esPost ? 'Toca el botón y se abre sola. Ahí se ve la imagen.' : 'Toca el botón y se abre solo. Ahí se ve el carrusel completo.', { ...NOTA, x: W / 2, y: BTN_Y + 132 + 52 });
   texto(cx, 'Si el botón no abre, escribe esto en tu navegador:', { ...NOTA, size: 23, x: W / 2, y: BTN_Y + 132 + 148 });
   const corto = String(link || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
   textoRecortado(cx, corto, { x: W / 2, y: BTN_Y + 132 + 198, size: 26, peso: 500, esp: 0.08, alinear: 'center' }, CONT_W);
@@ -214,26 +249,48 @@ function paginaCarruselLink({ marca, handle, mesLabel, titulo, sub, link, folio,
  * Genera y descarga el PDF del mes.
  * @param {{month:string, items:Array, marca:string, handle:string, clientId:string, onPaso?:Function}} opts
  */
+// Cuántas láminas saldrán de una tira (se baja, se mide y se suelta: las
+// láminas de verdad se cortan hasta dibujar SU carrusel).
+async function contarTira(url) {
+  const r = await fetch(url, { credentials: 'include' });
+  if (!r.ok) throw new Error('tira');
+  const bmp = await createImageBitmap(await r.blob());
+  const n = numSlidesDeTira(bmp.width, bmp.height);
+  try { bmp.close(); } catch { /* noop */ }
+  return n;
+}
+const soltar = (img) => { try { if (img && typeof img.close === 'function') img.close(); } catch { /* noop */ } };
+
 export async function generarPdfEntregables({ month, items, marca, handle, clientId, onPaso }) {
   const paso = (msg) => { try { onPaso && onPaso(msg); } catch { /* noop */ } };
   await cargarFuentes();
   const mesLabel = labelDeMes(month);
   const reels = items.filter((x) => x.type === 'reel');
-  const carruseles = items.filter((x) => x.type !== 'reel');
-  const deepLink = `https://ivaestudios.com/marketing/app#/entregables?cliente=${encodeURIComponent(clientId || '')}`;
+  // Primero los carruseles y luego las fotos sueltas (cada familia junta).
+  const carruseles = items.filter((x) => x.type !== 'reel' && x.type !== 'post');
+  const posts = items.filter((x) => x.type === 'post');
+  const otros = [...carruseles, ...posts];
+  // La app del cliente ya no tiene Entregables: el enlace va a SU feed.
+  const deepLink = `https://ivaestudios.com/marketing/app#/contenido?cliente=${encodeURIComponent(clientId || '')}`;
 
-  paso(T('Leyendo las tiras…', 'Reading the strips…'));
-  const tiras = await Promise.all(carruseles.map(async (it) => {
-    if (!it.poster_url) return null;
-    try { return await slidesDeTira(it.poster_url); } catch { return null; }
+  // Cuántas páginas lleva cada carrusel (para el folio "n / total"). Las fotos
+  // se bajan hasta dibujar su página, una por una: un mes con 50 láminas en la
+  // memoria del iPhone a la vez podía tumbar Safari.
+  paso(T('Leyendo los carruseles…', 'Reading the carousels…'));
+  const conteos = await Promise.all(otros.map(async (it) => {
+    if (it.slides && it.slides.length) return it.slides.length;
+    if (it.slide_videos && it.slide_videos.length) return it.slide_videos.length;
+    if (!it.poster_url) return 0;
+    try { return await contarTira(it.poster_url); } catch { return 0; }
   }));
-  const total = 2 + reels.length + tiras.reduce((s, t) => s + (t ? t.slides.length : 1), 0);
+  const total = 2 + reels.length + conteos.reduce((s, n) => s + (n || 1), 0);
 
   const paginas = [];
   paso(T('Armando la portada…', 'Building the cover…'));
   const resumen = [
     reels.length ? `${reels.length} ${reels.length === 1 ? 'VIDEO' : 'VIDEOS'}` : null,
     carruseles.length ? `${carruseles.length} ${carruseles.length === 1 ? 'CARRUSEL' : 'CARRUSELES'}` : null,
+    posts.length ? `${posts.length} ${posts.length === 1 ? 'POST' : 'POSTS'}` : null,
   ].filter(Boolean).join('   ·   ');
   paginas.push(paginaPortadaBase({
     marca, handle, mesLabel, total, resumen,
@@ -247,33 +304,56 @@ export async function generarPdfEntregables({ month, items, marca, handle, clien
     paso(T(`Video ${i + 1} de ${reels.length}…`, `Video ${i + 1} of ${reels.length}…`));
     const imagen = await imagenDeReel(it);
     const pieza = it.piece || null;
-    const linkVideo = it.public_video_url || (it.video_url ? deepLink : null);
+    const aLaPieza = it.deep_link || deepLink;
+    const linkVideo = it.public_video_url || (it.video_url ? aLaPieza : null);
     paginas.push(paginaReel({
       marca, handle, mesLabel,
       titulo: `Video ${i + 1}`,
       sub: (pieza && pieza.title) || it.title || '',
       imagen,
-      deepLink: linkVideo || deepLink,
+      deepLink: linkVideo || aLaPieza,
       enProduccion: !imagen && !linkVideo,
       folio: ++folio, total,
     }));
+    soltar(imagen);
   }
 
-  for (let i = 0; i < carruseles.length; i++) {
-    const it = carruseles[i];
-    paso(T(`Carrusel ${i + 1} de ${carruseles.length}…`, `Carousel ${i + 1} of ${carruseles.length}…`));
-    const t = tiras[i];
-    const base = { marca, handle, mesLabel, titulo: `Carrusel ${i + 1}`, sub: it.title || '' };
-    if (!t) {
-      paginas.push(paginaCarruselLink({ ...base, link: it.link || deepLink, folio: ++folio, total }));
+  for (let i = 0; i < otros.length; i++) {
+    const it = otros[i];
+    const esPost = it.type === 'post';
+    const num = esPost ? i - carruseles.length + 1 : i + 1;
+    paso(esPost
+      ? T(`Post ${num} de ${posts.length}…`, `Post ${num} of ${posts.length}…`)
+      : T(`Carrusel ${num} de ${carruseles.length}…`, `Carousel ${num} of ${carruseles.length}…`));
+    const etiqueta = esPost ? 'post' : 'carrusel';
+    const base = {
+      marca, handle, mesLabel, etiqueta,
+      titulo: `${esPost ? 'Post' : 'Carrusel'} ${num}`,
+      sub: (it.piece && it.piece.title) || it.title || '',
+    };
+    const n = conteos[i];
+    if (!n) {
+      paginas.push(paginaCarruselLink({ ...base, link: it.link || it.deep_link || deepLink, folio: ++folio, total }));
       continue;
     }
-    const n = t.slides.length;
+    // La tira se corta completa (n láminas); las fotos sueltas y los videos se
+    // bajan de uno en uno, justo antes de su página.
+    let tira = null;
+    if (!(it.slides && it.slides.length) && !(it.slide_videos && it.slide_videos.length)) {
+      try { tira = await slidesDeTira(it.poster_url); } catch { tira = null; }
+    }
+    let ratio = (tira && tira.ratio) || 0.8;
     for (let k = 1; k <= n; k++) {
+      let slide = null;
+      if (tira) slide = tira.slides[k - 1] || null;
+      else if (it.slides && it.slides.length) { try { slide = await cargarImagen(it.slides[k - 1]); } catch { slide = null; } }
+      else slide = await imagenDeReel({ video_url: it.slide_videos[k - 1] });
+      if (slide && !tira) ratio = (slide.width || 1) / (slide.height || 1);
       paginas.push(paginaSlide({
-        ...base, slide: t.slides[k - 1], ratio: t.ratio, k, n,
+        ...base, slide, ratio, k, n,
         link: it.link || '', folio: ++folio, total,
       }));
+      if (!tira) soltar(slide);
     }
   }
 
