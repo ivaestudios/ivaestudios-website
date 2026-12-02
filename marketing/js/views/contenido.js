@@ -257,7 +257,9 @@ function llenarMedio(caja, p) {
     // publicables (fotos) son el cuadro de cada video para Facebook; enseñarlas
     // dejaba el carrusel quieto y a media animación: "se ve en baja resolución".
     if (d && d.slide_urls && d.slide_urls.length) {
-      pintarPista(caja, d.slide_urls.map((u) => ({ video: u })));
+      // La foto de cada lámina (su cuadro al 85 %) va de portada del video: un
+      // video que arranca en blanco (el karaoke de PRODUCTIONS) se veía vacío.
+      pintarPista(caja, d.slide_urls.map((u, i) => ({ video: u, poster: fotos[i] || null })));
       return;
     }
     if (!fotos.length && d && d.type === 'carrusel' && d.poster_url) {
@@ -299,7 +301,9 @@ function pintarPista(caja, items) {
   const pista = el('div', { class: 'ig-pista' });
   items.forEach((it, i) => {
     if (it.foto) pista.appendChild(el('div', { class: 'ig-slide' }, [el('img', { src: it.foto, alt: '', loading: 'lazy', decoding: 'async' })]));
-    else if (it.video) pista.appendChild(el('div', { class: 'ig-slide' }, [el('video', { src: it.video + '#t=0.1', muted: true, playsinline: true, controls: true, preload: 'metadata' })]));
+    else if (it.video) pista.appendChild(el('div', { class: 'ig-slide' }, [el('video', it.poster
+      ? { src: it.video, poster: it.poster, muted: true, playsinline: true, controls: true, preload: 'none' }
+      : { src: it.video + '#t=0.1', muted: true, playsinline: true, controls: true, preload: 'metadata' })]));
     else if (it.tira) {
       // Cada lámina se recorta 0.4 % por lado, igual que las láminas
       // publicables (lib/laminas.js): en una tira de 7 láminas los cortes caen
