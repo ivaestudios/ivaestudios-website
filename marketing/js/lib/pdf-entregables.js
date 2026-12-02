@@ -154,8 +154,16 @@ function paginaReel({ marca, handle, mesLabel, titulo, sub, imagen, deepLink, en
   const { cv, cx } = nuevaPagina();
   cab(cx, handle, marca);
   tituloSeccion(cx, titulo, 'video', sub);
-  const fx = (W - REEL.w - 28) / 2;
-  const interior = marquito(cx, fx, REEL.top, REEL.w + 28, REEL_ALTO + 28);
+  // El cuadro va vertical (9:16) como siempre. Un video horizontal o cuadrado
+  // (los de YouTube de MELISA) lleva un cuadro de SU forma, centrado en el
+  // mismo espacio: recortado a vertical solo quedaba una franja del centro.
+  const r = imagen ? (imagen.width || imagen.videoWidth || 1) / (imagen.height || imagen.videoHeight || 1) : 0;
+  const ancho = r > 0.6;
+  const iw = ancho ? Math.round(Math.min(CONT_W - 28, REEL_ALTO * r)) : REEL.w;
+  const ih = ancho ? Math.round(iw / r) : REEL_ALTO;
+  const fx = Math.round((W - iw - 28) / 2);
+  const fy = REEL.top + Math.round((REEL_ALTO - ih) / 2);
+  const interior = marquito(cx, fx, fy, iw + 28, ih + 28);
   cx.fillStyle = '#EDEAE3';
   cx.fillRect(interior.x, interior.y, interior.w, interior.h);
   if (imagen) {
@@ -177,7 +185,7 @@ function paginaReel({ marca, handle, mesLabel, titulo, sub, imagen, deepLink, en
     const b = botonCanvas(cx, yAcceso, 'Ver este video', true);
     texto(cx, 'Toca el botón y el video se abre solo.', { ...NOTA, x: W / 2, y: yAcceso + 132 + 52 });
     links.push({ x: b.x, y: b.y - 14, w: b.w, h: b.h + 28, url: deepLink });
-    links.push({ x: fx, y: REEL.top, w: REEL.w + 28, h: REEL_ALTO + 28, url: deepLink });
+    links.push({ x: fx, y: fy, w: iw + 28, h: ih + 28, url: deepLink });
   }
   pieDePagina(cx, mesLabel, folio, total);
   return { dataUrl: exportar(cv), links };
