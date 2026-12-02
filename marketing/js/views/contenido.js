@@ -859,12 +859,23 @@ function chipsMes() {
     },
   })));
   // Si el mes elegido no se alcanza a ver, la fila se corre hasta él (sin mover la página).
-  setTimeout(() => {
+  const alElegido = () => {
     const on = chips.querySelector('.is-on');
-    if (!on) return;
+    if (!on || !chips.isConnected) return;
     const izq = on.offsetLeft;   // la fila es position: relative (contenido.css)
     if (izq < chips.scrollLeft || izq + on.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollLeft = Math.max(0, izq - 8);
-  }, 0);
+  };
+  setTimeout(alElegido, 0);
+  // 2-dic-2026: también cuando la fila o el mes elegido cambian de tamaño. En vivo
+  // contenido.css (o la letra) puede llegar DESPUÉS del primer pintado: la fila aún
+  // no tenía tope, no había nada que correr y, al llegar los estilos, el mes elegido
+  // quedaba escondido a la derecha (teléfono, y compu con "Descargar PDF").
+  if (typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(() => { if (chips.isConnected) alElegido(); else ro.disconnect(); });
+    ro.observe(chips);
+    const on = chips.querySelector('.is-on');
+    if (on) ro.observe(on);
+  }
   return chips;
 }
 const irVista = (vista, extra = {}) => { if (ctx) ctx.router.navigate(vista, { ...(marcaId ? { cliente: marcaId } : {}), ...extra }); };
