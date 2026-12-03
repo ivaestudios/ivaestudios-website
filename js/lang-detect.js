@@ -14,6 +14,7 @@
   var MAP_EN_TO_ES = {
     "/affordable-photographer-cancun": "/es/fotografo-economico-cancun",
     "/sunset-photoshoot-cancun": "/es/sesion-de-fotos-atardecer-cancun",
+    "/vacation-photographer-cancun": "/es/fotografo-vacaciones-cancun",
     "/tulum-family-photographer": "/es/fotografo-familiar-tulum",
     "/isla-mujeres-family-photographer": "/es/fotografo-familiar-isla-mujeres",
     "/comparison/best-family-photographer-cancun": "/es/comparativa/mejor-fotografo-familiar-cancun",
