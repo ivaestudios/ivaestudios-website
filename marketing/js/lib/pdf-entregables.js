@@ -24,13 +24,13 @@
 // Sin guiones largos en los textos fijos (regla de Vianey para entregables).
 // ============================================================================
 
-import { T } from '../shell/i18n.js?v=202612021702';
+import { T } from '../shell/i18n.js?v=202612022110';
 import {
   W, S, TINTA, HUMO, MX, CONT_W, PIE_TOP, NOTA,
   cargarFuentes, nuevaPagina, exportar, texto, textoRecortado,
   cab, pieDePagina, tituloSeccion, marquito, dibujarCover, botonCanvas,
   paginaPortadaBase, paginaCierreAprobado, labelDeMes, armarYDescargar,
-} from './pdf-lienzo.js?v=202612021702';
+} from './pdf-lienzo.js?v=202612022110';
 
 // ── Cuadro del reel: poster del API o el fotograma MÁS NÍTIDO del video ─────
 function nitidez(cx, w, h) {

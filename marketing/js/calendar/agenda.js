@@ -7,15 +7,15 @@
 // de tarjeta es el fallback sin drag.
 // ============================================================================
 
-import { el } from '../api.js?v=202612021702';
-import { T } from '../shell/i18n.js?v=202612021702';
+import { el } from '../api.js?v=202612022110';
+import { T } from '../shell/i18n.js?v=202612022110';
 import {
   fmtYMD, parseYMD, addDays, dayLong, todayYMD, buildPostCard,
-} from './data.js?v=202612021702';
-import { renderMiniMonth } from './minimonth.js?v=202612021702';
-import { cardDraggable, openCardMenu, markDropTarget } from './dnd.js?v=202612021702';
-import { openQuickCreate } from './quickcreate.js?v=202612021702';
-import * as calState from './state.js?v=202612021702';
+} from './data.js?v=202612022110';
+import { renderMiniMonth } from './minimonth.js?v=202612022110';
+import { cardDraggable, openCardMenu, markDropTarget } from './dnd.js?v=202612022110';
+import { openQuickCreate } from './quickcreate.js?v=202612022110';
+import * as calState from './state.js?v=202612022110';
 
 /**
  * Renderiza la agenda dentro de `mainEl` (lo vacia primero).

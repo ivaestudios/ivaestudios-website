@@ -27,7 +27,7 @@
 //     duda de si la respuesta vino de verdad del servidor → 'unknown'.
 // ============================================================================
 
-import { T } from './i18n.js?v=202612021702';
+import { T } from './i18n.js?v=202612022110';
 
 const APP_HTML = '/marketing/app.html';
 // El sello se lee del <script type="module"> REAL, no del <link modulepreload>
