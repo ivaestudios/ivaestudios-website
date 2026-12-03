@@ -12,6 +12,9 @@
 
   // EN path → ES path mapping. Keep keys as absolute paths without trailing slash except root.
   var MAP_EN_TO_ES = {
+    "/tulum-family-photographer": "/es/fotografo-familiar-tulum",
+    "/isla-mujeres-family-photographer": "/es/fotografo-familiar-isla-mujeres",
+    "/comparison/best-family-photographer-cancun": "/es/comparativa/mejor-fotografo-familiar-cancun",
     "/": "/es/",
     "/about": "/es/acerca-de",
     "/blog": "/es/blog",
