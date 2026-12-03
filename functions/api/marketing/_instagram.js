@@ -152,9 +152,16 @@ export async function handleIgCallback(request, env, url) {
       );
     }
 
+    // ig_token_refreshed_at = ahora (2-dic-2026): el token largo recién canjeado
+    // dura 60 días DESDE HOY. Sin esto la fecha se quedaba en la conexión vieja
+    // y Conexiones podía marcar "Falla de conexión" en una cuenta recién
+    // reconectada (regla de los 60 días de fallasDeConexion).
     await env.DB.prepare(
-      "UPDATE mkt_clients SET ig_user_id = ?, ig_username = ?, ig_access_token = ?, ig_igsid = ?, updated_at = datetime('now') WHERE id = ?"
+      "UPDATE mkt_clients SET ig_user_id = ?, ig_username = ?, ig_access_token = ?, ig_igsid = ?, ig_token_refreshed_at = datetime('now'), updated_at = datetime('now') WHERE id = ?"
     ).bind(cuentaId, username, token, igsid, st.c).run();
+    // Reconectada: se quita la bandera de caída del barrido de salud para que
+    // Conexiones diga "Conectado" al volver, no hasta el siguiente barrido.
+    await env.DB.prepare('DELETE FROM mkt_kv WHERE key = ?').bind('igdown:' + st.c).run().catch(() => {});
     await env.DB.prepare('DELETE FROM mkt_ig_metrics WHERE client_id = ?').bind(st.c).run().catch(() => {});
     // Bandeja: que Meta nos mande los comentarios y DMs de esta cuenta.
     await suscribirTrasConectar(env, st.c);

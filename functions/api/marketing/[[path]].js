@@ -1684,6 +1684,19 @@ async function cargarEstadoPinterest(env) {
   return PIN_APP_STANDARD;
 }
 
+// INSTAGRAM CAÍDO (2-dic-2026): el barrido de salud (checkIgConnections) le
+// pregunta a Meta por el token de cada marca y deja la bandera igdown:<marca>
+// cuando Meta lo rechaza (cambio de contraseña, permiso quitado). Conexiones no
+// la leía y seguía diciendo "Conectado": PRODUCTIONS llevaba caída desde el
+// 2-nov, con el aviso a todo el equipo ese día, y su tarjeta en verde.
+let IG_CAIDAS = new Set();
+async function cargarCaidasIg(env) {
+  try {
+    const r = await env.DB.prepare("SELECT key FROM mkt_kv WHERE key LIKE 'igdown:%'").all();
+    IG_CAIDAS = new Set((r.results || []).map((x) => String(x.key).slice('igdown:'.length)));
+  } catch { IG_CAIDAS = new Set(); }
+}
+
 function shapeClient(c, counts) {
   return {
     id: c.id,
@@ -1746,7 +1759,8 @@ function fallasDeConexion(c) {
     return Number.isFinite(t) && ahora - t > 60 * 86400000;
   })();
   return {
-    ig: !!c.ig_username && (!c.ig_access_token || igViejo),
+    // ...o Meta ya lo rechazó (bandera del barrido de salud): eso no es una duda.
+    ig: !!c.ig_username && (!c.ig_access_token || igViejo || IG_CAIDAS.has(c.id)),
     fb: !!c.fb_page_name && !c.fb_access_token,
     tt: !!c.tt_username && (!c.tt_refresh_token || vencida(c.tt_refresh_expires_at)),
     yt: !!c.yt_channel_title && !c.yt_refresh_token,
@@ -1787,7 +1801,7 @@ async function handleListClients(env, session) {
     if (!session.client_id) return json([]);
     const c = await env.DB.prepare('SELECT * FROM mkt_clients WHERE id = ?').bind(session.client_id).first();
     if (!c) return json([]);
-    await cargarEstadoPinterest(env);
+    await Promise.all([cargarEstadoPinterest(env), cargarCaidasIg(env)]);
     return json([shapeClient(c, await clientCounts(env, c.id))]);
   }
   // Conteos de TODAS las marcas en UNA query agrupada (antes: 1 + 2×N queries en
@@ -1804,7 +1818,7 @@ async function handleListClients(env, session) {
   ).all();
   const cmap = new Map();
   for (const r of (countsRes.results || [])) cmap.set(r.client_id, { posts: r.posts || 0, pending: r.pending || 0 });
-  await cargarEstadoPinterest(env);
+  await Promise.all([cargarEstadoPinterest(env), cargarCaidasIg(env)]);
   const out = rows.map((c) => shapeClient(c, cmap.get(c.id) || { posts: 0, pending: 0 }));
   return json(out);
 }
@@ -1874,7 +1888,7 @@ async function handlePatchClient(request, env, session, clientId) {
 
   const c = await env.DB.prepare('SELECT * FROM mkt_clients WHERE id = ?').bind(clientId).first();
   await logActivity(env, { client_id: clientId, session, action: 'client.update', detail: Object.keys(bodyObj || {}).join(',') });
-  await cargarEstadoPinterest(env);
+  await Promise.all([cargarEstadoPinterest(env), cargarCaidasIg(env)]);
   return json(shapeClient(c, await clientCounts(env, clientId)));
 }
 
