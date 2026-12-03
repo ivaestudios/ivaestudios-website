@@ -159,6 +159,8 @@
     '/es/sesion-de-fotos-playa-cancun': '/cancun-beach-photographer',
     '/es/paquetes-sesion-fotos-pareja-cancun': '/cancun-couples-photoshoot-packages',
     '/es/fotografo-compromiso-riviera-maya': '/riviera-maya-engagement-photographer',
+    '/es/fotos-embarazo-riviera-maya': '/riviera-maya-maternity-photographer',
+    '/es/fotografo-parejas-riviera-maya': '/riviera-maya-couples-photographer',
     '/es/fotografo-familiar-tulum': '/tulum-family-photographer',
     '/es/fotografo-familiar-isla-mujeres': '/isla-mujeres-family-photographer',
     '/es/comparativa/mejor-fotografo-familiar-cancun': '/comparison/best-family-photographer-cancun',
