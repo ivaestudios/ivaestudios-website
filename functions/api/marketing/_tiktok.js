@@ -216,6 +216,23 @@ function captionTikTok(post, max = 2200) {
   return (tags && !cap.includes(tags.split(/\s+/)[0]) ? `${cap} ${tags}` : cap).slice(0, max);
 }
 
+// El título de un carrusel de fotos SE VE en TikTok (en negritas, arriba del
+// texto). El de la pieza es el nombre interno del calendario ("Carrusel · …",
+// "Reel 3 · …", "… (USA)"): se publica sin esas etiquetas (2-dic-2026,
+// REGENERIS). Tope de TikTok: 90; si no cabe, se corta en una palabra.
+export function tituloTikTok(post) {
+  const limpio = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  let t = limpio(post.title)
+    .replace(/^(carrusel|carousel|reel|post|pauta|trend|historia|story|video|linkedin)(\s+seo)?(\s*\d+)?\s*[·:|—–-]\s*/i, '')
+    .replace(/\s*\((usa|eeuu|ee\.?\s?uu\.?|en|es)\)$/i, '')
+    .trim();
+  if (!t) t = limpio(post.hook);
+  if (t.length <= 90) return t;
+  const corte = t.slice(0, 89);
+  const espacio = corte.lastIndexOf(' ');
+  return `${(espacio > 40 ? corte.slice(0, espacio) : corte).replace(/[\s,.;:·–-]+$/, '')}…`;
+}
+
 /**
  * Publica UNA pieza en el TikTok de su marca. Modo automático:
  * PUBLIC_TO_EVERYONE disponible → Direct Post público; si no → INBOX
@@ -314,7 +331,7 @@ export async function publicarEnTikTok(env, { clientId, post, videoUrl, slides, 
       media_type: 'PHOTO',
       post_mode: publico ? 'DIRECT_POST' : 'MEDIA_UPLOAD',
       post_info: {
-        title: String(post.title || '').slice(0, 90),
+        title: tituloTikTok(post),
         description: captionTikTok(post, 4000),
         // Vianey 8-nov-2026: "un carrusel con sonido". TikTok le pone solo un
         // sonido recomendado a los carruseles de fotos (si no, salen mudos).
