@@ -96,7 +96,17 @@ const esCarrusel = (p) => (p.content_type || '') === 'carrusel';
 // Los tipos que llevan video final (los del PDF de contenido, más los
 // testimonios "Experiencia", que también son video).
 const TIPOS_VIDEO_AG = ['reel', 'tiktok', 'historia', 'informativo', 'pauta', 'tratamientos', 'experiencia', 'video'];
-const esVideoAg = (p) => TIPOS_VIDEO_AG.includes(p.content_type || 'reel');
+// HISTORIA DE FOTO (2-dic-2026, PRODUCTIONS "Bienvenido diciembre"): una
+// historia también puede ser UNA imagen (el publicador la manda como STORIES con
+// image_url). Su entregable es una imagen (tipo carrusel, sin video), pero aquí
+// salía como "Video en edición" con "Subir video", y el Calendario contaba
+// "falta 1 video", también en la vista del cliente. Con ese entregable es foto.
+function esHistoriaDeFoto(p, d) {
+  if ((p.content_type || '') !== 'historia') return false;
+  const e = d === undefined ? entregable(p) : d;
+  return !!e && e.type === 'carrusel' && !e.video_url;
+}
+const esVideoAg = (p) => TIPOS_VIDEO_AG.includes(p.content_type || 'reel') && !esHistoriaDeFoto(p);
 // El cliente usa la MISMA lista que la agencia (1-dic-2026): con la corta
 // (reel, historia, pauta, video), su feed enseñaba los testimonios de SMILE
 // como foto fija, sin poder darles play, y los contaba como "Fotos".
@@ -367,6 +377,13 @@ function repintarMedio(id) {
   const mini = rootEl.querySelector(`.ig-lado__mini[data-pieza="${CSS.escape(id)}"]`);
   if (mini) llenarMini(mini, p);
   if (esEquipo() && pestana === 'lista') { actualizarCalVideo(id); return; }
+  // Una historia de FOTO solo se reconoce cuando llega su entregable: ahí sus
+  // botones pasan a los de una foto (sin "Subir video").
+  if (esEquipo() && !esVideoAg(p)) {
+    const acc = rootEl.querySelector(`.ig-post[data-pieza="${CSS.escape(id)}"] .ig-acciones`);
+    if (acc && acc.querySelector('label.ig-btn')) acc.replaceWith(acciones(p, etapa(p)));
+    return;
+  }
   // Agencia: el botón dice "Cambiar video" en cuanto se sabe que ya tiene uno
   // (antes se quedaba en "Subir video" hasta repintar todo).
   if (esEquipo()) {
@@ -388,7 +405,11 @@ function publicacion(p) {
   const tags = String(p.hashtags || '').trim();
   const txt = el('p', { class: 'ig-caption__txt is-corto' }, [
     el('b', { text: handle() + ' ' }),
-    caption || el('span', { class: 'ig-muted', text: T('El texto de la publicación está en preparación.', 'The caption is in progress.') }),
+    // Una historia no lleva texto (Instagram no lo admite): decir "en
+    // preparación" dejaba al cliente esperando un texto que nunca llega.
+    caption || el('span', { class: 'ig-muted', text: (p.content_type || '') === 'historia'
+      ? T('Historia: se publica sin texto, como en Instagram.', 'Story: it goes out without a caption, like on Instagram.')
+      : T('El texto de la publicación está en preparación.', 'The caption is in progress.') }),
     tags ? el('span', { class: 'ig-tags', text: ' ' + tags }) : null,
   ]);
   const verTodo = el('button', { class: 'ig-mas', type: 'button', text: T('Ver todo', 'See all'), onclick: () => {
@@ -1202,7 +1223,7 @@ async function itemsDeEntregables(piezas, clienteId) {
       link: (d && d.link) || '',
       deep_link: `https://ivaestudios.com/marketing/app#/contenido?cliente=${encodeURIComponent(clienteId)}&pieza=${encodeURIComponent(p.id)}`,
     };
-    if (esVideoAg(p)) {
+    if (esVideoAg(p) && !esHistoriaDeFoto(p, d)) {
       const ver = m.video || (d && (d.video_ligero_url || d.video_url)) || videoDirecto(p.video_url);
       if (!ver) continue;   // sin video todavía: aún no es entregable
       items.push({
