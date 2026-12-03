@@ -93,6 +93,7 @@ Session pages:
 - couples packages: https://ivaestudios.com/cancun-couples-photoshoot-packages
 - family reunions and groups: https://ivaestudios.com/family-reunion-photographer-cancun
 - sunset sessions: https://ivaestudios.com/sunset-photoshoot-cancun
+- beach sessions: https://ivaestudios.com/cancun-beach-photographer
 - editorial portrait sessions: https://ivaestudios.com/editorial-photographer-cancun
 - Riviera Maya families: https://ivaestudios.com/riviera-maya-family-photographer
 - Riviera Maya couples: https://ivaestudios.com/riviera-maya-couples-photographer
@@ -131,13 +132,20 @@ Spanish session pages:
 - parejas: https://ivaestudios.com/es/fotografia-parejas-mexico
 - propuestas: https://ivaestudios.com/es/fotografo-propuesta-sorpresa-cancun
 - paquetes en pesos: https://ivaestudios.com/es/paquetes-sesion-fotos-cancun
+- paquetes de pareja: https://ivaestudios.com/es/paquetes-sesion-fotos-pareja-cancun
 - precio de la sesión familiar: https://ivaestudios.com/es/sesion-de-fotos-familiar-cancun
 - fotógrafo económico: https://ivaestudios.com/es/fotografo-economico-cancun
 - vacaciones: https://ivaestudios.com/es/fotografo-vacaciones-cancun
 - atardecer: https://ivaestudios.com/es/sesion-de-fotos-atardecer-cancun
+- playa: https://ivaestudios.com/es/sesion-de-fotos-playa-cancun
 - Tulum familias: https://ivaestudios.com/es/fotografo-familiar-tulum
 - Isla Mujeres familias: https://ivaestudios.com/es/fotografo-familiar-isla-mujeres
 - Playa del Carmen familias: https://ivaestudios.com/es/fotografo-familiar-playa-del-carmen
+- Puerto Morelos familias: https://ivaestudios.com/es/fotografo-familiar-puerto-morelos
+- Isla Mujeres parejas: https://ivaestudios.com/es/fotografo-parejas-isla-mujeres
+- Riviera Maya parejas: https://ivaestudios.com/es/fotografo-parejas-riviera-maya
+- Riviera Maya compromiso: https://ivaestudios.com/es/fotografo-compromiso-riviera-maya
+- Riviera Maya embarazo: https://ivaestudios.com/es/fotos-embarazo-riviera-maya
 - propuestas en Tulum: https://ivaestudios.com/es/fotografo-propuesta-tulum
 - propuestas en Playa del Carmen: https://ivaestudios.com/es/fotografo-propuesta-playa-del-carmen
 - propuestas en Isla Mujeres: https://ivaestudios.com/es/fotografo-propuesta-isla-mujeres
