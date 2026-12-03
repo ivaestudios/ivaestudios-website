@@ -154,6 +154,7 @@
     '/es/fotografo-bodas-lujo-cancun': '/luxury-wedding-photographer-cancun',
     '/es/fotografo-bodas-isla-mujeres': '/isla-mujeres-wedding-photographer',
     '/es/fotografo-bodas-riviera-maya': '/riviera-maya-wedding-photographer',
+    '/es/fotografo-parejas-isla-mujeres': '/isla-mujeres-couples-photographer',
     '/es/fotografo-familiar-tulum': '/tulum-family-photographer',
     '/es/fotografo-familiar-isla-mujeres': '/isla-mujeres-family-photographer',
     '/es/comparativa/mejor-fotografo-familiar-cancun': '/comparison/best-family-photographer-cancun',
