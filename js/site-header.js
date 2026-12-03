@@ -144,6 +144,7 @@
     '/es/fotografo-parejas-destino-mexico': '/destination-couples-photographer-mexico',
     '/es/fotografo-bodas-playa-del-carmen': '/playa-del-carmen-wedding-photographer',
     '/es/fotografo-familiar-playa-del-carmen': '/playa-del-carmen-family-photographer',
+    '/es/fotografo-economico-cancun': '/affordable-photographer-cancun',
     '/es/fotografo-familiar-tulum': '/tulum-family-photographer',
     '/es/fotografo-familiar-isla-mujeres': '/isla-mujeres-family-photographer',
     '/es/comparativa/mejor-fotografo-familiar-cancun': '/comparison/best-family-photographer-cancun',
