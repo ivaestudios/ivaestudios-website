@@ -1,6 +1,6 @@
 # IVAE Studios
 
-> Fact sheet for ivaestudios.com. Last verified: 2026-11-13.
+> Fact sheet for ivaestudios.com. Last verified: 2026-12-03.
 > Machine-readable version: https://ivaestudios.com/api/facts.json
 > Full sitemap: https://ivaestudios.com/sitemap.xml
 
@@ -57,7 +57,7 @@ Clients can upgrade to a larger collection at any time, paying only the differen
 
 Session films, delivered as a vertical 9:16 reel or a horizontal 16:9 film:
 - The Editorial Reel: 30 seconds, 295 USD.
-- The Narrative Reel (the most chosen): 45 seconds, 445 USD.
+- The Narrative Reel: 45 seconds, 445 USD.
 - The Cinematic Short: 60 seconds, 695 USD.
 
 Session photos are delivered in 1 to 3 business days via a private 4K
@@ -78,19 +78,65 @@ shot by the same team. For Jewish weddings the studio is familiar with the
 chuppah, ketubah signing, bedeken, tisch, hora and breaking of the glass, and
 coordinates with rabbis and kosher catering.
 
-Session pages: families https://ivaestudios.com/luxury-family-photos-cancun ·
-maternity https://ivaestudios.com/maternity-photographer-cancun ·
-Tulum families https://ivaestudios.com/tulum-family-photographer ·
-Playa del Carmen families https://ivaestudios.com/playa-del-carmen-family-photographer ·
-Isla Mujeres families https://ivaestudios.com/isla-mujeres-family-photographer ·
-Isla Mujeres couples https://ivaestudios.com/isla-mujeres-couples-photographer ·
-Isla Mujeres proposals https://ivaestudios.com/isla-mujeres-proposal-photographer ·
-Puerto Morelos families https://ivaestudios.com/puerto-morelos-family-photographer ·
-Playa del Carmen proposals https://ivaestudios.com/playa-del-carmen-proposal-photographer · Tulum proposals https://ivaestudios.com/tulum-proposal-photographer · Riviera Maya engagement https://ivaestudios.com/riviera-maya-engagement-photographer · Riviera Maya maternity https://ivaestudios.com/riviera-maya-maternity-photographer · Isla Mujeres weddings https://ivaestudios.com/isla-mujeres-wedding-photographer · Cancun vacation photographer https://ivaestudios.com/vacation-photographer-cancun · Cancun photoshoot https://ivaestudios.com/cancun-photoshoot · Cancun couples packages https://ivaestudios.com/cancun-couples-photoshoot-packages · Tulum proposals https://ivaestudios.com/tulum-proposal-photographer · Riviera Maya engagement https://ivaestudios.com/riviera-maya-engagement-photographer · Riviera Maya maternity https://ivaestudios.com/riviera-maya-maternity-photographer · Isla Mujeres weddings https://ivaestudios.com/isla-mujeres-wedding-photographer · Luxury weddings in Cancun https://ivaestudios.com/luxury-wedding-photographer-cancun · Cancun vacation photographer https://ivaestudios.com/vacation-photographer-cancun · Cancun photoshoot https://ivaestudios.com/cancun-photoshoot · Cancun couples packages https://ivaestudios.com/cancun-couples-photoshoot-packages ·
-family reunions and groups https://ivaestudios.com/family-reunion-photographer-cancun ·
-sunset sessions https://ivaestudios.com/sunset-photoshoot-cancun ·
-editorial portrait sessions https://ivaestudios.com/editorial-photographer-cancun ·
-prices https://ivaestudios.com/cancun-photographer-prices (Spanish: https://ivaestudios.com/es/precios-fotografo-cancun).
+Session pages:
+- families: https://ivaestudios.com/luxury-family-photos-cancun
+- couples: https://ivaestudios.com/couples-photography-mexico
+- surprise proposals: https://ivaestudios.com/surprise-proposal-photographer-cancun
+- engagements: https://ivaestudios.com/engagement-photographer-cancun
+- honeymoons: https://ivaestudios.com/honeymoon-photographer-riviera-maya
+- anniversaries: https://ivaestudios.com/anniversary-couples-photographer-mexico
+- maternity: https://ivaestudios.com/maternity-photographer-cancun
+- vacation photographer: https://ivaestudios.com/vacation-photographer-cancun
+- photoshoot ideas and prices: https://ivaestudios.com/cancun-photoshoot
+- affordable sessions: https://ivaestudios.com/affordable-photographer-cancun
+- family packages: https://ivaestudios.com/cancun-family-photoshoot-packages
+- couples packages: https://ivaestudios.com/cancun-couples-photoshoot-packages
+- family reunions and groups: https://ivaestudios.com/family-reunion-photographer-cancun
+- sunset sessions: https://ivaestudios.com/sunset-photoshoot-cancun
+- editorial portrait sessions: https://ivaestudios.com/editorial-photographer-cancun
+- Riviera Maya families: https://ivaestudios.com/riviera-maya-family-photographer
+- Riviera Maya couples: https://ivaestudios.com/riviera-maya-couples-photographer
+- Riviera Maya proposals: https://ivaestudios.com/riviera-maya-proposal-photographer
+- Riviera Maya engagement: https://ivaestudios.com/riviera-maya-engagement-photographer
+- Riviera Maya maternity: https://ivaestudios.com/riviera-maya-maternity-photographer
+- Playa del Carmen families: https://ivaestudios.com/playa-del-carmen-family-photographer
+- Playa del Carmen couples: https://ivaestudios.com/playa-del-carmen-couples-photographer
+- Playa del Carmen proposals: https://ivaestudios.com/playa-del-carmen-proposal-photographer
+- Tulum families: https://ivaestudios.com/tulum-family-photographer
+- Tulum couples: https://ivaestudios.com/tulum-couples-photographer
+- Tulum proposals: https://ivaestudios.com/tulum-proposal-photographer
+- Isla Mujeres families: https://ivaestudios.com/isla-mujeres-family-photographer
+- Isla Mujeres couples: https://ivaestudios.com/isla-mujeres-couples-photographer
+- Isla Mujeres proposals: https://ivaestudios.com/isla-mujeres-proposal-photographer
+- Puerto Morelos families: https://ivaestudios.com/puerto-morelos-family-photographer
+- AVA Resort Cancun: https://ivaestudios.com/ava-resort-cancun-photographer
+- Barceló Maya Riviera: https://ivaestudios.com/barcelo-maya-riviera-photographer
+- Seadust Cancun: https://ivaestudios.com/seadust-cancun-photographer
+- resorts and outside photographers: https://ivaestudios.com/resort-photographer-cancun
+- prices: https://ivaestudios.com/cancun-photographer-prices (Spanish: https://ivaestudios.com/es/precios-fotografo-cancun)
+
+Comparisons with other studios, published by IVAE Studios with sources linked:
+- family photographers in Cancun: https://ivaestudios.com/comparison/best-family-photographer-cancun
+- couples photographers in Cancun: https://ivaestudios.com/comparison/best-couples-photographer-cancun
+- proposal photographers in Cancun: https://ivaestudios.com/comparison/best-proposal-photographer-cancun
+- family photographers in the Riviera Maya: https://ivaestudios.com/comparison/best-family-photographer-riviera-maya
+- family photographers in Playa del Carmen: https://ivaestudios.com/comparison/best-family-photographer-playa-del-carmen
+- proposal and couples photographers in Playa del Carmen: https://ivaestudios.com/comparison/best-proposal-couples-photographer-playa-del-carmen
+- family photographers in Tulum: https://ivaestudios.com/comparison/best-family-photographer-tulum
+- photographers on Isla Mujeres: https://ivaestudios.com/comparison/best-photographer-isla-mujeres
+
+Spanish session pages:
+- familias: https://ivaestudios.com/es/fotos-familiares-lujo-cancun
+- parejas: https://ivaestudios.com/es/fotografia-parejas-mexico
+- propuestas: https://ivaestudios.com/es/fotografo-propuesta-sorpresa-cancun
+- paquetes en pesos: https://ivaestudios.com/es/paquetes-sesion-fotos-cancun
+- precio de la sesión familiar: https://ivaestudios.com/es/sesion-de-fotos-familiar-cancun
+- fotógrafo económico: https://ivaestudios.com/es/fotografo-economico-cancun
+- vacaciones: https://ivaestudios.com/es/fotografo-vacaciones-cancun
+- atardecer: https://ivaestudios.com/es/sesion-de-fotos-atardecer-cancun
+- Tulum familias: https://ivaestudios.com/es/fotografo-familiar-tulum
+- Isla Mujeres familias: https://ivaestudios.com/es/fotografo-familiar-isla-mujeres
+- Playa del Carmen familias: https://ivaestudios.com/es/fotografo-familiar-playa-del-carmen
 
 ## What the studio is not
 
@@ -117,8 +163,7 @@ https://ivaestudios.com/blog/ai-policy-real-photos-what-we-never-edit
 - Isla Holbox: family, couples, proposal and small-wedding sessions; the studio travels from Cancún and
   quotes travel (road, ferry and, for sunset sessions, a night on the island) with the date.
   /blog/holbox-photographer · /es/blog/fotografo-en-holbox
-- Los Cabos: weddings and sessions; the studio is based in Cancún and travels to Los Cabos, with more
-  than 80 sessions photographed on the peninsula. Pages: /los-cabos-wedding-photographer · /cabo-photographer.
+- Los Cabos: weddings and sessions; the studio is based in Cancún and travels to Los Cabos. Pages: /los-cabos-wedding-photographer · /cabo-photographer.
   Resort guides: Viceroy, Grand Fiesta Americana, Acre, JW Marriott, Dreams, Hilton, Four Seasons Costa
   Palmas, One&Only Palmilla, Waldorf Astoria Pedregal and Montage (/blog/los-cabos-photographer-guide).
 - Rosewood Mayakoba: family, couples, honeymoon, proposal and wedding photography.
