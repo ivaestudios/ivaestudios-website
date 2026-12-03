@@ -24,6 +24,7 @@
     "/riviera-maya-wedding-photographer": "/es/fotografo-bodas-riviera-maya",
     "/isla-mujeres-couples-photographer": "/es/fotografo-parejas-isla-mujeres",
     "/puerto-morelos-family-photographer": "/es/fotografo-familiar-puerto-morelos",
+    "/cancun-beach-photographer": "/es/sesion-de-fotos-playa-cancun",
     "/tulum-family-photographer": "/es/fotografo-familiar-tulum",
     "/isla-mujeres-family-photographer": "/es/fotografo-familiar-isla-mujeres",
     "/comparison/best-family-photographer-cancun": "/es/comparativa/mejor-fotografo-familiar-cancun",
