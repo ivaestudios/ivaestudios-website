@@ -161,6 +161,7 @@
     '/es/fotografo-compromiso-riviera-maya': '/riviera-maya-engagement-photographer',
     '/es/fotos-embarazo-riviera-maya': '/riviera-maya-maternity-photographer',
     '/es/fotografo-parejas-riviera-maya': '/riviera-maya-couples-photographer',
+    '/es/hoteles-cancun-fotografo-externo-reglas': '/cancun-resorts-outside-photographer-policy',
     '/es/fotografo-familiar-tulum': '/tulum-family-photographer',
     '/es/fotografo-familiar-isla-mujeres': '/isla-mujeres-family-photographer',
     '/es/comparativa/mejor-fotografo-familiar-cancun': '/comparison/best-family-photographer-cancun',
