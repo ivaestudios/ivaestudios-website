@@ -205,7 +205,21 @@ F12 = NOTA + """
 .jrn-feat p{color:rgba(255,255,255,.88)}
 .jrn-feat .jrn-go,.jrn-mini .jrn-go{color:#ffffff}
 """
+# F13: portada de computadora con foto clara en las paginas de ciudad de dos capas (3-dic-2026)
+F13 = NOTA + """
+@media (min-width:769px){
+.hero{background-color:#161616}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.66) 100%)}
+.hero .hero-content{position:relative;z-index:2}
+.hero h1{color:#ffffff}
+.hero h1 em{color:#ffffff}
+.hero .hero-sub{color:rgba(255,255,255,.92)}
+.hero .hero-content a{color:#ffffff;border-color:rgba(255,255,255,.6)}
+.hero .hero-content a:hover{background:#ffffff;color:#1a1a1a}
+}
+"""
 FAMILIAS = {
+ 'F13': (F13, ['cancun-photographer.html','riviera-maya-photographer.html','es/fotografo-cancun.html','es/fotografo-riviera-maya.html']),
  'F1': (F1, ['cabo-photographer.html','cenote-photographer-tulum.html','es/fotografo-los-cabos.html','mayakoba-wedding-photographer.html','riviera-maya-wedding-photographer.html']),
  'F2': (F2, ['destination-family-photographer-mexico.html','es/fotografo-familiar-destino-mexico.html','es/fotografia-familiar-multigeneracional-mexico.html','multigenerational-family-photography-mexico.html']),
  'F3': (F3, ['family-reunion-photographer-cancun.html','es/fotografo-reunion-familiar-cancun.html']),
@@ -215,7 +229,7 @@ FAMILIAS = {
  'F8': (F8, ['couples-photography-mexico.html','es/fotografia-parejas-mexico.html','luxury-family-photos-cancun.html','es/fotos-familiares-lujo-cancun.html','destination-wedding-photographer-mexico.html','es/fotografo-bodas-destino-mexico.html','luxury-editorial.html','es/editorial-de-lujo.html']),
  'F9': (F9, ['destination-wedding-photographer-mexico.html','es/fotografo-bodas-destino-mexico.html']),
  'F10': (F10, ['luxury-editorial.html','es/editorial-de-lujo.html']),
- 'F11': (F11, ['surprise-proposal-photographer-cancun.html','es/fotografo-propuesta-sorpresa-cancun.html']),
+ 'F11': (F11, ['surprise-proposal-photographer-cancun.html','es/fotografo-propuesta-sorpresa-cancun.html','venues/jw-marriott-cancun/index.html','venues/le-blanc-spa-cancun/index.html','venues/hyatt-ziva-cancun/index.html','es/locaciones/jw-marriott-cancun/index.html','es/locaciones/le-blanc-spa-cancun/index.html','es/locaciones/hyatt-ziva-cancun/index.html']),
  'F12': (F12, ['index.html','es/index.html']),
 }
 

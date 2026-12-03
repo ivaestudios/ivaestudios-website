@@ -626,6 +626,17 @@ a{color:inherit}
 }
 @media (min-width:1100px){.ivae-resumen__list{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
+<style id="foto-letra-clara">/* Foto oscurecida por filtro: la letra va clara y el velo vuelve en negro neutro (se perdio al pasar el sitio a blanco, 9-oct-2026) */
+@media (min-width:769px){
+.hero{background-color:#161616}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.66) 100%)}
+.hero .hero-content{position:relative;z-index:2}
+.hero h1{color:#ffffff}
+.hero h1 em{color:#ffffff}
+.hero .hero-sub{color:rgba(255,255,255,.92)}
+.hero .hero-content a{color:#ffffff;border-color:rgba(255,255,255,.6)}
+.hero .hero-content a:hover{background:#ffffff;color:#1a1a1a}
+}</style>
 </head>
 <body class="has-bottom-tabs ivm-page"><!--email_off-->
 <a href="#main-content" class="skip-link">Saltar al contenido</a>
