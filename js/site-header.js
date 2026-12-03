@@ -157,6 +157,7 @@
     '/es/fotografo-parejas-isla-mujeres': '/isla-mujeres-couples-photographer',
     '/es/fotografo-familiar-puerto-morelos': '/puerto-morelos-family-photographer',
     '/es/sesion-de-fotos-playa-cancun': '/cancun-beach-photographer',
+    '/es/fotografo-zona-hotelera-cancun': '/cancun-hotel-zone-photographer',
     '/es/paquetes-sesion-fotos-pareja-cancun': '/cancun-couples-photoshoot-packages',
     '/es/fotografo-compromiso-riviera-maya': '/riviera-maya-engagement-photographer',
     '/es/fotos-embarazo-riviera-maya': '/riviera-maya-maternity-photographer',
