@@ -9,10 +9,15 @@
       "fecha": "2026-11-14",
       "cifra": 75,
       "fuente": "a mano"
+    },
+    {
+      "fecha": "2026-12-02",
+      "cifra": 80,
+      "fuente": "a mano"
     }
   ],
-  "cifra": 75,
+  "cifra": 80,
   "calificacion": 5.0,
-  "revisado": "2026-11-14",
+  "revisado": "2026-12-02",
   "fuente": "a mano"
 }
